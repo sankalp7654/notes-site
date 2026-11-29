@@ -1,0 +1,1648 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python Basics · Sankalp's Notes</title>
+<meta name="description" content="A standalone live-demo cheat sheet of the core Python you need for AI engineering. Every concept has a one-line meaning, a command to run in front of students, and one sentence on where AI agents use it.">
+<meta name="author" content="Sankalp Saxena">
+<meta property="og:title" content="Python Basics · Sankalp's Notes">
+<meta property="og:description" content="A standalone live-demo cheat sheet of the core Python you need for AI engineering. Every concept has a one-line meaning, a command to run in front of students, and one sentence on where AI agents use it.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://notes.sankalpsaxena.live/agentic-ai/python-basics/">
+<meta name="theme-color" content="#0f0e0c">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+<script>window.SITE_CONFIG={"supabase":{"url":"https://zdyujuzjsgqmjhtxfcuy.supabase.co","anonKey":"sb_publishable_dBctrYrtbDzhY-WCeasJnw_nYC__R-a"},"goatcounter":null}</script>
+
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="page-note" data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../../"><svg class="logo-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="var(--accent)"/><text x="16" y="23" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="21" font-style="italic" font-weight="600" fill="var(--accent-ink)">S</text></svg><span class="brand-text"><span class="brand-name">Sankalp's Notes</span><span class="brand-sub">notes.sankalpsaxena.live</span></span></a>
+  <nav class="top-nav">
+    <a href="../../agentic-ai/">Agentic AI</a>
+    <a href="../../glossary/">Glossary</a>
+  </nav>
+  <div class="top-actions">
+    <a class="icon-btn" href="https://www.linkedin.com/in/sankalpsaxena/" target="_blank" rel="noopener" aria-label="Sankalp on LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
+    <button class="icon-btn ink-toggle" type="button" aria-label="Draw on page" aria-pressed="false" title="Draw on page"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></button>
+    <button class="icon-btn search-open" type="button" aria-label="Search notes"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><kbd>/</kbd></button>
+    <button class="icon-btn theme-toggle" type="button" aria-label="Toggle colour theme"><span class="i-sun"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><span class="i-moon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg></span></button>
+  </div>
+</header>
+<main id="main">
+
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<article class="note" data-color="amber">
+  <header class="note-hero">
+    <a class="back" href="../"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Agentic AI</a>
+    <div class="note-meta">
+      <span class="week-num">Primer</span>
+      <span class="muted">Agentic AI</span>
+    </div>
+    <h1>Python Basics</h1>
+    <p class="note-subtitle">The Python you need before writing AI agents, one runnable command at a time</p>
+    <div class="note-facts">
+      <span>30 Nov 2026</span>
+      <span>24 sections</span>
+      <span>40 min read</span>
+      <span class="views" data-views hidden></span>
+    </div>
+    <ul class="chips"><li>Python</li><li>Basics</li><li>Primer</li><li>Live Demo</li></ul>
+  </header>
+  <div class="note-layout">
+    <aside class="toc">
+      <button class="toc-toggle" type="button" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg> On this page</button>
+      <nav aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-2"><a href="#how-to-use-these-notes">How to use these notes</a></li><li class="toc-2"><a href="#running-python">00  Running Python</a></li><li class="toc-3"><a href="#try-it-in-the-terminal">Try it (in the terminal)</a></li><li class="toc-2"><a href="#variables-basic-types">01  Variables &amp; basic types</a></li><li class="toc-3"><a href="#try-it">Try it</a></li><li class="toc-2"><a href="#strings">02  Strings</a></li><li class="toc-3"><a href="#try-it-1">Try it</a></li><li class="toc-2"><a href="#numbers-operators">03  Numbers &amp; operators</a></li><li class="toc-3"><a href="#try-it-2">Try it</a></li><li class="toc-2"><a href="#lists">04  Lists</a></li><li class="toc-3"><a href="#try-it-3">Try it</a></li><li class="toc-2"><a href="#tuples-sets">05  Tuples &amp; sets</a></li><li class="toc-3"><a href="#try-it-4">Try it</a></li><li class="toc-2"><a href="#dictionaries">06  Dictionaries</a></li><li class="toc-3"><a href="#try-it-5">Try it</a></li><li class="toc-3"><a href="#dicts-inside-lists-inside-dicts">Dicts inside lists inside dicts</a></li><li class="toc-2"><a href="#conditions">07  Conditions</a></li><li class="toc-3"><a href="#try-it-6">Try it</a></li><li class="toc-3"><a href="#truthy-and-falsy">Truthy and falsy</a></li><li class="toc-2"><a href="#loops">08  Loops</a></li><li class="toc-3"><a href="#try-it-7">Try it</a></li><li class="toc-3"><a href="#while-the-heart-of-every-agent">while, the heart of every agent</a></li><li class="toc-2"><a href="#comprehensions">09  Comprehensions</a></li><li class="toc-3"><a href="#try-it-8">Try it</a></li><li class="toc-2"><a href="#functions">10  Functions</a></li><li class="toc-3"><a href="#try-it-9">Try it</a></li><li class="toc-3"><a href="#returning-more-than-one-thing">Returning more than one thing</a></li><li class="toc-3"><a href="#a-tool-is-just-a-function">A tool is just a function</a></li><li class="toc-3"><a href="#args-and-kwargs">*args and **kwargs</a></li><li class="toc-3"><a href="#lambda">lambda</a></li><li class="toc-2"><a href="#built-in-helpers">11  Built-in helpers</a></li><li class="toc-3"><a href="#try-it-10">Try it</a></li><li class="toc-2"><a href="#errors-try-except">12  Errors &amp; try / except</a></li><li class="toc-3"><a href="#try-it-11">Try it</a></li><li class="toc-3"><a href="#catching-what-you-expect">Catching what you expect</a></li><li class="toc-3"><a href="#raising-your-own-errors">Raising your own errors</a></li><li class="toc-3"><a href="#the-retry-pattern-youll-use-this-in-every-project">The retry pattern (you'll use this in every project)</a></li><li class="toc-2"><a href="#files-json-paths">13  Files, JSON &amp; paths</a></li><li class="toc-3"><a href="#try-it-12">Try it</a></li><li class="toc-3"><a href="#writing-and-reading-a-file">Writing and reading a file</a></li><li class="toc-2"><a href="#modules-the-standard-library">14  Modules &amp; the standard library</a></li><li class="toc-3"><a href="#try-it-13">Try it</a></li><li class="toc-3"><a href="#three-ways-to-import">Three ways to import</a></li><li class="toc-3"><a href="#installing-outside-libraries">Installing outside libraries</a></li><li class="toc-3"><a href="#your-own-modules">Your own modules</a></li><li class="toc-2"><a href="#classes">15  Classes</a></li><li class="toc-3"><a href="#try-it-14">Try it</a></li><li class="toc-3"><a href="#inheritance-reuse-and-specialise">Inheritance: reuse and specialise</a></li><li class="toc-3"><a href="#a-class-that-cleans-up-after-itself">A class that cleans up after itself</a></li><li class="toc-2"><a href="#type-hints-dataclasses">16  Type hints &amp; dataclasses</a></li><li class="toc-3"><a href="#try-it-15">Try it</a></li><li class="toc-3"><a href="#dataclasses">Dataclasses</a></li><li class="toc-2"><a href="#generators-yield">17  Generators &amp; yield</a></li><li class="toc-3"><a href="#try-it-16">Try it</a></li><li class="toc-2"><a href="#with-and-decorators">18  with and decorators</a></li><li class="toc-3"><a href="#with-set-up-use-always-clean-up">with: set up, use, always clean up</a></li><li class="toc-3"><a href="#decorators-wrap-a-function-with-extra-behaviour">Decorators: wrap a function with extra behaviour</a></li><li class="toc-3"><a href="#try-it-17">Try it</a></li><li class="toc-3"><a href="#a-mini-tool-registry-the-same-trick-agent-frameworks-use">A mini &quot;tool registry&quot;, the same trick agent frameworks use</a></li><li class="toc-3"><a href="#lrucache-dont-repeat-expensive-work">lru_cache: don't repeat expensive work</a></li><li class="toc-2"><a href="#finding-your-way-help-dir-type">19  Finding your way: help, dir, type</a></li><li class="toc-3"><a href="#try-it-18">Try it</a></li><li class="toc-2"><a href="#the-whole-picture-one-tiny-agent-skeleton">The whole picture: one tiny agent skeleton</a></li><li class="toc-2"><a href="#quick-reference">Quick reference</a></li><li class="toc-2"><a href="#glossary">Glossary</a></li></ol></nav>
+    </aside>
+    <div class="prose">
+<h2 id="how-to-use-these-notes"><a class="anchor" href="#how-to-use-these-notes" aria-label="Link to section">#</a>How to use these notes</h2>
+<p>This is a <strong>primer</strong>. It doesn&#39;t depend on any other class, and no AI knowledge is needed. The goal is simple: <strong>understand Python first</strong>, so that later weeks (LLM calls, async, agents) read like normal code instead of magic.</p>
+<p>Every section has the same three parts:</p>
+<ol>
+<li><strong>A table</strong> with each concept, what it means in one line, and where an AI agent uses it in one sentence.</li>
+<li><strong>A &quot;Try it&quot; block</strong> you can paste into a file (or the Python prompt) and run live.</li>
+<li><strong>The real output</strong>, shown in a comment that starts with <code># →</code>, so you know what to expect. Every block was run while writing these notes.</li>
+</ol>
+<aside class="callout callout-tip"><div class="callout-label">Tip</div><div class="callout-body"><p>💡 <strong>Two ways to demo.</strong> For one-liners, open the <strong>Python prompt</strong> (type <code>python3</code> in the terminal, then <code>exit()</code> to leave). It runs each line as you type it. For longer blocks, save them as <code>demo.py</code> and run <code>python3 demo.py</code>. Section 0 shows both.</p>
+</div></aside>
+<div class="table-wrap"><table><thead><tr><th>#</th>
+<th>Topic</th>
+<th>Time</th>
+</tr></thead><tbody><tr><td>0</td>
+<td>Running Python</td>
+<td>10 min</td>
+</tr><tr><td>1</td>
+<td>Variables &amp; basic types</td>
+<td>10 min</td>
+</tr><tr><td>2</td>
+<td>Strings</td>
+<td>15 min</td>
+</tr><tr><td>3</td>
+<td>Numbers &amp; operators</td>
+<td>5 min</td>
+</tr><tr><td>4</td>
+<td>Lists</td>
+<td>12 min</td>
+</tr><tr><td>5</td>
+<td>Tuples &amp; sets</td>
+<td>8 min</td>
+</tr><tr><td>6</td>
+<td>Dictionaries</td>
+<td>15 min</td>
+</tr><tr><td>7</td>
+<td>Conditions</td>
+<td>10 min</td>
+</tr><tr><td>8</td>
+<td>Loops</td>
+<td>12 min</td>
+</tr><tr><td>9</td>
+<td>Comprehensions</td>
+<td>8 min</td>
+</tr><tr><td>10</td>
+<td>Functions</td>
+<td>15 min</td>
+</tr><tr><td>11</td>
+<td>Built-in helpers</td>
+<td>8 min</td>
+</tr><tr><td>12</td>
+<td>Errors &amp; <code>try / except</code></td>
+<td>10 min</td>
+</tr><tr><td>13</td>
+<td>Files, JSON &amp; paths</td>
+<td>12 min</td>
+</tr><tr><td>14</td>
+<td>Modules &amp; the standard library</td>
+<td>10 min</td>
+</tr><tr><td>15</td>
+<td>Classes</td>
+<td>12 min</td>
+</tr><tr><td>16</td>
+<td>Type hints &amp; dataclasses</td>
+<td>10 min</td>
+</tr><tr><td>17</td>
+<td>Generators &amp; <code>yield</code></td>
+<td>8 min</td>
+</tr><tr><td>18</td>
+<td><code>with</code> and decorators</td>
+<td>10 min</td>
+</tr><tr><td>19</td>
+<td>Finding your way: <code>help</code>, <code>dir</code>, <code>type</code></td>
+<td>5 min</td>
+</tr></tbody></table></div>
+<div class="divider" aria-hidden="true"><span></span><span></span><span></span></div>
+<h2 id="running-python" class="sec"><a class="anchor" href="#running-python" aria-label="Link to section">#</a><span class="sec-num">00</span><span class="sec-title">Running Python</span><span class="dur">10 min</span></h2>
+<div class="table-wrap"><table><thead><tr><th>Command</th>
+<th>What it does</th>
+<th>Where agents use it</th>
+</tr></thead><tbody><tr><td><code>python3 --version</code></td>
+<td>Shows which Python you have</td>
+<td>Agents need a recent Python (3.11+), so check this first on every new machine</td>
+</tr><tr><td><code>python3</code></td>
+<td>Opens the interactive prompt (REPL)</td>
+<td>Quick way to test one line, like a regex or a JSON snippet, before putting it in your agent</td>
+</tr><tr><td><code>python3 file.py</code></td>
+<td>Runs a script</td>
+<td>This is how you start your agent or batch job</td>
+</tr><tr><td><code>python3 -c &quot;print(1+1)&quot;</code></td>
+<td>Runs one line without a file</td>
+<td>Handy in shell scripts and CI checks</td>
+</tr><tr><td><code>python3 -m venv .venv</code></td>
+<td>Makes a private folder of libraries for this project</td>
+<td>Keeps one agent&#39;s libraries from clashing with another&#39;s</td>
+</tr><tr><td><code>pip install httpx</code></td>
+<td>Installs a library</td>
+<td>How you get the <code>anthropic</code>, <code>openai</code>, <code>httpx</code> and <code>pydantic</code> libraries</td>
+</tr></tbody></table></div>
+<h3 id="try-it-in-the-terminal"><a class="anchor" href="#try-it-in-the-terminal" aria-label="Link to section">#</a>Try it (in the terminal)</h3>
+<div class="code"><div class="code-bar"><span class="code-lang">bash</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-bash">python3 --version
+<span class="hljs-comment"># → Python 3.13.11   (yours may differ)</span>
+
+python3 -c <span class="hljs-string">&quot;print(&#x27;hello agents&#x27;)&quot;</span>
+<span class="hljs-comment"># → hello agents</span>
+
+python3 -c <span class="hljs-string">&quot;import sys; print(sys.version_info[:2])&quot;</span>
+<span class="hljs-comment"># → (3, 13)</span></code></pre></div>
+<p>Now open the prompt and type these lines one by one:</p>
+<div class="code"><div class="code-bar"><span class="code-lang">bash</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-bash">python3</code></pre></div>
+<div class="code"><div class="code-bar"><span class="code-lang">python</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-python"><span class="hljs-meta">&gt;&gt;&gt; </span><span class="hljs-number">2</span> + <span class="hljs-number">3</span>
+<span class="hljs-number">5</span>
+<span class="hljs-meta">&gt;&gt;&gt; </span>name = <span class="hljs-string">&quot;Asha&quot;</span>
+<span class="hljs-meta">&gt;&gt;&gt; </span>name
+<span class="hljs-string">&#x27;Asha&#x27;</span>
+<span class="hljs-meta">&gt;&gt;&gt; </span><span class="hljs-built_in">print</span>(name)
+Asha
+<span class="hljs-meta">&gt;&gt;&gt; </span>exit()</code></pre></div>
+<p>Notice that <code>name</code> (with quotes shown) and <code>print(name)</code> (no quotes) look different. The prompt shows the <strong>repr</strong> (the developer view). <code>print</code> shows the <strong>friendly view</strong>. This matters when you debug.</p>
+<p>Save this as <code>demo.py</code> and run it with <code>python3 demo.py</code>:</p>
+<div class="code"><div class="code-bar"><span class="code-lang">python</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-python"><span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Running as a script&quot;</span>)</code></pre></div>
+<figure class="diagram"><pre><code>Running as a script</code></pre></figure>
+<aside class="callout callout-tip"><div class="callout-label">Tip</div><div class="callout-body"><p>💡 <strong>Tip:</strong> on Windows the command is often <code>python</code> or <code>py</code>, not <code>python3</code>.</p>
+</div></aside>
+<div class="divider" aria-hidden="true"><span></span><span></span><span></span></div>
+<h2 id="variables-basic-types" class="sec"><a class="anchor" href="#variables-basic-types" aria-label="Link to section">#</a><span class="sec-num">01</span><span class="sec-title">Variables &amp; basic types</span><span class="dur">10 min</span></h2>
+<p>A <strong>variable</strong> is a name that points at a value. Python works out the type by itself.</p>
+<div class="table-wrap"><table><thead><tr><th>Type</th>
+<th>What it is</th>
+<th>Example</th>
+<th>Where agents use it</th>
+</tr></thead><tbody><tr><td><code>int</code></td>
+<td>Whole number</td>
+<td><code>42</code></td>
+<td>Token counts and retry counts</td>
+</tr><tr><td><code>float</code></td>
+<td>Decimal number</td>
+<td><code>0.93</code></td>
+<td>Confidence scores and prices</td>
+</tr><tr><td><code>str</code></td>
+<td>Text</td>
+<td><code>&quot;billing&quot;</code></td>
+<td>Prompts, model names and LLM replies</td>
+</tr><tr><td><code>bool</code></td>
+<td><code>True</code> or <code>False</code></td>
+<td><code>True</code></td>
+<td>Flags such as &quot;stream the answer?&quot;</td>
+</tr><tr><td><code>None</code></td>
+<td>&quot;No value&quot;</td>
+<td><code>None</code></td>
+<td>An optional field that wasn&#39;t filled in</td>
+</tr></tbody></table></div>
+<h3 id="try-it"><a class="anchor" href="#try-it" aria-label="Link to section">#</a>Try it</h3>
+<div class="code"><div class="code-bar"><span class="code-lang">python</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-python">tokens = <span class="hljs-number">180</span>                      <span class="hljs-comment"># int</span>
+confidence = <span class="hljs-number">0.93</span>                 <span class="hljs-comment"># float</span>
+category = <span class="hljs-string">&quot;billing&quot;</span>              <span class="hljs-comment"># str</span>
+done = <span class="hljs-literal">True</span>                       <span class="hljs-comment"># bool</span>
+error = <span class="hljs-literal">None</span>                      <span class="hljs-comment"># None</span>
+
+<span class="hljs-built_in">print</span>(<span class="hljs-built_in">type</span>(tokens), <span class="hljs-built_in">type</span>(confidence), <span class="hljs-built_in">type</span>(category), <span class="hljs-built_in">type</span>(done), <span class="hljs-built_in">type</span>(error))
+<span class="hljs-comment"># → &lt;class &#x27;int&#x27;&gt; &lt;class &#x27;float&#x27;&gt; &lt;class &#x27;str&#x27;&gt; &lt;class &#x27;bool&#x27;&gt; &lt;class &#x27;NoneType&#x27;&gt;</span>
+
+<span class="hljs-comment"># Convert between types</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-built_in">int</span>(<span class="hljs-string">&quot;42&quot;</span>) + <span class="hljs-number">1</span>)              <span class="hljs-comment"># → 43      (text to number)</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-built_in">str</span>(<span class="hljs-number">42</span>) + <span class="hljs-string">&quot; tokens&quot;</span>)        <span class="hljs-comment"># → 42 tokens</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-built_in">float</span>(<span class="hljs-string">&quot;0.5&quot;</span>) * <span class="hljs-number">2</span>)           <span class="hljs-comment"># → 1.0</span>
+
+<span class="hljs-comment"># Python has no &quot;declare&quot; step, and a name can be re-pointed at any value</span>
+x = <span class="hljs-number">1</span>
+x = <span class="hljs-string">&quot;now I&#x27;m text&quot;</span>
+<span class="hljs-built_in">print</span>(x)                          <span class="hljs-comment"># → now I&#x27;m text</span>
+
+<span class="hljs-comment"># Compare to None with &quot;is&quot;, not &quot;==&quot;</span>
+<span class="hljs-built_in">print</span>(error <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>)              <span class="hljs-comment"># → True</span></code></pre></div>
+<aside class="callout callout-warn"><div class="callout-label">Heads up</div><div class="callout-body"><p>⚠️ <strong><code>input</code> from files and APIs is almost always text.</strong> <code>&quot;5&quot; + 1</code> is an error and <code>int(&quot;5&quot;) + 1</code> is fine. Agents deal with this every time they read a setting or a number from JSON.</p>
+</div></aside>
+<div class="divider" aria-hidden="true"><span></span><span></span><span></span></div>
+<h2 id="strings" class="sec"><a class="anchor" href="#strings" aria-label="Link to section">#</a><span class="sec-num">02</span><span class="sec-title">Strings</span><span class="dur">15 min</span></h2>
+<p>A <strong>string</strong> is text. Prompts are strings, and so is everything an LLM sends back, so this is the type you&#39;ll use most.</p>
+<div class="table-wrap"><table><thead><tr><th>Tool</th>
+<th>What it does</th>
+<th>Where agents use it</th>
+</tr></thead><tbody><tr><td><code>f&quot;Hi {name}&quot;</code></td>
+<td>Puts values inside text (f-string)</td>
+<td>Building a prompt from a template and the user&#39;s data</td>
+</tr><tr><td><code>.strip()</code></td>
+<td>Removes spaces and newlines at both ends</td>
+<td>Cleaning an LLM reply such as <code>&quot; billing\n&quot;</code></td>
+</tr><tr><td><code>.lower()</code> / <code>.upper()</code></td>
+<td>Changes case</td>
+<td>Comparing an answer to <code>&quot;billing&quot;</code> without worrying about case</td>
+</tr><tr><td><code>.split(&quot;,&quot;)</code></td>
+<td>Cuts a string into a list</td>
+<td>Turning <code>&quot;a,b,c&quot;</code> into items</td>
+</tr><tr><td><code>&quot;,&quot;.join(list)</code></td>
+<td>Glues a list into a string</td>
+<td>Joining the text blocks of an API reply</td>
+</tr><tr><td><code>.replace(a, b)</code></td>
+<td>Swaps text</td>
+<td>Filling in simple placeholders</td>
+</tr><tr><td><code>.startswith(x)</code></td>
+<td>Checks the beginning</td>
+<td>Spotting a markdown fence like <code>```</code></td>
+</tr><tr><td><code>x in text</code></td>
+<td>Checks if a piece is inside</td>
+<td>Seeing if the reply mentions &quot;refund&quot;</td>
+</tr><tr><td><code>&quot;&quot;&quot;...&quot;&quot;&quot;</code></td>
+<td>Multi-line string</td>
+<td>Long system prompts</td>
+</tr><tr><td><code>text[0:5]</code></td>
+<td>Slice (a piece of the string)</td>
+<td>Cutting a ticket to the first 40 characters for a log line</td>
+</tr></tbody></table></div>
+<h3 id="try-it-1"><a class="anchor" href="#try-it-1" aria-label="Link to section">#</a>Try it</h3>
+<div class="code"><div class="code-bar"><span class="code-lang">python</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-python">name = <span class="hljs-string">&quot;Asha&quot;</span>
+ticket = <span class="hljs-string">&quot;I was charged twice&quot;</span>
+
+<span class="hljs-comment"># f-string: the f before the quote lets you use {}</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Hello <span class="hljs-subst">{name}</span>, your ticket is: <span class="hljs-subst">{ticket}</span>&quot;</span>)
+<span class="hljs-comment"># → Hello Asha, your ticket is: I was charged twice</span>
+
+<span class="hljs-comment"># cleaning an LLM-style reply</span>
+reply = <span class="hljs-string">&quot;  Billing\n&quot;</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-built_in">repr</span>(reply))                       <span class="hljs-comment"># → &#x27;  Billing\n&#x27;</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-built_in">repr</span>(reply.strip().lower()))       <span class="hljs-comment"># → &#x27;billing&#x27;</span>
+
+<span class="hljs-comment"># split and join</span>
+parts = <span class="hljs-string">&quot;billing,technical,account&quot;</span>.split(<span class="hljs-string">&quot;,&quot;</span>)
+<span class="hljs-built_in">print</span>(parts)                             <span class="hljs-comment"># → [&#x27;billing&#x27;, &#x27;technical&#x27;, &#x27;account&#x27;]</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot; | &quot;</span>.join(parts))                 <span class="hljs-comment"># → billing | technical | account</span>
+
+<span class="hljs-comment"># checking and slicing</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;refund&quot;</span> <span class="hljs-keyword">in</span> <span class="hljs-string">&quot;Refund please&quot;</span>.lower())   <span class="hljs-comment"># → True</span>
+<span class="hljs-built_in">print</span>(ticket.startswith(<span class="hljs-string">&quot;I was&quot;</span>))            <span class="hljs-comment"># → True</span>
+<span class="hljs-built_in">print</span>(ticket[:<span class="hljs-number">10</span>])                           <span class="hljs-comment"># → I was cha</span>
+<span class="hljs-built_in">print</span>(ticket[-<span class="hljs-number">5</span>:])                           <span class="hljs-comment"># → twice</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-built_in">len</span>(ticket))                           <span class="hljs-comment"># → 19</span>
+
+<span class="hljs-comment"># a multi-line prompt template</span>
+prompt = <span class="hljs-string">f&quot;&quot;&quot;You sort support tickets.
+Ticket: <span class="hljs-subst">{ticket}</span>
+Reply with one word.&quot;&quot;&quot;</span>
+<span class="hljs-built_in">print</span>(prompt)
+<span class="hljs-comment"># → You sort support tickets.</span>
+<span class="hljs-comment"># → Ticket: I was charged twice</span>
+<span class="hljs-comment"># → Reply with one word.</span></code></pre></div>
+<p>Two more you&#39;ll meet:</p>
+<div class="code"><div class="code-bar"><span class="code-lang">python</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-python"><span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;a-b-c&quot;</span>.replace(<span class="hljs-string">&quot;-&quot;</span>, <span class="hljs-string">&quot;+&quot;</span>))         <span class="hljs-comment"># → a+b+c</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Ticket #7&quot;</span>.split(<span class="hljs-string">&quot;#&quot;</span>)[<span class="hljs-number">1</span>])         <span class="hljs-comment"># → 7</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;price: {:.2f}&quot;</span>.<span class="hljs-built_in">format</span>(<span class="hljs-number">3.14159</span>))   <span class="hljs-comment"># → price: 3.14</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{<span class="hljs-number">3.14159</span>:<span class="hljs-number">.2</span>f}</span>&quot;</span>)                  <span class="hljs-comment"># → 3.14      (same, written as an f-string)</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{<span class="hljs-number">1234567</span>:,}</span>&quot;</span>)                    <span class="hljs-comment"># → 1,234,567</span></code></pre></div>
+<aside class="callout callout-analogy"><div class="callout-label">Analogy</div><div class="callout-body"><p>a string is a <strong>necklace of letters</strong>. Each bead has a position starting at 0, so <code>text[0]</code> is the first letter, and <code>text[-1]</code> is the last.</p>
+</div></aside>
+<aside class="callout callout-warn"><div class="callout-label">Heads up</div><div class="callout-body"><p>⚠️ <strong>Strings can&#39;t be changed in place.</strong> <code>.upper()</code> returns a <strong>new</strong> string. You must keep it: <code>text = text.upper()</code>.</p>
+</div></aside>
+<div class="divider" aria-hidden="true"><span></span><span></span><span></span></div>
+<h2 id="numbers-operators" class="sec"><a class="anchor" href="#numbers-operators" aria-label="Link to section">#</a><span class="sec-num">03</span><span class="sec-title">Numbers &amp; operators</span><span class="dur">5 min</span></h2>
+<div class="table-wrap"><table><thead><tr><th>Operator</th>
+<th>Meaning</th>
+<th>Example</th>
+<th>Where agents use it</th>
+</tr></thead><tbody><tr><td><code>+ - * /</code></td>
+<td>Add, subtract, multiply, divide</td>
+<td><code>7 / 2 → 3.5</code></td>
+<td>Cost = tokens times price</td>
+</tr><tr><td><code>//</code></td>
+<td>Divide and round down</td>
+<td><code>7 // 2 → 3</code></td>
+<td>Splitting 12 tickets into batches</td>
+</tr><tr><td><code>%</code></td>
+<td>Remainder</td>
+<td><code>7 % 2 → 1</code></td>
+<td>&quot;Every 100th ticket, print progress&quot;</td>
+</tr><tr><td><code>**</code></td>
+<td>Power</td>
+<td><code>2 ** 10 → 1024</code></td>
+<td>Retry delays that double each time (backoff)</td>
+</tr><tr><td><code>round(x, n)</code></td>
+<td>Round to n decimals</td>
+<td><code>round(2.456, 1) → 2.5</code></td>
+<td>Showing a latency such as <code>0.4s</code></td>
+</tr><tr><td><code>abs</code>, <code>min</code>, <code>max</code>, <code>sum</code></td>
+<td>Absolute, smallest, largest, total</td>
+<td></td>
+<td>Summing token counts across calls</td>
+</tr></tbody></table></div>
+<h3 id="try-it-2"><a class="anchor" href="#try-it-2" aria-label="Link to section">#</a>Try it</h3>
+<div class="code"><div class="code-bar"><span class="code-lang">python</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-python"><span class="hljs-built_in">print</span>(<span class="hljs-number">7</span> / <span class="hljs-number">2</span>, <span class="hljs-number">7</span> // <span class="hljs-number">2</span>, <span class="hljs-number">7</span> % <span class="hljs-number">2</span>, <span class="hljs-number">2</span> ** <span class="hljs-number">10</span>)      <span class="hljs-comment"># → 3.5 3 1 1024</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-built_in">round</span>(<span class="hljs-number">2.456</span>, <span class="hljs-number">1</span>))                    <span class="hljs-comment"># → 2.5</span>
+
+<span class="hljs-comment"># A real agent calculation: what did this call cost?</span>
+input_tokens, output_tokens = <span class="hljs-number">1080</span>, <span class="hljs-number">240</span>
+price_in, price_out = <span class="hljs-number">4.00</span>, <span class="hljs-number">20.00</span>         <span class="hljs-comment"># dollars per 1,000,000 tokens</span>
+cost = (input_tokens * price_in + output_tokens * price_out) / <span class="hljs-number">1_000_000</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;$<span class="hljs-subst">{cost:<span class="hljs-number">.4</span>f}</span>&quot;</span>)                     <span class="hljs-comment"># → $0.0091</span>
+
+<span class="hljs-comment"># Retry delays that double: 0.5, 1, 2, 4 seconds</span>
+<span class="hljs-built_in">print</span>([<span class="hljs-number">0.5</span> * <span class="hljs-number">2</span> ** attempt <span class="hljs-keyword">for</span> attempt <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">4</span>)])    <span class="hljs-comment"># → [0.5, 1.0, 2.0, 4.0]</span>
+
+<span class="hljs-comment"># Batches of 5</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-number">12</span> // <span class="hljs-number">5</span>, <span class="hljs-string">&quot;full batches and&quot;</span>, <span class="hljs-number">12</span> % <span class="hljs-number">5</span>, <span class="hljs-string">&quot;left over&quot;</span>)   <span class="hljs-comment"># → 2 full batches and 2 left over</span></code></pre></div>
+<aside class="callout callout-warn"><div class="callout-label">Heads up</div><div class="callout-body"><p>⚠️ <strong>Floats are slightly inexact.</strong> <code>0.1 + 0.2</code> gives <code>0.30000000000000004</code>. That&#39;s normal for computers. Round when you display, and don&#39;t compare floats with <code>==</code>.</p>
+</div></aside>
+<div class="divider" aria-hidden="true"><span></span><span></span><span></span></div>
+<h2 id="lists" class="sec"><a class="anchor" href="#lists" aria-label="Link to section">#</a><span class="sec-num">04</span><span class="sec-title">Lists</span><span class="dur">12 min</span></h2>
+<p>A <strong>list</strong> is an ordered collection you can change. It is written with <code>[ ]</code>.</p>
+<div class="table-wrap"><table><thead><tr><th>Tool</th>
+<th>What it does</th>
+<th>Where agents use it</th>
+</tr></thead><tbody><tr><td><code>[a, b, c]</code></td>
+<td>Make a list</td>
+<td>A conversation is a list of messages</td>
+</tr><tr><td><code>x[0]</code>, <code>x[-1]</code></td>
+<td>First and last item</td>
+<td>The last message is the newest</td>
+</tr><tr><td><code>.append(x)</code></td>
+<td>Add to the end</td>
+<td>Adding the model&#39;s reply to the chat history</td>
+</tr><tr><td><code>.extend(other)</code></td>
+<td>Add many</td>
+<td>Adding tool results to the history</td>
+</tr><tr><td><code>.pop()</code></td>
+<td>Remove and return the last</td>
+<td>Taking a job from a queue</td>
+</tr><tr><td><code>x[1:3]</code></td>
+<td>Slice</td>
+<td>Keeping only the last 10 messages to save tokens</td>
+</tr><tr><td><code>len(x)</code></td>
+<td>How many items</td>
+<td>&quot;Is the chat getting long?&quot;</td>
+</tr><tr><td><code>sorted(x)</code></td>
+<td>A sorted copy</td>
+<td>Ranking search results</td>
+</tr><tr><td><code>x in list</code></td>
+<td>Is it there?</td>
+<td>Checking an allowed category</td>
+</tr></tbody></table></div>
+<h3 id="try-it-3"><a class="anchor" href="#try-it-3" aria-label="Link to section">#</a>Try it</h3>
+<div class="code"><div class="code-bar"><span class="code-lang">python</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-python">history = [{<span class="hljs-string">&quot;role&quot;</span>: <span class="hljs-string">&quot;user&quot;</span>, <span class="hljs-string">&quot;content&quot;</span>: <span class="hljs-string">&quot;My name is Asha.&quot;</span>}]
+history.append({<span class="hljs-string">&quot;role&quot;</span>: <span class="hljs-string">&quot;assistant&quot;</span>, <span class="hljs-string">&quot;content&quot;</span>: <span class="hljs-string">&quot;Hi Asha!&quot;</span>})
+history.append({<span class="hljs-string">&quot;role&quot;</span>: <span class="hljs-string">&quot;user&quot;</span>, <span class="hljs-string">&quot;content&quot;</span>: <span class="hljs-string">&quot;What&#x27;s my name?&quot;</span>})
+
+<span class="hljs-built_in">print</span>(<span class="hljs-built_in">len</span>(history))                       <span class="hljs-comment"># → 3</span>
+<span class="hljs-built_in">print</span>(history[-<span class="hljs-number">1</span>][<span class="hljs-string">&quot;content&quot;</span>])             <span class="hljs-comment"># → What&#x27;s my name?</span>
+<span class="hljs-built_in">print</span>([m[<span class="hljs-string">&quot;role&quot;</span>] <span class="hljs-keyword">for</span> m <span class="hljs-keyword">in</span> history])       <span class="hljs-comment"># → [&#x27;user&#x27;, &#x27;assistant&#x27;, &#x27;user&#x27;]</span>
+
+<span class="hljs-comment"># Slicing: keep only the last 2 messages</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-built_in">len</span>(history[-<span class="hljs-number">2</span>:]))                  <span class="hljs-comment"># → 2</span>
+
+nums = [<span class="hljs-number">5</span>, <span class="hljs-number">2</span>, <span class="hljs-number">9</span>, <span class="hljs-number">1</span>]
+<span class="hljs-built_in">print</span>(<span class="hljs-built_in">sorted</span>(nums), nums)                 <span class="hljs-comment"># → [1, 2, 5, 9] [5, 2, 9, 1]    (original is untouched)</span>
+nums.sort()                               <span class="hljs-comment"># sorts IN PLACE</span>
+<span class="hljs-built_in">print</span>(nums)                               <span class="hljs-comment"># → [1, 2, 5, 9]</span>
+<span class="hljs-built_in">print</span>(nums.pop(), nums)                   <span class="hljs-comment"># → 9 [1, 2, 5]</span>
+
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;billing&quot;</span> <span class="hljs-keyword">in</span> [<span class="hljs-string">&quot;billing&quot;</span>, <span class="hljs-string">&quot;technical&quot;</span>])   <span class="hljs-comment"># → True</span></code></pre></div>
+<aside class="callout callout-analogy"><div class="callout-label">Analogy</div><div class="callout-body"><p>a list is a <strong>train</strong>. Each carriage has a number starting from 0, and you can add or remove carriages.</p>
+</div></aside>
+<aside class="callout callout-warn"><div class="callout-label">Heads up</div><div class="callout-body"><p>⚠️ <strong>Two names, one list.</strong> <code>b = a</code> does <strong>not</strong> copy. Both names point at the same list, so changing one changes the other. Use <code>b = a.copy()</code> (or <code>a[:]</code>) to make a real copy:</p>
+<div class="code"><div class="code-bar"><span class="code-lang">python</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-python">a = [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>]; b = a; b.append(<span class="hljs-number">3</span>)
+<span class="hljs-built_in">print</span>(a)          <span class="hljs-comment"># → [1, 2, 3]     a changed too!</span>
+c = a.copy(); c.append(<span class="hljs-number">4</span>)
+<span class="hljs-built_in">print</span>(a, c)       <span class="hljs-comment"># → [1, 2, 3] [1, 2, 3, 4]</span></code></pre></div>
+</div></aside>
+<div class="divider" aria-hidden="true"><span></span><span></span><span></span></div>
+<h2 id="tuples-sets" class="sec"><a class="anchor" href="#tuples-sets" aria-label="Link to section">#</a><span class="sec-num">05</span><span class="sec-title">Tuples &amp; sets</span><span class="dur">8 min</span></h2>
+<div class="table-wrap"><table><thead><tr><th>Type</th>
+<th>What it is</th>
+<th>Where agents use it</th>
+</tr></thead><tbody><tr><td><strong>Tuple</strong> <code>(a, b)</code></td>
+<td>Like a list that <strong>can&#39;t be changed</strong></td>
+<td>Returning two things from a function, such as <code>(answer, tokens_used)</code></td>
+</tr><tr><td><strong>Set</strong> <code>{a, b}</code></td>
+<td>A bag of <strong>unique</strong> items, with no order and no repeats</td>
+<td>Removing duplicate documents, and fast &quot;have I seen this?&quot; checks</td>
+</tr></tbody></table></div>
+<h3 id="try-it-4"><a class="anchor" href="#try-it-4" aria-label="Link to section">#</a>Try it</h3>
+<div class="code"><div class="code-bar"><span class="code-lang">python</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-python"><span class="hljs-comment"># Tuple: fixed pair, and &quot;unpacking&quot; it into names</span>
+result = (<span class="hljs-string">&quot;billing&quot;</span>, <span class="hljs-number">0.93</span>)
+category, confidence = result
+<span class="hljs-built_in">print</span>(category, confidence)               <span class="hljs-comment"># → billing 0.93</span>
+
+<span class="hljs-comment"># Swap two values in one line</span>
+a, b = <span class="hljs-number">1</span>, <span class="hljs-number">2</span>
+a, b = b, a
+<span class="hljs-built_in">print</span>(a, b)                               <span class="hljs-comment"># → 2 1</span>
+
+<span class="hljs-comment"># Set: duplicates vanish</span>
+seen = {<span class="hljs-string">&quot;doc1&quot;</span>, <span class="hljs-string">&quot;doc2&quot;</span>, <span class="hljs-string">&quot;doc1&quot;</span>}
+<span class="hljs-built_in">print</span>(seen, <span class="hljs-built_in">len</span>(seen))                    <span class="hljs-comment"># → {&#x27;doc1&#x27;, &#x27;doc2&#x27;} 2   (order may vary)</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;doc2&quot;</span> <span class="hljs-keyword">in</span> seen)                     <span class="hljs-comment"># → True</span>
+
+<span class="hljs-comment"># Common trick: remove duplicates from a list</span>
+tickets = [<span class="hljs-string">&quot;refund&quot;</span>, <span class="hljs-string">&quot;crash&quot;</span>, <span class="hljs-string">&quot;refund&quot;</span>, <span class="hljs-string">&quot;login&quot;</span>]
+<span class="hljs-built_in">print</span>(<span class="hljs-built_in">sorted</span>(<span class="hljs-built_in">set</span>(tickets)))               <span class="hljs-comment"># → [&#x27;crash&#x27;, &#x27;login&#x27;, &#x27;refund&#x27;]</span>
+
+<span class="hljs-comment"># Set maths: what is in A but not in B?</span>
+allowed = {<span class="hljs-string">&quot;billing&quot;</span>, <span class="hljs-string">&quot;technical&quot;</span>, <span class="hljs-string">&quot;account&quot;</span>, <span class="hljs-string">&quot;other&quot;</span>}
+returned = {<span class="hljs-string">&quot;billing&quot;</span>, <span class="hljs-string">&quot;spam&quot;</span>}
+<span class="hljs-built_in">print</span>(returned - allowed)                 <span class="hljs-comment"># → {&#x27;spam&#x27;}       (invalid categories the model invented)</span></code></pre></div>
+<div class="divider" aria-hidden="true"><span></span><span></span><span></span></div>
+<h2 id="dictionaries" class="sec"><a class="anchor" href="#dictionaries" aria-label="Link to section">#</a><span class="sec-num">06</span><span class="sec-title">Dictionaries</span><span class="dur">15 min</span></h2>
+<p>A <strong>dictionary</strong> (dict) stores <strong>key → value</strong> pairs, written with <code>{ }</code>. It is the single most important Python type for AI work, because <strong>JSON becomes a dict</strong>.</p>
+<div class="table-wrap"><table><thead><tr><th>Tool</th>
+<th>What it does</th>
+<th>Where agents use it</th>
+</tr></thead><tbody><tr><td><code>{&quot;role&quot;: &quot;user&quot;}</code></td>
+<td>Make a dict</td>
+<td>Every message sent to an LLM is a dict</td>
+</tr><tr><td><code>d[&quot;key&quot;]</code></td>
+<td>Get a value (error if missing)</td>
+<td>Reading <code>response[&quot;usage&quot;]</code></td>
+</tr><tr><td><code>d.get(&quot;key&quot;, default)</code></td>
+<td>Get a value, or a default if missing</td>
+<td>Optional fields in an API reply</td>
+</tr><tr><td><code>d[&quot;key&quot;] = v</code></td>
+<td>Add or change</td>
+<td>Setting <code>body[&quot;system&quot;]</code> only when a system prompt exists</td>
+</tr><tr><td><code>&quot;key&quot; in d</code></td>
+<td>Is the key there?</td>
+<td>Checking if the model called a tool</td>
+</tr><tr><td><code>.keys()</code> <code>.values()</code> <code>.items()</code></td>
+<td>Loop over the parts</td>
+<td>Printing a token-usage summary</td>
+</tr><tr><td><code>{**a, **b}</code></td>
+<td>Merge dicts (b wins)</td>
+<td>Adding extra settings on top of defaults</td>
+</tr><tr><td><code>del d[&quot;key&quot;]</code> / <code>.pop(&quot;key&quot;)</code></td>
+<td>Remove a key</td>
+<td>Dropping a secret before logging</td>
+</tr></tbody></table></div>
+<h3 id="try-it-5"><a class="anchor" href="#try-it-5" aria-label="Link to section">#</a>Try it</h3>
+<div class="code"><div class="code-bar"><span class="code-lang">python</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-python">message = {<span class="hljs-string">&quot;role&quot;</span>: <span class="hljs-string">&quot;user&quot;</span>, <span class="hljs-string">&quot;content&quot;</span>: <span class="hljs-string">&quot;Refund please&quot;</span>}
+
+<span class="hljs-built_in">print</span>(message[<span class="hljs-string">&quot;role&quot;</span>])                    <span class="hljs-comment"># → user</span>
+<span class="hljs-built_in">print</span>(message.get(<span class="hljs-string">&quot;name&quot;</span>))                <span class="hljs-comment"># → None        (no crash for a missing key)</span>
+<span class="hljs-built_in">print</span>(message.get(<span class="hljs-string">&quot;name&quot;</span>, <span class="hljs-string">&quot;anonymous&quot;</span>))   <span class="hljs-comment"># → anonymous</span>
+
+message[<span class="hljs-string">&quot;content&quot;</span>] = <span class="hljs-string">&quot;Refund please, now&quot;</span>    <span class="hljs-comment"># change a value</span>
+message[<span class="hljs-string">&quot;id&quot;</span>] = <span class="hljs-number">7</span>                            <span class="hljs-comment"># add a new key</span>
+<span class="hljs-built_in">print</span>(message)
+<span class="hljs-comment"># → {&#x27;role&#x27;: &#x27;user&#x27;, &#x27;content&#x27;: &#x27;Refund please, now&#x27;, &#x27;id&#x27;: 7}</span>
+
+<span class="hljs-keyword">for</span> key, value <span class="hljs-keyword">in</span> message.items():
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{key:&lt;<span class="hljs-number">8</span>}</span> = <span class="hljs-subst">{value}</span>&quot;</span>)
+<span class="hljs-comment"># → role     = user</span>
+<span class="hljs-comment"># → content  = Refund please, now</span>
+<span class="hljs-comment"># → id       = 7</span>
+
+<span class="hljs-comment"># Merge: later wins</span>
+defaults = {<span class="hljs-string">&quot;max_tokens&quot;</span>: <span class="hljs-number">1024</span>, <span class="hljs-string">&quot;effort&quot;</span>: <span class="hljs-string">&quot;low&quot;</span>}
+overrides = {<span class="hljs-string">&quot;effort&quot;</span>: <span class="hljs-string">&quot;high&quot;</span>}
+<span class="hljs-built_in">print</span>({**defaults, **overrides})          <span class="hljs-comment"># → {&#x27;max_tokens&#x27;: 1024, &#x27;effort&#x27;: &#x27;high&#x27;}</span>
+
+<span class="hljs-comment"># Counting with a dict</span>
+counts = {}
+<span class="hljs-keyword">for</span> cat <span class="hljs-keyword">in</span> [<span class="hljs-string">&quot;billing&quot;</span>, <span class="hljs-string">&quot;technical&quot;</span>, <span class="hljs-string">&quot;billing&quot;</span>]:
+    counts[cat] = counts.get(cat, <span class="hljs-number">0</span>) + <span class="hljs-number">1</span>
+<span class="hljs-built_in">print</span>(counts)                             <span class="hljs-comment"># → {&#x27;billing&#x27;: 2, &#x27;technical&#x27;: 1}</span></code></pre></div>
+<h3 id="dicts-inside-lists-inside-dicts"><a class="anchor" href="#dicts-inside-lists-inside-dicts" aria-label="Link to section">#</a>Dicts inside lists inside dicts</h3>
+<p>An API reply is exactly this, nested. Practise reading it:</p>
+<div class="code"><div class="code-bar"><span class="code-lang">python</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-python">reply = {
+    <span class="hljs-string">&quot;model&quot;</span>: <span class="hljs-string">&quot;claude-opus-5-5&quot;</span>,
+    <span class="hljs-string">&quot;stop_reason&quot;</span>: <span class="hljs-string">&quot;end_turn&quot;</span>,
+    <span class="hljs-string">&quot;content&quot;</span>: [
+        {<span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;thinking&quot;</span>, <span class="hljs-string">&quot;thinking&quot;</span>: <span class="hljs-string">&quot;&quot;</span>},
+        {<span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;text&quot;</span>, <span class="hljs-string">&quot;text&quot;</span>: <span class="hljs-string">&quot;billing&quot;</span>},
+    ],
+    <span class="hljs-string">&quot;usage&quot;</span>: {<span class="hljs-string">&quot;input_tokens&quot;</span>: <span class="hljs-number">41</span>, <span class="hljs-string">&quot;output_tokens&quot;</span>: <span class="hljs-number">3</span>},
+}
+
+<span class="hljs-built_in">print</span>(reply[<span class="hljs-string">&quot;usage&quot;</span>][<span class="hljs-string">&quot;input_tokens&quot;</span>])     <span class="hljs-comment"># → 41</span>
+<span class="hljs-built_in">print</span>(reply[<span class="hljs-string">&quot;content&quot;</span>][<span class="hljs-number">1</span>][<span class="hljs-string">&quot;text&quot;</span>])        <span class="hljs-comment"># → billing</span>
+<span class="hljs-built_in">print</span>(reply.get(<span class="hljs-string">&quot;stop_details&quot;</span>))          <span class="hljs-comment"># → None</span></code></pre></div>
+<p>Read <code>reply[&quot;content&quot;][1][&quot;text&quot;]</code> from left to right: the dict → its <code>content</code> key (a list) → item number 1 (a dict) → its <code>text</code> key.</p>
+<aside class="callout callout-analogy"><div class="callout-label">Analogy</div><div class="callout-body"><p>a dict is a <strong>phone book</strong>. You don&#39;t look up &quot;the 3rd entry&quot;, you look up a <strong>name</strong> and get a number.</p>
+</div></aside>
+<aside class="callout callout-warn"><div class="callout-label">Heads up</div><div class="callout-body"><p>⚠️ <strong><code>d[&quot;x&quot;]</code> crashes with <code>KeyError</code> if <code>x</code> is missing.</strong> For data from outside (APIs, LLMs), prefer <code>d.get(&quot;x&quot;)</code>.</p>
+</div></aside>
+<div class="divider" aria-hidden="true"><span></span><span></span><span></span></div>
+<h2 id="conditions" class="sec"><a class="anchor" href="#conditions" aria-label="Link to section">#</a><span class="sec-num">07</span><span class="sec-title">Conditions</span><span class="dur">10 min</span></h2>
+<div class="table-wrap"><table><thead><tr><th>Tool</th>
+<th>What it does</th>
+<th>Where agents use it</th>
+</tr></thead><tbody><tr><td><code>if / elif / else</code></td>
+<td>Choose a path</td>
+<td>&quot;If the model asked for a tool, run it. Otherwise, show the answer.&quot;</td>
+</tr><tr><td><code>== != &lt; &gt; &lt;= &gt;=</code></td>
+<td>Compare</td>
+<td><code>if tokens &gt; 1000</code></td>
+</tr><tr><td><code>and</code>, <code>or</code>, <code>not</code></td>
+<td>Combine tests</td>
+<td>&quot;Rate limited <strong>or</strong> server error, so retry&quot;</td>
+</tr><tr><td><code>in</code></td>
+<td>Is it one of these?</td>
+<td><code>if status in {429, 500, 529}</code></td>
+</tr><tr><td><code>x if test else y</code></td>
+<td>One-line choice</td>
+<td><code>label = &quot;ok&quot; if score &gt; 0.8 else &quot;check&quot;</code></td>
+</tr><tr><td>Truthiness</td>
+<td>Empty things count as False</td>
+<td><code>if not messages:</code> means &quot;no messages yet&quot;</td>
+</tr></tbody></table></div>
+<h3 id="try-it-6"><a class="anchor" href="#try-it-6" aria-label="Link to section">#</a>Try it</h3>
+<div class="code"><div class="code-bar"><span class="code-lang">python</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-python">status = <span class="hljs-number">429</span>
+
+<span class="hljs-keyword">if</span> status == <span class="hljs-number">200</span>:
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;success&quot;</span>)
+<span class="hljs-keyword">elif</span> status <span class="hljs-keyword">in</span> {<span class="hljs-number">429</span>, <span class="hljs-number">500</span>, <span class="hljs-number">529</span>}:
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;retry later&quot;</span>)
+<span class="hljs-keyword">else</span>:
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;give up&quot;</span>)
+<span class="hljs-comment"># → retry later</span>
+
+<span class="hljs-comment"># one-line version</span>
+confidence = <span class="hljs-number">0.62</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;auto-reply&quot;</span> <span class="hljs-keyword">if</span> confidence &gt;= <span class="hljs-number">0.8</span> <span class="hljs-keyword">else</span> <span class="hljs-string">&quot;send to a human&quot;</span>)    <span class="hljs-comment"># → send to a human</span>
+
+<span class="hljs-comment"># and / or / not</span>
+rate_limited, server_error = <span class="hljs-literal">True</span>, <span class="hljs-literal">False</span>
+<span class="hljs-built_in">print</span>(rate_limited <span class="hljs-keyword">or</span> server_error)       <span class="hljs-comment"># → True</span>
+<span class="hljs-built_in">print</span>(rate_limited <span class="hljs-keyword">and</span> server_error)      <span class="hljs-comment"># → False</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-keyword">not</span> rate_limited)                   <span class="hljs-comment"># → False</span></code></pre></div>
+<h3 id="truthy-and-falsy"><a class="anchor" href="#truthy-and-falsy" aria-label="Link to section">#</a>Truthy and falsy</h3>
+<p>These all count as <strong>False</strong> in an <code>if</code>: <code>False</code>, <code>None</code>, <code>0</code>, <code>0.0</code>, <code>&quot;&quot;</code> (empty text), <code>[]</code> (empty list), <code>{}</code> (empty dict). Almost everything else is <strong>True</strong>.</p>
+<div class="code"><div class="code-bar"><span class="code-lang">python</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-python"><span class="hljs-keyword">for</span> value <span class="hljs-keyword">in</span> [<span class="hljs-number">0</span>, <span class="hljs-number">1</span>, <span class="hljs-string">&quot;&quot;</span>, <span class="hljs-string">&quot;hi&quot;</span>, [], [<span class="hljs-number">1</span>], <span class="hljs-literal">None</span>]:
+    <span class="hljs-built_in">print</span>(<span class="hljs-built_in">repr</span>(value), <span class="hljs-string">&quot;→&quot;</span>, <span class="hljs-built_in">bool</span>(value))
+<span class="hljs-comment"># → 0 → False</span>
+<span class="hljs-comment"># → 1 → True</span>
+<span class="hljs-comment"># → &#x27;&#x27; → False</span>
+<span class="hljs-comment"># → &#x27;hi&#x27; → True</span>
+<span class="hljs-comment"># → [] → False</span>
+<span class="hljs-comment"># → [1] → True</span>
+<span class="hljs-comment"># → None → False</span>
+
+messages = []
+<span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> messages:
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;start a new conversation&quot;</span>)     <span class="hljs-comment"># → start a new conversation</span></code></pre></div>
+<aside class="callout callout-warn"><div class="callout-label">Heads up</div><div class="callout-body"><p>⚠️ <strong><code>=</code> vs <code>==</code>.</strong> One equals sign <strong>stores</strong> a value (<code>x = 5</code>). Two <strong>compare</strong> (<code>x == 5</code>). And always check <code>None</code> with <code>is None</code>.</p>
+</div></aside>
+<aside class="callout callout-warn"><div class="callout-label">Heads up</div><div class="callout-body"><p>⚠️ <strong>Watch out with <code>0</code>.</strong> <code>if confidence:</code> is False when confidence is <code>0.0</code>, even though <code>0.0</code> is a real answer. When 0 is valid, write <code>if confidence is not None:</code>.</p>
+</div></aside>
+<div class="divider" aria-hidden="true"><span></span><span></span><span></span></div>
+<h2 id="loops" class="sec"><a class="anchor" href="#loops" aria-label="Link to section">#</a><span class="sec-num">08</span><span class="sec-title">Loops</span><span class="dur">12 min</span></h2>
+<div class="table-wrap"><table><thead><tr><th>Tool</th>
+<th>What it does</th>
+<th>Where agents use it</th>
+</tr></thead><tbody><tr><td><code>for x in items:</code></td>
+<td>Do something for each item</td>
+<td>Classify each ticket</td>
+</tr><tr><td><code>range(n)</code></td>
+<td>Count 0 to n-1</td>
+<td>Retry up to 3 times</td>
+</tr><tr><td><code>enumerate(items)</code></td>
+<td>Item <strong>and</strong> its position</td>
+<td>Numbering results &quot;1. 2. 3.&quot;</td>
+</tr><tr><td><code>zip(a, b)</code></td>
+<td>Walk two lists together</td>
+<td>Pair each ticket with its answer</td>
+</tr><tr><td><code>while cond:</code></td>
+<td>Repeat until something changes</td>
+<td><strong>The agent loop</strong>: keep going until the model stops asking for tools</td>
+</tr><tr><td><code>break</code> / <code>continue</code></td>
+<td>Stop the loop / skip to the next item</td>
+<td>Stop when a final answer arrives</td>
+</tr></tbody></table></div>
+<h3 id="try-it-7"><a class="anchor" href="#try-it-7" aria-label="Link to section">#</a>Try it</h3>
+<div class="code"><div class="code-bar"><span class="code-lang">python</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-python">tickets = [<span class="hljs-string">&quot;charged twice&quot;</span>, <span class="hljs-string">&quot;app crashes&quot;</span>, <span class="hljs-string">&quot;forgot password&quot;</span>]
+
+<span class="hljs-keyword">for</span> t <span class="hljs-keyword">in</span> tickets:
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;sorting:&quot;</span>, t)
+<span class="hljs-comment"># → sorting: charged twice</span>
+<span class="hljs-comment"># → sorting: app crashes</span>
+<span class="hljs-comment"># → sorting: forgot password</span>
+
+<span class="hljs-keyword">for</span> i, t <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(tickets, start=<span class="hljs-number">1</span>):
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{i}</span>. <span class="hljs-subst">{t}</span>&quot;</span>)
+<span class="hljs-comment"># → 1. charged twice</span>
+<span class="hljs-comment"># → 2. app crashes</span>
+<span class="hljs-comment"># → 3. forgot password</span>
+
+answers = [<span class="hljs-string">&quot;billing&quot;</span>, <span class="hljs-string">&quot;technical&quot;</span>, <span class="hljs-string">&quot;account&quot;</span>]
+<span class="hljs-keyword">for</span> t, a <span class="hljs-keyword">in</span> <span class="hljs-built_in">zip</span>(tickets, answers):
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{t:&lt;<span class="hljs-number">16</span>}</span> → <span class="hljs-subst">{a}</span>&quot;</span>)
+<span class="hljs-comment"># → charged twice    → billing</span>
+<span class="hljs-comment"># → app crashes      → technical</span>
+<span class="hljs-comment"># → forgot password  → account</span>
+
+<span class="hljs-built_in">print</span>(<span class="hljs-built_in">list</span>(<span class="hljs-built_in">range</span>(<span class="hljs-number">3</span>)))                     <span class="hljs-comment"># → [0, 1, 2]</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-built_in">list</span>(<span class="hljs-built_in">range</span>(<span class="hljs-number">2</span>, <span class="hljs-number">10</span>, <span class="hljs-number">3</span>)))              <span class="hljs-comment"># → [2, 5, 8]      (start, stop, step)</span></code></pre></div>
+<h3 id="while-the-heart-of-every-agent"><a class="anchor" href="#while-the-heart-of-every-agent" aria-label="Link to section">#</a><code>while</code>, the heart of every agent</h3>
+<p>An <strong>agent</strong> is, at its core, a loop: ask the model, if it wants a tool then run the tool, feed the result back, and repeat until it gives a final answer. Here is the skeleton with a fake model so you can run it:</p>
+<div class="code"><div class="code-bar"><span class="code-lang">python</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">fake_model</span>(<span class="hljs-params">step</span>):                      <span class="hljs-comment"># pretends to be an LLM</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-string">&quot;call_tool&quot;</span> <span class="hljs-keyword">if</span> step &lt; <span class="hljs-number">3</span> <span class="hljs-keyword">else</span> <span class="hljs-string">&quot;final_answer&quot;</span>
+
+step = <span class="hljs-number">0</span>
+<span class="hljs-keyword">while</span> <span class="hljs-literal">True</span>:
+    action = fake_model(step)
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;step <span class="hljs-subst">{step}</span>: model says <span class="hljs-subst">{action}</span>&quot;</span>)
+    <span class="hljs-keyword">if</span> action == <span class="hljs-string">&quot;final_answer&quot;</span>:
+        <span class="hljs-keyword">break</span>                              <span class="hljs-comment"># leave the loop</span>
+    step += <span class="hljs-number">1</span>                              <span class="hljs-comment"># &quot;ran the tool&quot;, go round again</span>
+<span class="hljs-comment"># → step 0: model says call_tool</span>
+<span class="hljs-comment"># → step 1: model says call_tool</span>
+<span class="hljs-comment"># → step 2: model says call_tool</span>
+<span class="hljs-comment"># → step 3: model says final_answer</span></code></pre></div>
+<p>A safe agent also has a <strong>maximum number of steps</strong>, so a confused model can&#39;t loop forever (and spend your money):</p>
+<div class="code"><div class="code-bar"><span class="code-lang">python</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-python">MAX_STEPS = <span class="hljs-number">5</span>
+<span class="hljs-keyword">for</span> step <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(MAX_STEPS):
+    <span class="hljs-keyword">if</span> fake_model(step) == <span class="hljs-string">&quot;final_answer&quot;</span>:
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;done at step&quot;</span>, step)       <span class="hljs-comment"># → done at step 3</span>
+        <span class="hljs-keyword">break</span>
+<span class="hljs-keyword">else</span>:
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;gave up: too many steps&quot;</span>)      <span class="hljs-comment"># runs only if the loop never hit break</span></code></pre></div>
+<aside class="callout callout-warn"><div class="callout-label">Heads up</div><div class="callout-body"><p>⚠️ <strong>Don&#39;t change a list while looping over it.</strong> Build a new list instead (see comprehensions next).</p>
+</div></aside>
+<div class="divider" aria-hidden="true"><span></span><span></span><span></span></div>
+<h2 id="comprehensions" class="sec"><a class="anchor" href="#comprehensions" aria-label="Link to section">#</a><span class="sec-num">09</span><span class="sec-title">Comprehensions</span><span class="dur">8 min</span></h2>
+<p>A <strong>comprehension</strong> builds a new list (or dict, or set) from another one <strong>in a single line</strong>.</p>
+<div class="table-wrap"><table><thead><tr><th>Form</th>
+<th>What it does</th>
+<th>Where agents use it</th>
+</tr></thead><tbody><tr><td><code>[f(x) for x in items]</code></td>
+<td>Transform every item</td>
+<td>Pull <code>.text</code> out of each content block</td>
+</tr><tr><td><code>[x for x in items if test]</code></td>
+<td>Keep only matching items</td>
+<td>Keep only blocks with <code>type == &quot;text&quot;</code></td>
+</tr><tr><td><code>{k: v for ...}</code></td>
+<td>Build a dict</td>
+<td>Map ticket id → answer</td>
+</tr><tr><td><code>{x for x in items}</code></td>
+<td>Build a set</td>
+<td>Unique categories</td>
+</tr><tr><td><code>(f(x) for x in items)</code></td>
+<td>Generator: lazy, nothing computed yet</td>
+<td>Feeding many jobs to <code>asyncio.gather(*...)</code></td>
+</tr></tbody></table></div>
+<h3 id="try-it-8"><a class="anchor" href="#try-it-8" aria-label="Link to section">#</a>Try it</h3>
+<div class="code"><div class="code-bar"><span class="code-lang">python</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-python">nums = [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-number">4</span>, <span class="hljs-number">5</span>, <span class="hljs-number">6</span>]
+<span class="hljs-built_in">print</span>([n * <span class="hljs-number">10</span> <span class="hljs-keyword">for</span> n <span class="hljs-keyword">in</span> nums])             <span class="hljs-comment"># → [10, 20, 30, 40, 50, 60]</span>
+<span class="hljs-built_in">print</span>([n <span class="hljs-keyword">for</span> n <span class="hljs-keyword">in</span> nums <span class="hljs-keyword">if</span> n % <span class="hljs-number">2</span> == <span class="hljs-number">0</span>])    <span class="hljs-comment"># → [2, 4, 6]</span>
+
+<span class="hljs-comment"># The exact line you will write for every LLM reply:</span>
+blocks = [{<span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;thinking&quot;</span>, <span class="hljs-string">&quot;thinking&quot;</span>: <span class="hljs-string">&quot;&quot;</span>}, {<span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;text&quot;</span>, <span class="hljs-string">&quot;text&quot;</span>: <span class="hljs-string">&quot;billing&quot;</span>}]
+text = <span class="hljs-string">&quot;&quot;</span>.join(b[<span class="hljs-string">&quot;text&quot;</span>] <span class="hljs-keyword">for</span> b <span class="hljs-keyword">in</span> blocks <span class="hljs-keyword">if</span> b[<span class="hljs-string">&quot;type&quot;</span>] == <span class="hljs-string">&quot;text&quot;</span>)
+<span class="hljs-built_in">print</span>(text)                               <span class="hljs-comment"># → billing</span>
+
+<span class="hljs-comment"># dict comprehension: ticket id → length of ticket</span>
+tickets = {<span class="hljs-number">1</span>: <span class="hljs-string">&quot;charged twice&quot;</span>, <span class="hljs-number">2</span>: <span class="hljs-string">&quot;app crashes&quot;</span>}
+<span class="hljs-built_in">print</span>({tid: <span class="hljs-built_in">len</span>(t) <span class="hljs-keyword">for</span> tid, t <span class="hljs-keyword">in</span> tickets.items()})    <span class="hljs-comment"># → {1: 13, 2: 11}</span>
+
+<span class="hljs-comment"># the same thing written as a plain loop, to show it&#x27;s only shorthand</span>
+out = []
+<span class="hljs-keyword">for</span> n <span class="hljs-keyword">in</span> nums:
+    <span class="hljs-keyword">if</span> n % <span class="hljs-number">2</span> == <span class="hljs-number">0</span>:
+        out.append(n * <span class="hljs-number">10</span>)
+<span class="hljs-built_in">print</span>(out)                                <span class="hljs-comment"># → [20, 40, 60]</span>
+<span class="hljs-built_in">print</span>([n * <span class="hljs-number">10</span> <span class="hljs-keyword">for</span> n <span class="hljs-keyword">in</span> nums <span class="hljs-keyword">if</span> n % <span class="hljs-number">2</span> == <span class="hljs-number">0</span>])   <span class="hljs-comment"># → [20, 40, 60]</span></code></pre></div>
+<aside class="callout callout-tip"><div class="callout-label">Tip</div><div class="callout-body"><p>💡 <strong>Rule of thumb.</strong> If the comprehension doesn&#39;t fit comfortably on one line or needs two <code>if</code>s, write a normal loop. Readable beats clever.</p>
+</div></aside>
+<div class="divider" aria-hidden="true"><span></span><span></span><span></span></div>
+<h2 id="functions" class="sec"><a class="anchor" href="#functions" aria-label="Link to section">#</a><span class="sec-num">10</span><span class="sec-title">Functions</span><span class="dur">15 min</span></h2>
+<p>A <strong>function</strong> is a named, reusable piece of code. Agents are made of functions: <strong>each tool an agent can use is just a Python function</strong>.</p>
+<div class="table-wrap"><table><thead><tr><th>Feature</th>
+<th>What it does</th>
+<th>Where agents use it</th>
+</tr></thead><tbody><tr><td><code>def name(args):</code></td>
+<td>Define a function</td>
+<td>Every tool: <code>get_weather</code>, <code>send_email</code>, <code>search_docs</code></td>
+</tr><tr><td><code>return value</code></td>
+<td>Hand back a result</td>
+<td>The tool&#39;s output goes back to the model</td>
+</tr><tr><td>Default values <code>x=3</code></td>
+<td>Argument is optional</td>
+<td><code>max_retries=3</code></td>
+</tr><tr><td>Keyword arguments <code>f(x=1)</code></td>
+<td>Pass by name</td>
+<td><code>client.complete(prompt, effort=&quot;low&quot;)</code></td>
+</tr><tr><td><code>*args</code> / <code>**kwargs</code></td>
+<td>Accept any number of extras</td>
+<td>Wrappers that forward their arguments to another function</td>
+</tr><tr><td>Docstring <code>&quot;&quot;&quot;...&quot;&quot;&quot;</code></td>
+<td>Describes the function</td>
+<td><strong>Frameworks send this text to the LLM</strong> so it knows what a tool does</td>
+</tr><tr><td><code>lambda x: ...</code></td>
+<td>A tiny unnamed function</td>
+<td>Sorting results by score</td>
+</tr></tbody></table></div>
+<h3 id="try-it-9"><a class="anchor" href="#try-it-9" aria-label="Link to section">#</a>Try it</h3>
+<div class="code"><div class="code-bar"><span class="code-lang">python</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">greet</span>(<span class="hljs-params">name, greeting=<span class="hljs-string">&quot;Hello&quot;</span></span>):
+    <span class="hljs-string">&quot;&quot;&quot;Return a greeting for the given name.&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-string">f&quot;<span class="hljs-subst">{greeting}</span>, <span class="hljs-subst">{name}</span>!&quot;</span>
+
+<span class="hljs-built_in">print</span>(greet(<span class="hljs-string">&quot;Asha&quot;</span>))                       <span class="hljs-comment"># → Hello, Asha!</span>
+<span class="hljs-built_in">print</span>(greet(<span class="hljs-string">&quot;Asha&quot;</span>, greeting=<span class="hljs-string">&quot;Namaste&quot;</span>))   <span class="hljs-comment"># → Namaste, Asha!</span>
+<span class="hljs-built_in">print</span>(greet(greeting=<span class="hljs-string">&quot;Hi&quot;</span>, name=<span class="hljs-string">&quot;Ravi&quot;</span>))   <span class="hljs-comment"># → Hi, Ravi!     (order doesn&#x27;t matter when named)</span>
+<span class="hljs-built_in">print</span>(greet.__doc__)                       <span class="hljs-comment"># → Return a greeting for the given name.</span></code></pre></div>
+<h3 id="returning-more-than-one-thing"><a class="anchor" href="#returning-more-than-one-thing" aria-label="Link to section">#</a>Returning more than one thing</h3>
+<div class="code"><div class="code-bar"><span class="code-lang">python</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">classify</span>(<span class="hljs-params">text</span>):
+    category = <span class="hljs-string">&quot;billing&quot;</span> <span class="hljs-keyword">if</span> <span class="hljs-string">&quot;charged&quot;</span> <span class="hljs-keyword">in</span> text <span class="hljs-keyword">else</span> <span class="hljs-string">&quot;other&quot;</span>
+    confidence = <span class="hljs-number">0.9</span> <span class="hljs-keyword">if</span> category == <span class="hljs-string">&quot;billing&quot;</span> <span class="hljs-keyword">else</span> <span class="hljs-number">0.4</span>
+    <span class="hljs-keyword">return</span> category, confidence            <span class="hljs-comment"># really a tuple</span>
+
+cat, conf = classify(<span class="hljs-string">&quot;I was charged twice&quot;</span>)
+<span class="hljs-built_in">print</span>(cat, conf)                           <span class="hljs-comment"># → billing 0.9</span></code></pre></div>
+<h3 id="a-tool-is-just-a-function"><a class="anchor" href="#a-tool-is-just-a-function" aria-label="Link to section">#</a>A tool is just a function</h3>
+<p>This is how an agent&#39;s tool looks. The model never runs the function. It asks <strong>you</strong> to, by name and arguments, and you call it:</p>
+<div class="code"><div class="code-bar"><span class="code-lang">python</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">get_order_status</span>(<span class="hljs-params">order_id: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">str</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Look up the shipping status of an order.&quot;&quot;&quot;</span>
+    fake_database = {<span class="hljs-number">101</span>: <span class="hljs-string">&quot;shipped&quot;</span>, <span class="hljs-number">102</span>: <span class="hljs-string">&quot;packing&quot;</span>}
+    <span class="hljs-keyword">return</span> fake_database.get(order_id, <span class="hljs-string">&quot;not found&quot;</span>)
+
+<span class="hljs-comment"># Pretend the model said: call get_order_status with {&quot;order_id&quot;: 101}</span>
+tools = {<span class="hljs-string">&quot;get_order_status&quot;</span>: get_order_status}     <span class="hljs-comment"># a dict of name → function</span>
+requested = {<span class="hljs-string">&quot;name&quot;</span>: <span class="hljs-string">&quot;get_order_status&quot;</span>, <span class="hljs-string">&quot;arguments&quot;</span>: {<span class="hljs-string">&quot;order_id&quot;</span>: <span class="hljs-number">101</span>}}
+
+result = tools[requested[<span class="hljs-string">&quot;name&quot;</span>]](**requested[<span class="hljs-string">&quot;arguments&quot;</span>])
+<span class="hljs-built_in">print</span>(result)                              <span class="hljs-comment"># → shipped</span></code></pre></div>
+<p>The key line is <code>tools[name](**arguments)</code>. A function stored in a dict is looked up by name, and <code>**</code> unpacks a dict into keyword arguments. You&#39;ll write this in the agents weeks.</p>
+<h3 id="args-and-kwargs"><a class="anchor" href="#args-and-kwargs" aria-label="Link to section">#</a><code>*args</code> and <code>**kwargs</code></h3>
+<div class="code"><div class="code-bar"><span class="code-lang">python</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">show</span>(<span class="hljs-params">*args, **kwargs</span>):
+    <span class="hljs-built_in">print</span>(args, kwargs)
+
+show(<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, model=<span class="hljs-string">&quot;opus&quot;</span>, effort=<span class="hljs-string">&quot;low&quot;</span>)     <span class="hljs-comment"># → (1, 2) {&#x27;model&#x27;: &#x27;opus&#x27;, &#x27;effort&#x27;: &#x27;low&#x27;}</span></code></pre></div>
+<p><code>*args</code> collects extra positional values into a tuple. <code>**kwargs</code> collects extra named values into a dict.</p>
+<h3 id="lambda"><a class="anchor" href="#lambda" aria-label="Link to section">#</a><code>lambda</code></h3>
+<div class="code"><div class="code-bar"><span class="code-lang">python</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-python">results = [(<span class="hljs-string">&quot;a&quot;</span>, <span class="hljs-number">0.4</span>), (<span class="hljs-string">&quot;b&quot;</span>, <span class="hljs-number">0.9</span>), (<span class="hljs-string">&quot;c&quot;</span>, <span class="hljs-number">0.7</span>)]
+best_first = <span class="hljs-built_in">sorted</span>(results, key=<span class="hljs-keyword">lambda</span> r: r[<span class="hljs-number">1</span>], reverse=<span class="hljs-literal">True</span>)
+<span class="hljs-built_in">print</span>(best_first)                          <span class="hljs-comment"># → [(&#x27;b&#x27;, 0.9), (&#x27;c&#x27;, 0.7), (&#x27;a&#x27;, 0.4)]</span></code></pre></div>
+<aside class="callout callout-warn"><div class="callout-label">Heads up</div><div class="callout-body"><p>⚠️ <strong>Never use a list or dict as a default value</strong> (<code>def f(items=[])</code>). It&#39;s created once and shared by every call. Use <code>items=None</code> and create the list inside the function.</p>
+</div></aside>
+<aside class="callout callout-warn"><div class="callout-label">Heads up</div><div class="callout-body"><p>⚠️ <strong>No <code>return</code> means the function gives back <code>None</code>.</strong> If your variable is unexpectedly <code>None</code>, check that the function actually returns something.</p>
+</div></aside>
+<div class="divider" aria-hidden="true"><span></span><span></span><span></span></div>
+<h2 id="built-in-helpers" class="sec"><a class="anchor" href="#built-in-helpers" aria-label="Link to section">#</a><span class="sec-num">11</span><span class="sec-title">Built-in helpers</span><span class="dur">8 min</span></h2>
+<p>Python includes a toolbox that needs no <code>import</code>.</p>
+<div class="table-wrap"><table><thead><tr><th>Helper</th>
+<th>What it does</th>
+<th>Where agents use it</th>
+</tr></thead><tbody><tr><td><code>len(x)</code></td>
+<td>How many items</td>
+<td>Checking the size of a history</td>
+</tr><tr><td><code>sum(x)</code>, <code>min(x)</code>, <code>max(x)</code></td>
+<td>Total, smallest, largest</td>
+<td>Total tokens across many calls</td>
+</tr><tr><td><code>sorted(x, key=...)</code></td>
+<td>Sorted copy</td>
+<td>Ranking documents by score</td>
+</tr><tr><td><code>any(...)</code> / <code>all(...)</code></td>
+<td>&quot;Is at least one / every one true?&quot;</td>
+<td>&quot;Did any block ask for a tool?&quot;</td>
+</tr><tr><td><code>isinstance(x, type)</code></td>
+<td>&quot;Is this a ...?&quot;</td>
+<td>Telling a result from an error in a list</td>
+</tr><tr><td><code>str() int() float() list() dict() set()</code></td>
+<td>Convert types</td>
+<td>Turning a number into text for a prompt</td>
+</tr><tr><td><code>print(..., end=&quot;&quot;, flush=True)</code></td>
+<td>Print without a newline</td>
+<td><strong>Streaming</strong>: showing an answer piece by piece</td>
+</tr><tr><td><code>repr(x)</code></td>
+<td>The developer view of a value</td>
+<td>Seeing hidden spaces and newlines in an LLM reply</td>
+</tr></tbody></table></div>
+<h3 id="try-it-10"><a class="anchor" href="#try-it-10" aria-label="Link to section">#</a>Try it</h3>
+<div class="code"><div class="code-bar"><span class="code-lang">python</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-python">usage = [<span class="hljs-number">180</span>, <span class="hljs-number">175</span>, <span class="hljs-number">190</span>]
+<span class="hljs-built_in">print</span>(<span class="hljs-built_in">len</span>(usage), <span class="hljs-built_in">sum</span>(usage), <span class="hljs-built_in">min</span>(usage), <span class="hljs-built_in">max</span>(usage))     <span class="hljs-comment"># → 3 545 175 190</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-built_in">sum</span>(usage) / <span class="hljs-built_in">len</span>(usage))                            <span class="hljs-comment"># → 181.66666666666666</span>
+
+blocks = [{<span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;text&quot;</span>}, {<span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;tool_use&quot;</span>}]
+<span class="hljs-built_in">print</span>(<span class="hljs-built_in">any</span>(b[<span class="hljs-string">&quot;type&quot;</span>] == <span class="hljs-string">&quot;tool_use&quot;</span> <span class="hljs-keyword">for</span> b <span class="hljs-keyword">in</span> blocks))       <span class="hljs-comment"># → True   (the model wants a tool)</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-built_in">all</span>(b[<span class="hljs-string">&quot;type&quot;</span>] == <span class="hljs-string">&quot;text&quot;</span> <span class="hljs-keyword">for</span> b <span class="hljs-keyword">in</span> blocks))           <span class="hljs-comment"># → False</span>
+
+results = [<span class="hljs-string">&quot;billing&quot;</span>, ValueError(<span class="hljs-string">&quot;boom&quot;</span>), <span class="hljs-string">&quot;other&quot;</span>]        <span class="hljs-comment"># a result list can contain errors</span>
+<span class="hljs-built_in">print</span>([<span class="hljs-built_in">isinstance</span>(r, Exception) <span class="hljs-keyword">for</span> r <span class="hljs-keyword">in</span> results])        <span class="hljs-comment"># → [False, True, False]</span>
+
+<span class="hljs-comment"># Streaming effect: print pieces on the same line</span>
+<span class="hljs-keyword">import</span> time
+<span class="hljs-keyword">for</span> piece <span class="hljs-keyword">in</span> [<span class="hljs-string">&quot;Hel&quot;</span>, <span class="hljs-string">&quot;lo &quot;</span>, <span class="hljs-string">&quot;agents!&quot;</span>]:
+    <span class="hljs-built_in">print</span>(piece, end=<span class="hljs-string">&quot;&quot;</span>, flush=<span class="hljs-literal">True</span>)
+    time.sleep(<span class="hljs-number">0.2</span>)
+<span class="hljs-built_in">print</span>()                                                   <span class="hljs-comment"># → Hello agents!</span>
+
+<span class="hljs-built_in">print</span>(<span class="hljs-built_in">repr</span>(<span class="hljs-string">&quot;  billing\n&quot;</span>))                                <span class="hljs-comment"># → &#x27;  billing\n&#x27;</span></code></pre></div>
+<div class="divider" aria-hidden="true"><span></span><span></span><span></span></div>
+<h2 id="errors-try-except" class="sec"><a class="anchor" href="#errors-try-except" aria-label="Link to section">#</a><span class="sec-num">12</span><span class="sec-title">Errors &amp; <code>try / except</code></span><span class="dur">10 min</span></h2>
+<p>Things go wrong all the time in AI apps: the network drops, the API returns 429, the model sends broken JSON. <strong><code>try / except</code></strong> lets your program deal with it instead of crashing.</p>
+<div class="table-wrap"><table><thead><tr><th>Tool</th>
+<th>What it does</th>
+<th>Where agents use it</th>
+</tr></thead><tbody><tr><td><code>try: ... except X:</code></td>
+<td>Run code, and handle an error of type X</td>
+<td>Catch a timeout and retry</td>
+</tr><tr><td><code>except (A, B):</code></td>
+<td>Handle several types</td>
+<td>&quot;Timeout or connection error&quot;</td>
+</tr><tr><td><code>else:</code></td>
+<td>Runs if there was <strong>no</strong> error</td>
+<td>Use the result only if the call worked</td>
+</tr><tr><td><code>finally:</code></td>
+<td><strong>Always</strong> runs</td>
+<td>Close a connection no matter what</td>
+</tr><tr><td><code>raise X(&quot;message&quot;)</code></td>
+<td>Raise an error yourself</td>
+<td>Reject a bad tool argument</td>
+</tr><tr><td>Custom error class</td>
+<td>Your own named error</td>
+<td><code>LLMRateLimitError</code>, so callers can react</td>
+</tr></tbody></table></div>
+<h3 id="try-it-11"><a class="anchor" href="#try-it-11" aria-label="Link to section">#</a>Try it</h3>
+<div class="code"><div class="code-bar"><span class="code-lang">python</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">to_number</span>(<span class="hljs-params">text</span>):
+    <span class="hljs-keyword">try</span>:
+        <span class="hljs-keyword">return</span> <span class="hljs-built_in">int</span>(text)
+    <span class="hljs-keyword">except</span> ValueError:
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;&#x27;<span class="hljs-subst">{text}</span>&#x27; is not a number&quot;</span>)
+        <span class="hljs-keyword">return</span> <span class="hljs-literal">None</span>
+
+<span class="hljs-built_in">print</span>(to_number(<span class="hljs-string">&quot;42&quot;</span>))                    <span class="hljs-comment"># → 42</span>
+<span class="hljs-built_in">print</span>(to_number(<span class="hljs-string">&quot;abc&quot;</span>))                   <span class="hljs-comment"># → &#x27;abc&#x27; is not a number   then   None</span></code></pre></div>
+<h3 id="catching-what-you-expect"><a class="anchor" href="#catching-what-you-expect" aria-label="Link to section">#</a>Catching what you expect</h3>
+<div class="code"><div class="code-bar"><span class="code-lang">python</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> json
+
+llm_reply = <span class="hljs-string">&#x27;{&quot;category&quot;: &quot;billing&quot;&#x27;</span>      <span class="hljs-comment"># broken JSON: the closing } is missing</span>
+
+<span class="hljs-keyword">try</span>:
+    data = json.loads(llm_reply)
+<span class="hljs-keyword">except</span> json.JSONDecodeError <span class="hljs-keyword">as</span> e:
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;model returned invalid JSON:&quot;</span>, e.msg)    <span class="hljs-comment"># → model returned invalid JSON: Expecting &#x27;,&#x27; delimiter</span>
+    data = <span class="hljs-literal">None</span>
+<span class="hljs-keyword">else</span>:
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;parsed fine&quot;</span>)
+<span class="hljs-keyword">finally</span>:
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;this always runs&quot;</span>)                        <span class="hljs-comment"># → this always runs</span></code></pre></div>
+<h3 id="raising-your-own-errors"><a class="anchor" href="#raising-your-own-errors" aria-label="Link to section">#</a>Raising your own errors</h3>
+<div class="code"><div class="code-bar"><span class="code-lang">python</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-python"><span class="hljs-keyword">class</span> <span class="hljs-title class_">ToolError</span>(<span class="hljs-title class_ inherited__">Exception</span>):
+    <span class="hljs-string">&quot;&quot;&quot;Raised when a tool can&#x27;t do what the model asked.&quot;&quot;&quot;</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">refund</span>(<span class="hljs-params">amount</span>):
+    <span class="hljs-keyword">if</span> amount &gt; <span class="hljs-number">100</span>:
+        <span class="hljs-keyword">raise</span> ToolError(<span class="hljs-string">f&quot;refund of <span class="hljs-subst">{amount}</span> needs a human to approve&quot;</span>)
+    <span class="hljs-keyword">return</span> <span class="hljs-string">f&quot;refunded <span class="hljs-subst">{amount}</span>&quot;</span>
+
+<span class="hljs-keyword">for</span> amt <span class="hljs-keyword">in</span> (<span class="hljs-number">30</span>, <span class="hljs-number">500</span>):
+    <span class="hljs-keyword">try</span>:
+        <span class="hljs-built_in">print</span>(refund(amt))
+    <span class="hljs-keyword">except</span> ToolError <span class="hljs-keyword">as</span> e:
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;blocked:&quot;</span>, e)
+<span class="hljs-comment"># → refunded 30</span>
+<span class="hljs-comment"># → blocked: refund of 500 needs a human to approve</span></code></pre></div>
+<h3 id="the-retry-pattern-youll-use-this-in-every-project"><a class="anchor" href="#the-retry-pattern-youll-use-this-in-every-project" aria-label="Link to section">#</a>The retry pattern (you&#39;ll use this in every project)</h3>
+<div class="code"><div class="code-bar"><span class="code-lang">python</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-python">attempts = <span class="hljs-number">0</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">flaky_api</span>():
+    <span class="hljs-keyword">global</span> attempts
+    attempts += <span class="hljs-number">1</span>
+    <span class="hljs-keyword">if</span> attempts &lt; <span class="hljs-number">3</span>:
+        <span class="hljs-keyword">raise</span> TimeoutError(<span class="hljs-string">&quot;server too slow&quot;</span>)
+    <span class="hljs-keyword">return</span> <span class="hljs-string">&quot;answer&quot;</span>
+
+<span class="hljs-keyword">for</span> attempt <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, <span class="hljs-number">5</span>):
+    <span class="hljs-keyword">try</span>:
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;result:&quot;</span>, flaky_api())
+        <span class="hljs-keyword">break</span>
+    <span class="hljs-keyword">except</span> TimeoutError <span class="hljs-keyword">as</span> e:
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;attempt <span class="hljs-subst">{attempt}</span> failed: <span class="hljs-subst">{e}</span>&quot;</span>)
+<span class="hljs-comment"># → attempt 1 failed: server too slow</span>
+<span class="hljs-comment"># → attempt 2 failed: server too slow</span>
+<span class="hljs-comment"># → result: answer</span></code></pre></div>
+<aside class="callout callout-warn"><div class="callout-label">Heads up</div><div class="callout-body"><p>⚠️ <strong>Never write a bare <code>except:</code> or <code>except Exception: pass</code>.</strong> It hides every bug, including typos. Catch the specific error you expect.</p>
+</div></aside>
+<aside class="callout callout-tip"><div class="callout-label">Tip</div><div class="callout-body"><p>💡 <strong>Reading an error message.</strong> Read a traceback from the <strong>bottom</strong>. The last line says what went wrong (<code>KeyError: &#39;usgae&#39;</code>), and the lines above show where.</p>
+</div></aside>
+<div class="divider" aria-hidden="true"><span></span><span></span><span></span></div>
+<h2 id="files-json-paths" class="sec"><a class="anchor" href="#files-json-paths" aria-label="Link to section">#</a><span class="sec-num">13</span><span class="sec-title">Files, JSON &amp; paths</span><span class="dur">12 min</span></h2>
+<div class="table-wrap"><table><thead><tr><th>Tool</th>
+<th>What it does</th>
+<th>Where agents use it</th>
+</tr></thead><tbody><tr><td><code>open(path)</code> + <code>with</code></td>
+<td>Read or write a file</td>
+<td>Loading a prompt template, saving results</td>
+</tr><tr><td><code>.read()</code> / <code>.write()</code></td>
+<td>Get or put all the text</td>
+<td>Reading a document to give the model</td>
+</tr><tr><td><code>json.loads(text)</code></td>
+<td>JSON text → Python dict/list</td>
+<td>Parsing the model&#39;s JSON answer</td>
+</tr><tr><td><code>json.dumps(obj)</code></td>
+<td>Python → JSON text</td>
+<td>Sending a request body, or logging</td>
+</tr><tr><td><code>json.load(f)</code> / <code>json.dump(obj, f)</code></td>
+<td>Same, straight from/to a file</td>
+<td>Saving chat history, loading a test set</td>
+</tr><tr><td><code>pathlib.Path</code></td>
+<td>Work with file paths</td>
+<td>Finding <code>prompts/system.txt</code> on any computer</td>
+</tr></tbody></table></div>
+<h3 id="try-it-12"><a class="anchor" href="#try-it-12" aria-label="Link to section">#</a>Try it</h3>
+<div class="code"><div class="code-bar"><span class="code-lang">python</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> json
+<span class="hljs-keyword">from</span> pathlib <span class="hljs-keyword">import</span> Path
+
+<span class="hljs-comment"># Python → JSON text</span>
+request = {<span class="hljs-string">&quot;model&quot;</span>: <span class="hljs-string">&quot;claude-opus-5-5&quot;</span>, <span class="hljs-string">&quot;max_tokens&quot;</span>: <span class="hljs-number">100</span>, <span class="hljs-string">&quot;stream&quot;</span>: <span class="hljs-literal">False</span>, <span class="hljs-string">&quot;stop&quot;</span>: <span class="hljs-literal">None</span>}
+text = json.dumps(request)
+<span class="hljs-built_in">print</span>(text)
+<span class="hljs-comment"># → {&quot;model&quot;: &quot;claude-opus-5-5&quot;, &quot;max_tokens&quot;: 100, &quot;stream&quot;: false, &quot;stop&quot;: null}</span>
+
+<span class="hljs-comment"># JSON text → Python  (notice false → False, null → None)</span>
+back = json.loads(text)
+<span class="hljs-built_in">print</span>(back[<span class="hljs-string">&quot;stream&quot;</span>], back[<span class="hljs-string">&quot;stop&quot;</span>])       <span class="hljs-comment"># → False None</span>
+<span class="hljs-built_in">print</span>(json.dumps(request, indent=<span class="hljs-number">2</span>))      <span class="hljs-comment"># pretty-printed, nice for demos</span></code></pre></div>
+<p>JSON and Python line up like this:</p>
+<div class="table-wrap"><table><thead><tr><th>JSON</th>
+<th>Python</th>
+</tr></thead><tbody><tr><td><code>{ }</code> object</td>
+<td><code>dict</code></td>
+</tr><tr><td><code>[ ]</code> array</td>
+<td><code>list</code></td>
+</tr><tr><td><code>&quot;text&quot;</code></td>
+<td><code>str</code></td>
+</tr><tr><td><code>12</code>, <code>1.5</code></td>
+<td><code>int</code>, <code>float</code></td>
+</tr><tr><td><code>true</code> / <code>false</code></td>
+<td><code>True</code> / <code>False</code></td>
+</tr><tr><td><code>null</code></td>
+<td><code>None</code></td>
+</tr></tbody></table></div>
+<h3 id="writing-and-reading-a-file"><a class="anchor" href="#writing-and-reading-a-file" aria-label="Link to section">#</a>Writing and reading a file</h3>
+<div class="code"><div class="code-bar"><span class="code-lang">python</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-python">folder = Path(<span class="hljs-string">&quot;demo_output&quot;</span>)
+folder.mkdir(exist_ok=<span class="hljs-literal">True</span>)               <span class="hljs-comment"># make the folder if it isn&#x27;t there</span>
+file = folder / <span class="hljs-string">&quot;tickets.json&quot;</span>            <span class="hljs-comment"># &quot;/&quot; joins paths, on any operating system</span>
+
+history = [{<span class="hljs-string">&quot;role&quot;</span>: <span class="hljs-string">&quot;user&quot;</span>, <span class="hljs-string">&quot;content&quot;</span>: <span class="hljs-string">&quot;Hi&quot;</span>}]
+<span class="hljs-keyword">with</span> <span class="hljs-built_in">open</span>(file, <span class="hljs-string">&quot;w&quot;</span>, encoding=<span class="hljs-string">&quot;utf-8&quot;</span>) <span class="hljs-keyword">as</span> f:       <span class="hljs-comment"># &quot;w&quot; = write</span>
+    json.dump(history, f, indent=<span class="hljs-number">2</span>)
+
+<span class="hljs-built_in">print</span>(file.exists())                       <span class="hljs-comment"># → True</span>
+<span class="hljs-built_in">print</span>(file.read_text(encoding=<span class="hljs-string">&quot;utf-8&quot;</span>)[:<span class="hljs-number">30</span>])
+
+<span class="hljs-keyword">with</span> <span class="hljs-built_in">open</span>(file, encoding=<span class="hljs-string">&quot;utf-8&quot;</span>) <span class="hljs-keyword">as</span> f:            <span class="hljs-comment"># reading (default mode is &quot;r&quot;)</span>
+    loaded = json.load(f)
+<span class="hljs-built_in">print</span>(loaded == history)                   <span class="hljs-comment"># → True</span></code></pre></div>
+<p>A one-line way to read and write text with <code>pathlib</code>:</p>
+<div class="code"><div class="code-bar"><span class="code-lang">python</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-python">prompt_file = folder / <span class="hljs-string">&quot;system_prompt.txt&quot;</span>
+prompt_file.write_text(<span class="hljs-string">&quot;You sort support tickets.&quot;</span>, encoding=<span class="hljs-string">&quot;utf-8&quot;</span>)
+<span class="hljs-built_in">print</span>(prompt_file.read_text(encoding=<span class="hljs-string">&quot;utf-8&quot;</span>))     <span class="hljs-comment"># → You sort support tickets.</span>
+<span class="hljs-built_in">print</span>(prompt_file.suffix, prompt_file.stem)        <span class="hljs-comment"># → .txt system_prompt</span></code></pre></div>
+<aside class="callout callout-analogy"><div class="callout-label">Analogy</div><div class="callout-body"><p><code>with open(...)</code> is like borrowing a library book with a <strong>return slip</strong>. When the <code>with</code> block ends, Python automatically closes the file, even if an error happened inside.</p>
+</div></aside>
+<aside class="callout callout-warn"><div class="callout-label">Heads up</div><div class="callout-body"><p>⚠️ <strong>Always pass <code>encoding=&quot;utf-8&quot;</code></strong> when reading or writing text. Otherwise Hindi or emoji text can break on some computers.</p>
+</div></aside>
+<aside class="callout callout-tip"><div class="callout-label">Tip</div><div class="callout-body"><p>💡 <strong>JSON Lines (<code>.jsonl</code>)</strong> stores one JSON object per line. It&#39;s a popular format for big sets of test cases and logs, because you can append a line at a time and read it back line by line.</p>
+</div></aside>
+<div class="divider" aria-hidden="true"><span></span><span></span><span></span></div>
+<h2 id="modules-the-standard-library" class="sec"><a class="anchor" href="#modules-the-standard-library" aria-label="Link to section">#</a><span class="sec-num">14</span><span class="sec-title">Modules &amp; the standard library</span><span class="dur">10 min</span></h2>
+<p>A <strong>module</strong> is a Python file you can reuse. The <strong>standard library</strong> is the large set of modules that ships with Python, and it covers a lot of what agents need before you install anything.</p>
+<div class="table-wrap"><table><thead><tr><th>Module</th>
+<th>What it&#39;s for</th>
+<th>Where agents use it</th>
+</tr></thead><tbody><tr><td><code>import json</code></td>
+<td>JSON in and out</td>
+<td>Parse model output</td>
+</tr><tr><td><code>import os</code></td>
+<td>Environment variables, folders</td>
+<td><code>os.environ[&quot;ANTHROPIC_API_KEY&quot;]</code></td>
+</tr><tr><td><code>import time</code></td>
+<td>Sleep, timing</td>
+<td>Measuring latency, waiting between retries</td>
+</tr><tr><td><code>import random</code></td>
+<td>Random numbers</td>
+<td>Jitter in retry delays</td>
+</tr><tr><td><code>from datetime import datetime</code></td>
+<td>Dates and times</td>
+<td>Timestamps in logs</td>
+</tr><tr><td><code>import re</code></td>
+<td>Pattern matching in text (regex)</td>
+<td>Pulling <code>&lt;answer&gt;...&lt;/answer&gt;</code> out of a reply</td>
+</tr><tr><td><code>from collections import Counter</code></td>
+<td>Counting things</td>
+<td>Tallying categories</td>
+</tr><tr><td><code>import logging</code></td>
+<td>Proper logs</td>
+<td>Recording every model call</td>
+</tr><tr><td><code>import uuid</code></td>
+<td>Unique IDs</td>
+<td>A request ID for each call</td>
+</tr><tr><td><code>import asyncio</code></td>
+<td>Run many things at once</td>
+<td>Many LLM calls in parallel</td>
+</tr><tr><td><code>from pathlib import Path</code></td>
+<td>File paths</td>
+<td>Loading prompt files</td>
+</tr></tbody></table></div>
+<h3 id="try-it-13"><a class="anchor" href="#try-it-13" aria-label="Link to section">#</a>Try it</h3>
+<div class="code"><div class="code-bar"><span class="code-lang">python</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> os, time, re, uuid
+<span class="hljs-keyword">from</span> collections <span class="hljs-keyword">import</span> Counter
+<span class="hljs-keyword">from</span> datetime <span class="hljs-keyword">import</span> datetime
+
+<span class="hljs-comment"># Environment variables: where API keys live</span>
+os.environ[<span class="hljs-string">&quot;DEMO_KEY&quot;</span>] = <span class="hljs-string">&quot;sk-demo&quot;</span>
+<span class="hljs-built_in">print</span>(os.environ.get(<span class="hljs-string">&quot;DEMO_KEY&quot;</span>))          <span class="hljs-comment"># → sk-demo</span>
+<span class="hljs-built_in">print</span>(os.environ.get(<span class="hljs-string">&quot;NOT_SET&quot;</span>, <span class="hljs-string">&quot;none&quot;</span>))   <span class="hljs-comment"># → none</span>
+
+<span class="hljs-comment"># Timing a call</span>
+start = time.perf_counter()
+time.sleep(<span class="hljs-number">0.3</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;took <span class="hljs-subst">{time.perf_counter() - start:<span class="hljs-number">.1</span>f}</span>s&quot;</span>)      <span class="hljs-comment"># → took 0.3s</span>
+
+<span class="hljs-comment"># Counting categories</span>
+<span class="hljs-built_in">print</span>(Counter([<span class="hljs-string">&quot;billing&quot;</span>, <span class="hljs-string">&quot;technical&quot;</span>, <span class="hljs-string">&quot;billing&quot;</span>]))    <span class="hljs-comment"># → Counter({&#x27;billing&#x27;: 2, &#x27;technical&#x27;: 1})</span>
+
+<span class="hljs-comment"># A unique id to tag one request</span>
+<span class="hljs-built_in">print</span>(uuid.uuid4().<span class="hljs-built_in">hex</span>[:<span class="hljs-number">8</span>])                <span class="hljs-comment"># → e.g. 3fa85f64</span>
+
+<span class="hljs-comment"># A timestamp</span>
+<span class="hljs-built_in">print</span>(datetime.now().strftime(<span class="hljs-string">&quot;%Y-%m-%d %H:%M&quot;</span>))       <span class="hljs-comment"># → e.g. 2026-11-30 14:05</span>
+
+<span class="hljs-comment"># Regex: pull an answer out of a chatty reply</span>
+reply = <span class="hljs-string">&quot;Sure! &lt;answer&gt;billing&lt;/answer&gt; Hope that helps.&quot;</span>
+<span class="hljs-keyword">match</span> = re.search(<span class="hljs-string">r&quot;&lt;answer&gt;(.*?)&lt;/answer&gt;&quot;</span>, reply)
+<span class="hljs-built_in">print</span>(<span class="hljs-keyword">match</span>.group(<span class="hljs-number">1</span>) <span class="hljs-keyword">if</span> <span class="hljs-keyword">match</span> <span class="hljs-keyword">else</span> <span class="hljs-literal">None</span>)   <span class="hljs-comment"># → billing</span></code></pre></div>
+<h3 id="three-ways-to-import"><a class="anchor" href="#three-ways-to-import" aria-label="Link to section">#</a>Three ways to <code>import</code></h3>
+<div class="code"><div class="code-bar"><span class="code-lang">python</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> json                       <span class="hljs-comment"># use as json.loads(...)</span>
+<span class="hljs-keyword">from</span> json <span class="hljs-keyword">import</span> loads            <span class="hljs-comment"># use as loads(...)</span>
+<span class="hljs-keyword">import</span> json <span class="hljs-keyword">as</span> j                  <span class="hljs-comment"># use as j.loads(...)</span></code></pre></div>
+<h3 id="installing-outside-libraries"><a class="anchor" href="#installing-outside-libraries" aria-label="Link to section">#</a>Installing outside libraries</h3>
+<p>Anything not in the standard library comes from <strong>PyPI</strong> (Python&#39;s library store) with <code>pip</code>:</p>
+<div class="code"><div class="code-bar"><span class="code-lang">bash</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-bash">pip install httpx                 <span class="hljs-comment"># install</span>
+pip show httpx                    <span class="hljs-comment"># which version, where from?</span>
+pip list                          <span class="hljs-comment"># everything installed</span></code></pre></div>
+<div class="code"><div class="code-bar"><span class="code-lang">python</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> httpx
+<span class="hljs-built_in">print</span>(httpx.__version__)          <span class="hljs-comment"># → 0.29.0   (yours may differ)</span></code></pre></div>
+<h3 id="your-own-modules"><a class="anchor" href="#your-own-modules" aria-label="Link to section">#</a>Your own modules</h3>
+<p>Any <code>.py</code> file is a module. If you have <code>helpers.py</code> containing a function <code>clean(text)</code>, another file in the same folder can write <code>from helpers import clean</code>. A folder of modules (with an <code>__init__.py</code> file) is a <strong>package</strong>, and that&#39;s how larger projects are organised.</p>
+<aside class="callout callout-warn"><div class="callout-label">Heads up</div><div class="callout-body"><p>⚠️ <strong>Don&#39;t name your file after a library.</strong> A file called <code>json.py</code> or <code>random.py</code> in your folder will shadow the real one and cause confusing errors.</p>
+</div></aside>
+<div class="divider" aria-hidden="true"><span></span><span></span><span></span></div>
+<h2 id="classes" class="sec"><a class="anchor" href="#classes" aria-label="Link to section">#</a><span class="sec-num">15</span><span class="sec-title">Classes</span><span class="dur">12 min</span></h2>
+<p>A <strong>class</strong> bundles <strong>data</strong> and the <strong>functions that work on it</strong> into one object. An <strong>object</strong> (or <em>instance</em>) is one thing made from the class.</p>
+<div class="table-wrap"><table><thead><tr><th>Piece</th>
+<th>What it is</th>
+<th>Where agents use it</th>
+</tr></thead><tbody><tr><td><code>class Name:</code></td>
+<td>The blueprint</td>
+<td><code>LLMClient</code>, <code>Agent</code>, <code>Memory</code></td>
+</tr><tr><td><code>__init__(self, ...)</code></td>
+<td>Runs when an object is created; sets up its data</td>
+<td>Store the API key, model name, settings</td>
+</tr><tr><td><code>self</code></td>
+<td>&quot;This object&quot;</td>
+<td><code>self.model</code> is this client&#39;s model</td>
+</tr><tr><td>Method</td>
+<td>A function inside a class</td>
+<td><code>client.complete(...)</code>, <code>agent.run(...)</code></td>
+</tr><tr><td>Inheritance <code>class B(A)</code></td>
+<td>B gets everything A has</td>
+<td><code>class LLMRequestError(LLMError)</code></td>
+</tr><tr><td><code>__str__</code> / <code>__repr__</code></td>
+<td>How the object prints</td>
+<td>Readable logs</td>
+</tr></tbody></table></div>
+<h3 id="try-it-14"><a class="anchor" href="#try-it-14" aria-label="Link to section">#</a>Try it</h3>
+<div class="code"><div class="code-bar"><span class="code-lang">python</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-python"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Agent</span>:
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self, name, max_steps=<span class="hljs-number">5</span></span>):
+        <span class="hljs-variable language_">self</span>.name = name                   <span class="hljs-comment"># data that belongs to THIS agent</span>
+        <span class="hljs-variable language_">self</span>.max_steps = max_steps
+        <span class="hljs-variable language_">self</span>.history = []
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">say</span>(<span class="hljs-params">self, text</span>):                   <span class="hljs-comment"># a method</span>
+        <span class="hljs-variable language_">self</span>.history.append(text)
+        <span class="hljs-keyword">return</span> <span class="hljs-string">f&quot;<span class="hljs-subst">{self.name}</span>: <span class="hljs-subst">{text}</span>&quot;</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__repr__</span>(<span class="hljs-params">self</span>):
+        <span class="hljs-keyword">return</span> <span class="hljs-string">f&quot;Agent(<span class="hljs-subst">{self.name!r}</span>, messages=<span class="hljs-subst">{<span class="hljs-built_in">len</span>(self.history)}</span>)&quot;</span>
+
+sorter = Agent(<span class="hljs-string">&quot;sorter&quot;</span>)
+helper = Agent(<span class="hljs-string">&quot;helper&quot;</span>, max_steps=<span class="hljs-number">2</span>)
+
+<span class="hljs-built_in">print</span>(sorter.say(<span class="hljs-string">&quot;hello&quot;</span>))                 <span class="hljs-comment"># → sorter: hello</span>
+<span class="hljs-built_in">print</span>(sorter.say(<span class="hljs-string">&quot;again&quot;</span>))                 <span class="hljs-comment"># → sorter: again</span>
+<span class="hljs-built_in">print</span>(sorter, helper)                      <span class="hljs-comment"># → Agent(&#x27;sorter&#x27;, messages=2) Agent(&#x27;helper&#x27;, messages=0)</span>
+<span class="hljs-built_in">print</span>(sorter.max_steps, helper.max_steps)  <span class="hljs-comment"># → 5 2</span></code></pre></div>
+<p>Each object keeps its <strong>own</strong> data (<code>sorter</code> has 2 messages, <code>helper</code> has 0).</p>
+<h3 id="inheritance-reuse-and-specialise"><a class="anchor" href="#inheritance-reuse-and-specialise" aria-label="Link to section">#</a>Inheritance: reuse and specialise</h3>
+<div class="code"><div class="code-bar"><span class="code-lang">python</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-python"><span class="hljs-keyword">class</span> <span class="hljs-title class_">LLMError</span>(<span class="hljs-title class_ inherited__">Exception</span>):
+    <span class="hljs-string">&quot;&quot;&quot;Anything that goes wrong with an LLM call.&quot;&quot;&quot;</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">RateLimitError</span>(<span class="hljs-title class_ inherited__">LLMError</span>):            <span class="hljs-comment"># a more specific kind of LLMError</span>
+    <span class="hljs-keyword">pass</span>
+
+<span class="hljs-keyword">try</span>:
+    <span class="hljs-keyword">raise</span> RateLimitError(<span class="hljs-string">&quot;429&quot;</span>)
+<span class="hljs-keyword">except</span> LLMError <span class="hljs-keyword">as</span> e:                      <span class="hljs-comment"># catching the parent also catches the child</span>
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;caught:&quot;</span>, <span class="hljs-built_in">type</span>(e).__name__)     <span class="hljs-comment"># → caught: RateLimitError</span></code></pre></div>
+<h3 id="a-class-that-cleans-up-after-itself"><a class="anchor" href="#a-class-that-cleans-up-after-itself" aria-label="Link to section">#</a>A class that cleans up after itself</h3>
+<p>Classes can support <code>with</code> (see section 18). This is how an HTTP client is closed:</p>
+<div class="code"><div class="code-bar"><span class="code-lang">python</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-python"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Connection</span>:
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__enter__</span>(<span class="hljs-params">self</span>):
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;opening&quot;</span>)
+        <span class="hljs-keyword">return</span> <span class="hljs-variable language_">self</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__exit__</span>(<span class="hljs-params">self, *exc</span>):
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;closing&quot;</span>)
+
+<span class="hljs-keyword">with</span> Connection():
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;working&quot;</span>)
+<span class="hljs-comment"># → opening</span>
+<span class="hljs-comment"># → working</span>
+<span class="hljs-comment"># → closing</span></code></pre></div>
+<aside class="callout callout-analogy"><div class="callout-label">Analogy</div><div class="callout-body"><p>a class is a <strong>cookie cutter</strong>, and objects are the <strong>cookies</strong>. One cutter, many cookies, and each cookie can be decorated differently (different <code>name</code>, different <code>history</code>).</p>
+</div></aside>
+<aside class="callout callout-tip"><div class="callout-label">Tip</div><div class="callout-body"><p>💡 <strong>You don&#39;t need to write classes all the time.</strong> Plain functions are often enough. Classes shine when several functions share the same data, like a client holding an API key and settings.</p>
+</div></aside>
+<div class="divider" aria-hidden="true"><span></span><span></span><span></span></div>
+<h2 id="type-hints-dataclasses" class="sec"><a class="anchor" href="#type-hints-dataclasses" aria-label="Link to section">#</a><span class="sec-num">16</span><span class="sec-title">Type hints &amp; dataclasses</span><span class="dur">10 min</span></h2>
+<div class="table-wrap"><table><thead><tr><th>Tool</th>
+<th>What it does</th>
+<th>Where agents use it</th>
+</tr></thead><tbody><tr><td><code>x: int</code></td>
+<td>A label saying what type to expect</td>
+<td>Makes tool functions self-documenting, and <strong>frameworks read them to build the tool&#39;s schema for the LLM</strong></td>
+</tr><tr><td><code>def f(x: str) -&gt; int:</code></td>
+<td>Hints for arguments and return value</td>
+<td>Your editor warns you about mistakes</td>
+</tr><tr><td><code>list[str]</code>, <code>dict[str, int]</code></td>
+<td>Hints for collections</td>
+<td><code>messages: list[dict]</code></td>
+</tr><tr><td><code>str | None</code></td>
+<td>&quot;A string or nothing&quot;</td>
+<td>An optional argument</td>
+</tr><tr><td><code>@dataclass</code></td>
+<td>A class that just holds data, with less code</td>
+<td>A tool call or an API response as a tidy object</td>
+</tr></tbody></table></div>
+<h3 id="try-it-15"><a class="anchor" href="#try-it-15" aria-label="Link to section">#</a>Try it</h3>
+<div class="code"><div class="code-bar"><span class="code-lang">python</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">total_cost</span>(<span class="hljs-params">input_tokens: <span class="hljs-built_in">int</span>, output_tokens: <span class="hljs-built_in">int</span>, price_in: <span class="hljs-built_in">float</span> = <span class="hljs-number">4.0</span>, price_out: <span class="hljs-built_in">float</span> = <span class="hljs-number">20.0</span></span>) -&gt; <span class="hljs-built_in">float</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Return the dollar cost of one call.&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">return</span> (input_tokens * price_in + output_tokens * price_out) / <span class="hljs-number">1_000_000</span>
+
+<span class="hljs-built_in">print</span>(total_cost(<span class="hljs-number">1080</span>, <span class="hljs-number">240</span>))               <span class="hljs-comment"># → 0.00912</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">find_ticket</span>(<span class="hljs-params">ticket_id: <span class="hljs-built_in">int</span>, tickets: <span class="hljs-built_in">dict</span>[<span class="hljs-built_in">int</span>, <span class="hljs-built_in">str</span>]</span>) -&gt; <span class="hljs-built_in">str</span> | <span class="hljs-literal">None</span>:
+    <span class="hljs-keyword">return</span> tickets.get(ticket_id)
+
+<span class="hljs-built_in">print</span>(find_ticket(<span class="hljs-number">1</span>, {<span class="hljs-number">1</span>: <span class="hljs-string">&quot;refund&quot;</span>}))       <span class="hljs-comment"># → refund</span>
+<span class="hljs-built_in">print</span>(find_ticket(<span class="hljs-number">9</span>, {<span class="hljs-number">1</span>: <span class="hljs-string">&quot;refund&quot;</span>}))       <span class="hljs-comment"># → None</span></code></pre></div>
+<aside class="callout callout-warn"><div class="callout-label">Heads up</div><div class="callout-body"><p>⚠️ <strong>Python does not enforce type hints.</strong> <code>total_cost(&quot;a&quot;, &quot;b&quot;)</code> still runs, and fails later in a confusing way. Hints are for humans, editors and libraries. (Week 2&#39;s Pydantic section is the version that <em>does</em> enforce them.)</p>
+</div></aside>
+<h3 id="dataclasses"><a class="anchor" href="#dataclasses" aria-label="Link to section">#</a>Dataclasses</h3>
+<div class="code"><div class="code-bar"><span class="code-lang">python</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-python"><span class="hljs-keyword">from</span> dataclasses <span class="hljs-keyword">import</span> dataclass, field, asdict
+
+<span class="hljs-meta">@dataclass</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">ToolCall</span>:
+    name: <span class="hljs-built_in">str</span>
+    arguments: <span class="hljs-built_in">dict</span>
+    <span class="hljs-built_in">id</span>: <span class="hljs-built_in">int</span> = <span class="hljs-number">0</span>
+    notes: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">str</span>] = field(default_factory=<span class="hljs-built_in">list</span>)   <span class="hljs-comment"># safe way to default to an empty list</span>
+
+call = ToolCall(<span class="hljs-string">&quot;get_order_status&quot;</span>, {<span class="hljs-string">&quot;order_id&quot;</span>: <span class="hljs-number">101</span>})
+<span class="hljs-built_in">print</span>(call)
+<span class="hljs-comment"># → ToolCall(name=&#x27;get_order_status&#x27;, arguments={&#x27;order_id&#x27;: 101}, id=0, notes=[])</span>
+<span class="hljs-built_in">print</span>(call.name)                           <span class="hljs-comment"># → get_order_status</span>
+<span class="hljs-built_in">print</span>(asdict(call))                        <span class="hljs-comment"># → {&#x27;name&#x27;: &#x27;get_order_status&#x27;, &#x27;arguments&#x27;: {&#x27;order_id&#x27;: 101}, &#x27;id&#x27;: 0, &#x27;notes&#x27;: []}</span>
+<span class="hljs-built_in">print</span>(call == ToolCall(<span class="hljs-string">&quot;get_order_status&quot;</span>, {<span class="hljs-string">&quot;order_id&quot;</span>: <span class="hljs-number">101</span>}))   <span class="hljs-comment"># → True</span></code></pre></div>
+<p>Without <code>@dataclass</code> you would write the <code>__init__</code>, <code>__repr__</code> and <code>__eq__</code> methods yourself. The decorator writes them for you.</p>
+<div class="divider" aria-hidden="true"><span></span><span></span><span></span></div>
+<h2 id="generators-yield" class="sec"><a class="anchor" href="#generators-yield" aria-label="Link to section">#</a><span class="sec-num">17</span><span class="sec-title">Generators &amp; <code>yield</code></span><span class="dur">8 min</span></h2>
+<p>A <strong>generator</strong> produces values <strong>one at a time, when asked</strong>, instead of building a whole list first. A function becomes a generator when it uses <code>yield</code>.</p>
+<div class="table-wrap"><table><thead><tr><th>Tool</th>
+<th>What it does</th>
+<th>Where agents use it</th>
+</tr></thead><tbody><tr><td><code>yield value</code></td>
+<td>Hand over one value and pause</td>
+<td><strong>Streaming</strong>: yield each piece of text as the model writes it</td>
+</tr><tr><td><code>for x in generator:</code></td>
+<td>Pull values one by one</td>
+<td>Print text as it arrives</td>
+</tr><tr><td><code>(x for x in items)</code></td>
+<td>A generator expression</td>
+<td>Feed many jobs to <code>asyncio.gather</code> without building a big list</td>
+</tr><tr><td><code>next(gen)</code></td>
+<td>Get just the next value</td>
+<td>Take the first match</td>
+</tr></tbody></table></div>
+<h3 id="try-it-16"><a class="anchor" href="#try-it-16" aria-label="Link to section">#</a>Try it</h3>
+<div class="code"><div class="code-bar"><span class="code-lang">python</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">stream_words</span>(<span class="hljs-params">text</span>):
+    <span class="hljs-keyword">for</span> word <span class="hljs-keyword">in</span> text.split():
+        <span class="hljs-keyword">yield</span> word + <span class="hljs-string">&quot; &quot;</span>                   <span class="hljs-comment"># pause here, hand over one word</span>
+
+<span class="hljs-keyword">for</span> piece <span class="hljs-keyword">in</span> stream_words(<span class="hljs-string">&quot;The cat sat on the mat&quot;</span>):
+    <span class="hljs-built_in">print</span>(piece, end=<span class="hljs-string">&quot;&quot;</span>, flush=<span class="hljs-literal">True</span>)
+<span class="hljs-built_in">print</span>()                                    <span class="hljs-comment"># → The cat sat on the mat</span></code></pre></div>
+<p>A function that <code>return</code>s gives everything at once. A function that <code>yield</code>s gives <strong>one piece, then waits to be asked again</strong>. Watch it:</p>
+<div class="code"><div class="code-bar"><span class="code-lang">python</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">count_to</span>(<span class="hljs-params">n</span>):
+    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, n + <span class="hljs-number">1</span>):
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;  (producing <span class="hljs-subst">{i}</span>)&quot;</span>)
+        <span class="hljs-keyword">yield</span> i
+
+<span class="hljs-keyword">for</span> value <span class="hljs-keyword">in</span> count_to(<span class="hljs-number">3</span>):
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;got&quot;</span>, value)
+<span class="hljs-comment"># →   (producing 1)</span>
+<span class="hljs-comment"># → got 1</span>
+<span class="hljs-comment"># →   (producing 2)</span>
+<span class="hljs-comment"># → got 2</span>
+<span class="hljs-comment"># →   (producing 3)</span>
+<span class="hljs-comment"># → got 3</span></code></pre></div>
+<p>Production and use take turns. That is exactly how streaming works: your code prints a piece while the next one is still being written.</p>
+<div class="code"><div class="code-bar"><span class="code-lang">python</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-python">gen = (n * n <span class="hljs-keyword">for</span> n <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1_000_000</span>))    <span class="hljs-comment"># a million squares... but nothing computed yet</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-built_in">next</span>(gen), <span class="hljs-built_in">next</span>(gen), <span class="hljs-built_in">next</span>(gen))     <span class="hljs-comment"># → 0 1 4</span></code></pre></div>
+<aside class="callout callout-analogy"><div class="callout-label">Analogy</div><div class="callout-body"><p>a list is a <strong>box of chocolates</strong> already on the table. A generator is a <strong>chocolate machine</strong>, and it makes the next one only when you press the button. For huge or never-ending data, the machine wins.</p>
+</div></aside>
+<aside class="callout callout-warn"><div class="callout-label">Heads up</div><div class="callout-body"><p>⚠️ <strong>A generator can be used only once.</strong> After you&#39;ve looped over it, it&#39;s empty. Turn it into a list with <code>list(gen)</code> if you need it twice.</p>
+</div></aside>
+<div class="divider" aria-hidden="true"><span></span><span></span><span></span></div>
+<h2 id="with-and-decorators" class="sec"><a class="anchor" href="#with-and-decorators" aria-label="Link to section">#</a><span class="sec-num">18</span><span class="sec-title"><code>with</code> and decorators</span><span class="dur">10 min</span></h2>
+<h3 id="with-set-up-use-always-clean-up"><a class="anchor" href="#with-set-up-use-always-clean-up" aria-label="Link to section">#</a><code>with</code>: set up, use, always clean up</h3>
+<div class="table-wrap"><table><thead><tr><th>Tool</th>
+<th>What it does</th>
+<th>Where agents use it</th>
+</tr></thead><tbody><tr><td><code>with open(...) as f:</code></td>
+<td>Closes the file at the end</td>
+<td>Reading prompts and saving results</td>
+</tr><tr><td><code>with client:</code></td>
+<td>Closes the network connection at the end</td>
+<td>Closing an HTTP client</td>
+</tr><tr><td><code>with lock:</code> / <code>async with sem:</code></td>
+<td>Limits who can enter</td>
+<td>Limiting how many LLM calls run at once</td>
+</tr></tbody></table></div>
+<p>You already met this in sections 13 and 15. The idea: <strong>whatever happens inside the block, the clean-up runs at the end.</strong></p>
+<h3 id="decorators-wrap-a-function-with-extra-behaviour"><a class="anchor" href="#decorators-wrap-a-function-with-extra-behaviour" aria-label="Link to section">#</a>Decorators: wrap a function with extra behaviour</h3>
+<p>A <strong>decorator</strong> is a line starting with <code>@</code> above a function. It takes your function and returns an upgraded version.</p>
+<div class="table-wrap"><table><thead><tr><th>Decorator</th>
+<th>What it does</th>
+<th>Where agents use it</th>
+</tr></thead><tbody><tr><td><code>@dataclass</code></td>
+<td>Writes class boilerplate</td>
+<td>Data objects</td>
+</tr><tr><td><code>@lru_cache</code></td>
+<td>Remembers results</td>
+<td>Reading settings once, not on every call</td>
+</tr><tr><td><code>@property</code></td>
+<td>Method used like an attribute</td>
+<td>A computed value like <code>client.total_tokens</code></td>
+</tr><tr><td><code>@staticmethod</code></td>
+<td>Method that doesn&#39;t need <code>self</code></td>
+<td>Helper inside a class</td>
+</tr><tr><td>Your own <code>@retry</code>, <code>@timed</code>, <code>@tool</code></td>
+<td>Add behaviour to any function</td>
+<td>Retry on failure, time every call, or <strong>mark a function as an agent tool</strong></td>
+</tr></tbody></table></div>
+<h3 id="try-it-17"><a class="anchor" href="#try-it-17" aria-label="Link to section">#</a>Try it</h3>
+<p>Here is a decorator that prints how long any function takes:</p>
+<div class="code"><div class="code-bar"><span class="code-lang">python</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> time
+<span class="hljs-keyword">from</span> functools <span class="hljs-keyword">import</span> wraps
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">timed</span>(<span class="hljs-params">fn</span>):
+<span class="hljs-meta">    @wraps(<span class="hljs-params">fn</span>)                             </span><span class="hljs-comment"># keeps the original name and docstring</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">wrapper</span>(<span class="hljs-params">*args, **kwargs</span>):
+        start = time.perf_counter()
+        result = fn(*args, **kwargs)       <span class="hljs-comment"># run the real function</span>
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{fn.__name__}</span> took <span class="hljs-subst">{time.perf_counter() - start:<span class="hljs-number">.1</span>f}</span>s&quot;</span>)
+        <span class="hljs-keyword">return</span> result
+    <span class="hljs-keyword">return</span> wrapper
+
+<span class="hljs-meta">@timed</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">slow_lookup</span>(<span class="hljs-params">x</span>):
+    time.sleep(<span class="hljs-number">0.2</span>)
+    <span class="hljs-keyword">return</span> x * <span class="hljs-number">2</span>
+
+<span class="hljs-built_in">print</span>(slow_lookup(<span class="hljs-number">21</span>))
+<span class="hljs-comment"># → slow_lookup took 0.2s</span>
+<span class="hljs-comment"># → 42</span></code></pre></div>
+<p><code>@timed</code> above <code>def slow_lookup</code> is just shorthand for <code>slow_lookup = timed(slow_lookup)</code>.</p>
+<h3 id="a-mini-tool-registry-the-same-trick-agent-frameworks-use"><a class="anchor" href="#a-mini-tool-registry-the-same-trick-agent-frameworks-use" aria-label="Link to section">#</a>A mini &quot;tool registry&quot;, the same trick agent frameworks use</h3>
+<div class="code"><div class="code-bar"><span class="code-lang">python</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-python">TOOLS = {}
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">tool</span>(<span class="hljs-params">fn</span>):                              <span class="hljs-comment"># decorator: remember this function as a tool</span>
+    TOOLS[fn.__name__] = fn
+    <span class="hljs-keyword">return</span> fn
+
+<span class="hljs-meta">@tool</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">get_weather</span>(<span class="hljs-params">city: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-built_in">str</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Get the weather for a city.&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-string">f&quot;Sunny in <span class="hljs-subst">{city}</span>&quot;</span>
+
+<span class="hljs-meta">@tool</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">add</span>(<span class="hljs-params">a: <span class="hljs-built_in">int</span>, b: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Add two numbers.&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">return</span> a + b
+
+<span class="hljs-built_in">print</span>(<span class="hljs-built_in">list</span>(TOOLS))                         <span class="hljs-comment"># → [&#x27;get_weather&#x27;, &#x27;add&#x27;]</span>
+<span class="hljs-built_in">print</span>(TOOLS[<span class="hljs-string">&quot;add&quot;</span>](<span class="hljs-number">2</span>, <span class="hljs-number">3</span>))                  <span class="hljs-comment"># → 5</span>
+<span class="hljs-keyword">for</span> name, fn <span class="hljs-keyword">in</span> TOOLS.items():
+    <span class="hljs-built_in">print</span>(name, <span class="hljs-string">&quot;→&quot;</span>, fn.__doc__)
+<span class="hljs-comment"># → get_weather → Get the weather for a city.</span>
+<span class="hljs-comment"># → add → Add two numbers.</span></code></pre></div>
+<p>This is the idea behind the <code>@tool</code> decorators in agent libraries: register the function, then read its <strong>name, docstring and type hints</strong> to tell the LLM what tools exist.</p>
+<h3 id="lrucache-dont-repeat-expensive-work"><a class="anchor" href="#lrucache-dont-repeat-expensive-work" aria-label="Link to section">#</a><code>lru_cache</code>: don&#39;t repeat expensive work</h3>
+<div class="code"><div class="code-bar"><span class="code-lang">python</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-python"><span class="hljs-keyword">from</span> functools <span class="hljs-keyword">import</span> lru_cache
+
+<span class="hljs-meta">@lru_cache</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">load_settings</span>():
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;reading settings...&quot;</span>)
+    <span class="hljs-keyword">return</span> {<span class="hljs-string">&quot;model&quot;</span>: <span class="hljs-string">&quot;claude-opus-5-5&quot;</span>}
+
+load_settings()                            <span class="hljs-comment"># → reading settings...</span>
+load_settings()                            <span class="hljs-comment"># (nothing printed: the answer was remembered)</span></code></pre></div>
+<aside class="callout callout-tip"><div class="callout-label">Tip</div><div class="callout-body"><p>💡 <strong>You&#39;ll use decorators far more often than you write them.</strong> For now, know that <code>@something</code> above a function means &quot;wrap this function with extra behaviour&quot;.</p>
+</div></aside>
+<div class="divider" aria-hidden="true"><span></span><span></span><span></span></div>
+<h2 id="finding-your-way-help-dir-type" class="sec"><a class="anchor" href="#finding-your-way-help-dir-type" aria-label="Link to section">#</a><span class="sec-num">19</span><span class="sec-title">Finding your way: <code>help</code>, <code>dir</code>, <code>type</code></span><span class="dur">5 min</span></h2>
+<p>You will never memorise all of Python. These tools let you <strong>explore it on the spot</strong>, which is also great for live demos when a student asks &quot;what else can a string do?&quot;</p>
+<div class="table-wrap"><table><thead><tr><th>Command</th>
+<th>What it does</th>
+</tr></thead><tbody><tr><td><code>type(x)</code></td>
+<td>What kind of thing is this?</td>
+</tr><tr><td><code>dir(x)</code></td>
+<td>List everything it can do</td>
+</tr><tr><td><code>help(x)</code></td>
+<td>Read its documentation</td>
+</tr><tr><td><code>x.__doc__</code></td>
+<td>Just the docstring</td>
+</tr><tr><td><code>print(repr(x))</code></td>
+<td>The exact developer view, with hidden characters</td>
+</tr><tr><td><code>python3 -m pydoc json</code></td>
+<td>Docs for a module from the terminal</td>
+</tr></tbody></table></div>
+<h3 id="try-it-18"><a class="anchor" href="#try-it-18" aria-label="Link to section">#</a>Try it</h3>
+<div class="code"><div class="code-bar"><span class="code-lang">python</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-python">x = <span class="hljs-string">&quot;Hello&quot;</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-built_in">type</span>(x))                             <span class="hljs-comment"># → &lt;class &#x27;str&#x27;&gt;</span>
+<span class="hljs-built_in">print</span>([m <span class="hljs-keyword">for</span> m <span class="hljs-keyword">in</span> <span class="hljs-built_in">dir</span>(x) <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> m.startswith(<span class="hljs-string">&quot;_&quot;</span>)][:<span class="hljs-number">8</span>])
+<span class="hljs-comment"># → [&#x27;capitalize&#x27;, &#x27;casefold&#x27;, &#x27;center&#x27;, &#x27;count&#x27;, &#x27;encode&#x27;, &#x27;endswith&#x27;, &#x27;expandtabs&#x27;, &#x27;find&#x27;]</span>
+
+<span class="hljs-built_in">help</span>(<span class="hljs-built_in">str</span>.strip)                            <span class="hljs-comment"># opens the manual page (press q to leave if it pauses)</span>
+<span class="hljs-comment"># → strip(self, chars=None, /) ...</span>
+<span class="hljs-comment"># →     Return a copy of the string with leading and trailing whitespace removed.</span>
+<span class="hljs-comment"># → (exact wording and layout differ a little between Python versions)</span>
+
+<span class="hljs-keyword">import</span> json
+<span class="hljs-built_in">print</span>(json.loads.__doc__.splitlines()[<span class="hljs-number">0</span>])  <span class="hljs-comment"># the first line of any function&#x27;s docstring</span>
+<span class="hljs-comment"># → Deserialize ``s`` (a ``str``, ``bytes`` or ``bytearray`` instance   (wording varies by version)</span></code></pre></div>
+<p>A debugging habit worth building: <strong>when something is surprising, <code>print(type(x))</code> and <code>print(repr(x))</code>.</strong> Most beginner bugs (&quot;it&#39;s a string, not a number&quot;, &quot;there&#39;s a hidden newline&quot;, &quot;it&#39;s a list, not a dict&quot;) are found in ten seconds this way.</p>
+<div class="code"><div class="code-bar"><span class="code-lang">python</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-python">value = <span class="hljs-string">&quot;42\n&quot;</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-built_in">type</span>(value), <span class="hljs-built_in">repr</span>(value))            <span class="hljs-comment"># → &lt;class &#x27;str&#x27;&gt; &#x27;42\n&#x27;</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-built_in">int</span>(value))                          <span class="hljs-comment"># → 42     (int() ignores the newline, but &quot;4 2&quot; would fail)</span></code></pre></div>
+<div class="divider" aria-hidden="true"><span></span><span></span><span></span></div>
+<h2 id="the-whole-picture-one-tiny-agent-skeleton"><a class="anchor" href="#the-whole-picture-one-tiny-agent-skeleton" aria-label="Link to section">#</a>The whole picture: one tiny agent skeleton</h2>
+<p>Everything above, in one place. Read it top to bottom and notice that <strong>nothing here is new</strong>: variables, a dict of functions, a list for history, a <code>while</code> loop with a limit, <code>try / except</code>, and <code>json</code>.</p>
+<div class="code"><div class="code-bar"><span class="code-lang">python</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> json
+
+<span class="hljs-comment"># --- tools: plain functions in a dict (sections 10, 6) -------------------</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">get_order_status</span>(<span class="hljs-params">order_id: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">str</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Look up the shipping status of an order.&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">return</span> {<span class="hljs-number">101</span>: <span class="hljs-string">&quot;shipped&quot;</span>, <span class="hljs-number">102</span>: <span class="hljs-string">&quot;packing&quot;</span>}.get(order_id, <span class="hljs-string">&quot;not found&quot;</span>)
+
+TOOLS = {<span class="hljs-string">&quot;get_order_status&quot;</span>: get_order_status}
+
+<span class="hljs-comment"># --- a fake model so this runs without an API key (section 8) -----------</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">fake_model</span>(<span class="hljs-params">history</span>):
+    <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> <span class="hljs-built_in">any</span>(m[<span class="hljs-string">&quot;role&quot;</span>] == <span class="hljs-string">&quot;tool&quot;</span> <span class="hljs-keyword">for</span> m <span class="hljs-keyword">in</span> history):          <span class="hljs-comment"># section 11: any()</span>
+        <span class="hljs-keyword">return</span> {<span class="hljs-string">&quot;action&quot;</span>: <span class="hljs-string">&quot;tool&quot;</span>, <span class="hljs-string">&quot;name&quot;</span>: <span class="hljs-string">&quot;get_order_status&quot;</span>, <span class="hljs-string">&quot;arguments&quot;</span>: {<span class="hljs-string">&quot;order_id&quot;</span>: <span class="hljs-number">101</span>}}
+    <span class="hljs-keyword">return</span> {<span class="hljs-string">&quot;action&quot;</span>: <span class="hljs-string">&quot;answer&quot;</span>, <span class="hljs-string">&quot;text&quot;</span>: <span class="hljs-string">&quot;Your order 101 has shipped.&quot;</span>}
+
+<span class="hljs-comment"># --- the agent loop (sections 7, 8, 4, 12) -------------------------------</span>
+history = [{<span class="hljs-string">&quot;role&quot;</span>: <span class="hljs-string">&quot;user&quot;</span>, <span class="hljs-string">&quot;content&quot;</span>: <span class="hljs-string">&quot;Where is order 101?&quot;</span>}]
+
+<span class="hljs-keyword">for</span> step <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">5</span>):                                          <span class="hljs-comment"># a step limit keeps it safe</span>
+    decision = fake_model(history)
+    <span class="hljs-keyword">if</span> decision[<span class="hljs-string">&quot;action&quot;</span>] == <span class="hljs-string">&quot;answer&quot;</span>:
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;FINAL:&quot;</span>, decision[<span class="hljs-string">&quot;text&quot;</span>])
+        <span class="hljs-keyword">break</span>
+    <span class="hljs-keyword">try</span>:
+        result = TOOLS[decision[<span class="hljs-string">&quot;name&quot;</span>]](**decision[<span class="hljs-string">&quot;arguments&quot;</span>])   <span class="hljs-comment"># section 10: tools[name](**args)</span>
+    <span class="hljs-keyword">except</span> (KeyError, TypeError) <span class="hljs-keyword">as</span> e:
+        result = <span class="hljs-string">f&quot;tool error: <span class="hljs-subst">{e}</span>&quot;</span>
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;step <span class="hljs-subst">{step}</span>: ran <span class="hljs-subst">{decision[<span class="hljs-string">&#x27;name&#x27;</span>]}</span> → <span class="hljs-subst">{result}</span>&quot;</span>)
+    history.append({<span class="hljs-string">&quot;role&quot;</span>: <span class="hljs-string">&quot;tool&quot;</span>, <span class="hljs-string">&quot;content&quot;</span>: json.dumps({<span class="hljs-string">&quot;result&quot;</span>: result})})
+<span class="hljs-keyword">else</span>:
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;gave up: too many steps&quot;</span>)
+<span class="hljs-comment"># → step 0: ran get_order_status → shipped</span>
+<span class="hljs-comment"># → FINAL: Your order 101 has shipped.</span></code></pre></div>
+<p>In a real agent, <code>fake_model</code> becomes an API call to an LLM, and everything else stays the same shape. That&#39;s the point of these notes: <strong>once the basics are solid, an agent is a loop, a dict of functions and some careful error handling.</strong></p>
+<div class="divider" aria-hidden="true"><span></span><span></span><span></span></div>
+<h2 id="quick-reference"><a class="anchor" href="#quick-reference" aria-label="Link to section">#</a>Quick reference</h2>
+<div class="table-wrap"><table><thead><tr><th>I want to…</th>
+<th>Write</th>
+<th>Section</th>
+</tr></thead><tbody><tr><td>Show a value</td>
+<td><code>print(x)</code> / <code>print(repr(x))</code></td>
+<td>0, 19</td>
+</tr><tr><td>Put values in text</td>
+<td><code>f&quot;Hello {name}&quot;</code></td>
+<td>2</td>
+</tr><tr><td>Clean a reply</td>
+<td><code>text.strip().lower()</code></td>
+<td>2</td>
+</tr><tr><td>Make a list / add to it</td>
+<td><code>[1, 2]</code> / <code>.append(x)</code></td>
+<td>4</td>
+</tr><tr><td>Remove duplicates</td>
+<td><code>set(items)</code></td>
+<td>5</td>
+</tr><tr><td>Look something up by name</td>
+<td><code>d[&quot;key&quot;]</code> / <code>d.get(&quot;key&quot;)</code></td>
+<td>6</td>
+</tr><tr><td>Choose a path</td>
+<td><code>if ... elif ... else</code></td>
+<td>7</td>
+</tr><tr><td>Repeat for each item</td>
+<td><code>for x in items:</code></td>
+<td>8</td>
+</tr><tr><td>Repeat until done</td>
+<td><code>while True:</code> ... <code>break</code></td>
+<td>8</td>
+</tr><tr><td>Transform / filter a list</td>
+<td><code>[f(x) for x in items if test]</code></td>
+<td>9</td>
+</tr><tr><td>Make reusable code</td>
+<td><code>def name(args):</code></td>
+<td>10</td>
+</tr><tr><td>Survive an error</td>
+<td><code>try: ... except SomeError:</code></td>
+<td>12</td>
+</tr><tr><td>Read / write JSON</td>
+<td><code>json.loads</code> / <code>json.dumps</code></td>
+<td>13</td>
+</tr><tr><td>Read an API key</td>
+<td><code>os.environ[&quot;KEY&quot;]</code></td>
+<td>14</td>
+</tr><tr><td>Bundle data + behaviour</td>
+<td><code>class Name:</code></td>
+<td>15</td>
+</tr><tr><td>Bundle data only</td>
+<td><code>@dataclass</code></td>
+<td>16</td>
+</tr><tr><td>Produce values one at a time</td>
+<td><code>yield</code></td>
+<td>17</td>
+</tr><tr><td>Always clean up</td>
+<td><code>with ... as x:</code></td>
+<td>18</td>
+</tr><tr><td>Explore something unknown</td>
+<td><code>type(x)</code>, <code>dir(x)</code>, <code>help(x)</code></td>
+<td>19</td>
+</tr></tbody></table></div>
+<div class="divider" aria-hidden="true"><span></span><span></span><span></span></div>
+<h2 id="glossary"><a class="anchor" href="#glossary" aria-label="Link to section">#</a>Glossary</h2>
+<p>Every technical term in these notes, and the section where it&#39;s explained.</p>
+<div class="table-wrap"><table><thead><tr><th>Term</th>
+<th>Meaning</th>
+<th>Section</th>
+</tr></thead><tbody><tr><td><strong>Argument</strong></td>
+<td>A value you pass into a function</td>
+<td>10</td>
+</tr><tr><td><strong>Boolean (<code>bool</code>)</strong></td>
+<td><code>True</code> or <code>False</code></td>
+<td>1</td>
+</tr><tr><td><strong>Class</strong></td>
+<td>A blueprint that bundles data and functions</td>
+<td>15</td>
+</tr><tr><td><strong>Comprehension</strong></td>
+<td>A one-line way to build a list, dict or set from another collection</td>
+<td>9</td>
+</tr><tr><td><strong>Dataclass</strong></td>
+<td>A class that mainly holds data, with the boilerplate written for you</td>
+<td>16</td>
+</tr><tr><td><strong>Decorator</strong></td>
+<td>A <code>@name</code> line that wraps a function with extra behaviour</td>
+<td>18</td>
+</tr><tr><td><strong>Dictionary (<code>dict</code>)</strong></td>
+<td>A collection of key → value pairs</td>
+<td>6</td>
+</tr><tr><td><strong>Docstring</strong></td>
+<td>The text in <code>&quot;&quot;&quot;...&quot;&quot;&quot;</code> at the start of a function that describes it</td>
+<td>10</td>
+</tr><tr><td><strong>Exception</strong></td>
+<td>An error that stops the program unless you catch it</td>
+<td>12</td>
+</tr><tr><td><strong>f-string</strong></td>
+<td>A string with <code>{}</code> holes that are filled by values: <code>f&quot;Hi {name}&quot;</code></td>
+<td>2</td>
+</tr><tr><td><strong>Function</strong></td>
+<td>A named, reusable piece of code</td>
+<td>10</td>
+</tr><tr><td><strong>Generator</strong></td>
+<td>A function (or expression) that produces values one at a time</td>
+<td>17</td>
+</tr><tr><td><strong>Import</strong></td>
+<td>Bringing in code from a module</td>
+<td>14</td>
+</tr><tr><td><strong>JSON</strong></td>
+<td>A text format for data that maps cleanly to dicts and lists</td>
+<td>13</td>
+</tr><tr><td><strong><code>kwargs</code></strong></td>
+<td>Named arguments collected into a dict: <code>**kwargs</code></td>
+<td>10</td>
+</tr><tr><td><strong>Lambda</strong></td>
+<td>A tiny unnamed one-line function</td>
+<td>10</td>
+</tr><tr><td><strong>List</strong></td>
+<td>An ordered collection you can change</td>
+<td>4</td>
+</tr><tr><td><strong>Method</strong></td>
+<td>A function that belongs to a class or type, such as <code>&quot;hi&quot;.upper()</code></td>
+<td>2, 15</td>
+</tr><tr><td><strong>Module</strong></td>
+<td>A Python file you can import</td>
+<td>14</td>
+</tr><tr><td><strong>Object / instance</strong></td>
+<td>One thing created from a class</td>
+<td>15</td>
+</tr><tr><td><strong>Package</strong></td>
+<td>A folder of modules</td>
+<td>14</td>
+</tr><tr><td><strong><code>pip</code></strong></td>
+<td>The tool that installs outside libraries</td>
+<td>14</td>
+</tr><tr><td><strong>REPL</strong></td>
+<td>The interactive Python prompt that runs each line you type</td>
+<td>0</td>
+</tr><tr><td><strong>Set</strong></td>
+<td>A collection of unique items with no order</td>
+<td>5</td>
+</tr><tr><td><strong>Slice</strong></td>
+<td>A piece of a list or string, such as <code>x[1:3]</code></td>
+<td>2, 4</td>
+</tr><tr><td><strong>Standard library</strong></td>
+<td>The modules that come with Python</td>
+<td>14</td>
+</tr><tr><td><strong>String (<code>str</code>)</strong></td>
+<td>Text</td>
+<td>2</td>
+</tr><tr><td><strong>Traceback</strong></td>
+<td>The report Python prints when an error is not caught</td>
+<td>12</td>
+</tr><tr><td><strong>Truthy / falsy</strong></td>
+<td>Whether a value counts as true or false in an <code>if</code></td>
+<td>7</td>
+</tr><tr><td><strong>Tuple</strong></td>
+<td>An ordered collection that can&#39;t be changed</td>
+<td>5</td>
+</tr><tr><td><strong>Type hint</strong></td>
+<td>A label such as <code>x: int</code> saying what type is expected. Not enforced by Python.</td>
+<td>16</td>
+</tr><tr><td><strong><code>venv</code></strong></td>
+<td>A private folder of libraries for one project</td>
+<td>0</td>
+</tr><tr><td><strong><code>with</code></strong></td>
+<td>A block that guarantees clean-up when it ends</td>
+<td>13, 18</td>
+</tr><tr><td><strong><code>yield</code></strong></td>
+<td>Hands over one value from a generator and pauses</td>
+<td>17</td>
+</tr></tbody></table></div>
+
+      <section class="reactions" data-page="/agentic-ai/python-basics/" aria-labelledby="rx-title" hidden>
+        <h2 id="rx-title">Was this note useful?</h2>
+        <p class="muted">React to let me know what landed. No sign-in needed.</p>
+        <div class="rx-row" role="group" aria-label="Reactions"></div>
+      </section>
+    </div>
+  </div>
+  <nav class="pager">
+    <span></span>
+    <a class="pager-next" href="../../agentic-ai/ai-essentials/"><span class="muted">Next · Week 01 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><strong>AI Essentials</strong></a>
+  </nav>
+</article>
+</main>
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand"><img class="avatar avatar-sm" src="../../assets/avatar.jpg" alt="" width="40" height="40"><div><strong>Sankalp's Notes</strong><br><span>Written by Sankalp Saxena · <a href="https://www.linkedin.com/in/sankalpsaxena/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/sankalp7654" target="_blank" rel="noopener">GitHub</a></span></div></div>
+    <div class="footer-meta"><a href="../../agentic-ai/">Agentic AI</a> · <a href="../../glossary/">Glossary</a></div>
+  </div>
+</footer>
+<div class="search" hidden>
+  <div class="search-backdrop" data-close></div>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-field"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Search tokens, attention, RAG…" autocomplete="off" spellcheck="false"><kbd data-close>esc</kbd></div>
+    <ul class="search-results"></ul>
+  </div>
+</div>
+<script src="../../assets/app.js" defer></script>
+<script src="../../assets/ink.js" defer></script>
+</body>
+</html>
