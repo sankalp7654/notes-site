@@ -1,0 +1,1269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Embeddings, Vector Stores &amp; Semantic Search · Sankalp's Notes</title>
+<meta name="description" content="Turn text into vectors, store them in Qdrant running in Docker, and build a search engine over a help centre that finds answers by meaning. Then measure it: chunking, hybrid search, filters, precision, recall and MRR, all with real numbers.">
+<meta name="author" content="Sankalp Saxena">
+<meta property="og:title" content="Embeddings, Vector Stores &amp; Semantic Search · Sankalp's Notes">
+<meta property="og:description" content="Turn text into vectors, store them in Qdrant running in Docker, and build a search engine over a help centre that finds answers by meaning. Then measure it: chunking, hybrid search, filters, precision, recall and MRR, all with real numbers.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://notes.sankalpsaxena.live/agentic-ai/embeddings-and-search/">
+<meta name="theme-color" content="#0f0e0c">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+<script>window.SITE_CONFIG={"supabase":{"url":"https://zdyujuzjsgqmjhtxfcuy.supabase.co","anonKey":"sb_publishable_dBctrYrtbDzhY-WCeasJnw_nYC__R-a"},"goatcounter":null}</script>
+
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="page-note" data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../../"><svg class="logo-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="var(--accent)"/><text x="16" y="23" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="21" font-style="italic" font-weight="600" fill="var(--accent-ink)">S</text></svg><span class="brand-text"><span class="brand-name">Sankalp's Notes</span><span class="brand-sub">notes.sankalpsaxena.live</span></span></a>
+  <nav class="top-nav">
+    <a href="../../agentic-ai/">Agentic AI</a>
+    <a href="../../glossary/">Glossary</a>
+  </nav>
+  <div class="top-actions">
+    <a class="icon-btn" href="https://www.linkedin.com/in/sankalpsaxena/" target="_blank" rel="noopener" aria-label="Sankalp on LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
+    <button class="icon-btn ink-toggle" type="button" aria-label="Draw on page" aria-pressed="false" title="Draw on page"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></button>
+    <button class="icon-btn search-open" type="button" aria-label="Search notes"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><kbd>/</kbd></button>
+    <button class="icon-btn theme-toggle" type="button" aria-label="Toggle colour theme"><span class="i-sun"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><span class="i-moon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg></span></button>
+  </div>
+</header>
+<main id="main">
+
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<article class="note" data-color="amber">
+  <header class="note-hero">
+    <a class="back" href="../"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Agentic AI</a>
+    <div class="note-meta">
+      <span class="week-num">Week 03</span>
+      <span class="muted">Agentic AI</span>
+    </div>
+    <h1>Embeddings, Vector Stores &amp; Semantic Search</h1>
+    <p class="note-subtitle">Teach the ticket sorter to find the answer, not just the category</p>
+    <div class="note-facts">
+      <span>20 Dec 2026</span>
+      <span>13 sections</span>
+      <span>47 min read</span>
+      <span class="views" data-views hidden></span>
+    </div>
+    <ul class="chips"><li>Embeddings</li><li>Qdrant</li><li>Docker</li><li>Chunking</li><li>Hybrid search</li><li>BM25</li><li>Evaluation</li></ul>
+  </header>
+  <div class="note-layout">
+    <aside class="toc">
+      <button class="toc-toggle" type="button" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg> On this page</button>
+      <nav aria-label="On this page"><p class="toc-title">On this page</p><ol><li class="toc-2"><a href="#what-well-do-today">What we'll do today</a></li><li class="toc-2"><a href="#why-cant-we-just-search-for-the-words-the-vocabulary-problem">00  Why can't we just search for the words? → The vocabulary problem</a></li><li class="toc-2"><a href="#how-can-a-computer-measure-meaning-embeddings">01  How can a computer measure meaning? → Embeddings</a></li><li class="toc-3"><a href="#the-idea-a-position-on-a-map">The idea: a position on a map</a></li><li class="toc-3"><a href="#where-do-the-numbers-come-from">Where do the numbers come from?</a></li><li class="toc-3"><a href="#lets-see-it">Let's see it</a></li><li class="toc-3"><a href="#measuring-close-cosine-similarity-and-dot-product">Measuring &quot;close&quot;: cosine similarity and dot product</a></li><li class="toc-2"><a href="#which-embedding-model-openai-cohere-open-source">02  Which embedding model? → OpenAI, Cohere, open-source</a></li><li class="toc-3"><a href="#the-three-families">The three families</a></li><li class="toc-3"><a href="#what-to-look-at-when-choosing">What to look at when choosing</a></li><li class="toc-3"><a href="#dont-trust-the-model-card-measure">Don't trust the model card. Measure.</a></li><li class="toc-2"><a href="#where-do-we-keep-millions-of-vectors-vector-databases-qdrant">03  Where do we keep millions of vectors? → Vector databases &amp; Qdrant</a></li><li class="toc-3"><a href="#why-not-a-python-list">Why not a Python list?</a></li><li class="toc-3"><a href="#qdrants-vocabulary">Qdrant's vocabulary</a></li><li class="toc-3"><a href="#run-qdrant-in-docker">Run Qdrant in Docker</a></li><li class="toc-2"><a href="#how-is-search-fast-indexes-flat-ivf-hnsw">04  How is search fast? → Indexes: flat, IVF, HNSW</a></li><li class="toc-3"><a href="#flat-check-everything">Flat: check everything</a></li><li class="toc-3"><a href="#ivf-search-only-the-nearby-neighbourhoods">IVF: search only the nearby neighbourhoods</a></li><li class="toc-3"><a href="#hnsw-a-road-network-for-vectors">HNSW: a road network for vectors</a></li><li class="toc-3"><a href="#see-the-trade-off">See the trade-off</a></li><li class="toc-2"><a href="#what-exactly-do-we-store-chunking-strategies">05  What exactly do we store? → Chunking strategies</a></li><li class="toc-3"><a href="#why-chunk-at-all">Why chunk at all?</a></li><li class="toc-3"><a href="#our-data">Our data</a></li><li class="toc-3"><a href="#strategy-1-fixed-size">Strategy 1: fixed size</a></li><li class="toc-3"><a href="#strategy-2-recursive">Strategy 2: recursive</a></li><li class="toc-3"><a href="#strategy-3-semantic">Strategy 3: semantic</a></li><li class="toc-3"><a href="#strategy-4-use-the-structure-you-already-have">Strategy 4: use the structure you already have</a></li><li class="toc-3"><a href="#which-strategy-wins-measure-it">Which strategy wins? Measure it.</a></li><li class="toc-2"><a href="#lets-build-it-hands-on-the-help-centre-index">06  Let's build it → Hands-on: the help-centre index</a></li><li class="toc-3"><a href="#the-plan">The plan</a></li><li class="toc-3"><a href="#create-the-collection">Create the collection</a></li><li class="toc-3"><a href="#turn-chunks-into-points-and-upsert">Turn chunks into points, and upsert</a></li><li class="toc-3"><a href="#run-it">Run it</a></li><li class="toc-3"><a href="#your-first-semantic-search">Your first semantic search</a></li><li class="toc-2"><a href="#meaning-isnt-enough-hybrid-search-metadata-filters">07  Meaning isn't enough → Hybrid search &amp; metadata filters</a></li><li class="toc-3"><a href="#where-dense-search-fails">Where dense search fails</a></li><li class="toc-3"><a href="#keyword-search-properly-bm25">Keyword search, properly: BM25</a></li><li class="toc-3"><a href="#hybrid-search-run-both-merge-the-lists">Hybrid search: run both, merge the lists</a></li><li class="toc-3"><a href="#does-it-help-a-preview-of-section-8">Does it help? (A preview of section 8)</a></li><li class="toc-3"><a href="#metadata-filters-meaning-and-rules">Metadata filters: meaning AND rules</a></li><li class="toc-2"><a href="#is-it-any-good-evaluation-precision-recall-mrr">08  Is it any good? → Evaluation: precision, recall, MRR</a></li><li class="toc-3"><a href="#the-test-set">The test set</a></li><li class="toc-3"><a href="#the-metrics">The metrics</a></li><li class="toc-3"><a href="#run-it-1">Run it</a></li><li class="toc-2"><a href="#put-it-together-lab-findhelp-over-articles-and-past-tickets">09  Put it together → Lab: find_help() over articles and past tickets</a></li><li class="toc-3"><a href="#the-idea">The idea</a></li><li class="toc-3"><a href="#always-set-a-threshold">Always set a threshold</a></li><li class="toc-3"><a href="#findhelp">find_help()</a></li><li class="toc-3"><a href="#exercises">Exercises</a></li><li class="toc-2"><a href="#the-whole-story-in-one-picture">The whole story in one picture</a></li><li class="toc-2"><a href="#glossary">Glossary</a></li></ol></nav>
+    </aside>
+    <div class="prose">
+<h2 id="what-well-do-today"><a class="anchor" href="#what-well-do-today" aria-label="Link to section">#</a>What we&#39;ll do today</h2>
+<p>So far our <code>ticketlab</code> project can say <strong>what kind</strong> of ticket it is: &quot;I was charged twice&quot; is <code>billing</code>. That&#39;s useful, but the customer doesn&#39;t want a category. They want an answer.</p>
+<p>The answers already exist. Our company, <strong>Snapnest</strong> (a made-up Indian photo-backup app; every ticket from Weeks 1 and 2 belongs to it), has a help centre of 26 articles: plans, UPI Autopay, refunds, error codes, backup problems. Today we teach <code>ticketlab</code> to find the right paragraph for any ticket, <strong>even when the customer uses completely different words from the article</strong>.</p>
+<figure class="diagram"><pre><code>Week 1-2:  &quot;I was charged twice&quot;  ──▶  billing (0.93)
+Week 3:    &quot;money got deducted two times&quot;  ──▶  B02 Duplicate or double charges
+                                                 &gt; &quot;Duplicate charges are always refunded in full...&quot;
+Week 4:    ...and the copilot uses that paragraph to draft the reply.</code></pre></figure>
+<div class="table-wrap"><table><thead><tr><th>#</th>
+<th>Question we answer</th>
+<th>Time</th>
+</tr></thead><tbody><tr><td>0</td>
+<td>Why can&#39;t we just search for the words? → <strong>The vocabulary problem</strong></td>
+<td>6 min</td>
+</tr><tr><td>1</td>
+<td>How can a computer measure meaning? → <strong>Embeddings</strong></td>
+<td>13 min</td>
+</tr><tr><td>2</td>
+<td>Which embedding model? → <strong>OpenAI, Cohere, open-source</strong></td>
+<td>10 min</td>
+</tr><tr><td>3</td>
+<td>Where do we keep millions of vectors? → <strong>Vector databases &amp; Qdrant in Docker</strong></td>
+<td>10 min</td>
+</tr><tr><td>4</td>
+<td>How is search fast? → <strong>Indexes: flat, IVF, HNSW</strong></td>
+<td>10 min</td>
+</tr><tr><td>5</td>
+<td>What exactly do we store? → <strong>Chunking strategies</strong></td>
+<td>13 min</td>
+</tr><tr><td></td>
+<td><em>Break</em></td>
+<td><em>10 min</em></td>
+</tr><tr><td>6</td>
+<td>Let&#39;s build it → <strong>Hands-on: the help-centre index</strong></td>
+<td>12 min</td>
+</tr><tr><td>7</td>
+<td>Meaning isn&#39;t enough → <strong>Hybrid search &amp; metadata filters</strong></td>
+<td>13 min</td>
+</tr><tr><td>8</td>
+<td>Is it any good? → <strong>Evaluation: precision, recall, MRR</strong></td>
+<td>10 min</td>
+</tr><tr><td>9</td>
+<td>Put it together → <strong>Lab: <code>find_help()</code> over articles and past tickets</strong></td>
+<td>8 min</td>
+</tr><tr><td></td>
+<td><em>Wrap-up</em></td>
+<td><em>5 min</em></td>
+</tr></tbody></table></div>
+<aside class="callout callout-tip"><div class="callout-label">Tip</div><div class="callout-body"><p>💡 <strong>Before class (do this at home, on good Wi-Fi):</strong> <code>docker pull qdrant/qdrant:v1.20.4</code>, then in the project run <code>uv sync</code>, <code>uv run python -m labs.w3_s6_ingest</code> (downloads the main embedding model, about 130 MB) and <code>uv run python -m labs.w3_s2_compare_models</code> (downloads the two comparison models; about 390 MB in all, kept in <code>.models/</code>). Every number in these notes came from real runs of the lab code on a laptop, and everything today runs <strong>offline, with no API key</strong>.</p>
+</div></aside>
+<div class="divider" aria-hidden="true"><span></span><span></span><span></span></div>
+<h2 id="why-cant-we-just-search-for-the-words-the-vocabulary-problem" class="sec"><a class="anchor" href="#why-cant-we-just-search-for-the-words-the-vocabulary-problem" aria-label="Link to section">#</a><span class="sec-num">00</span><span class="sec-title">Why can&#39;t we just search for the words? → The vocabulary problem</span><span class="dur">6 min</span></h2>
+<p>Here&#39;s a real ticket, and the article that answers it:</p>
+<figure class="diagram"><pre><code>Ticket:   &quot;money got deducted two times for one subscription&quot;
+Article:  &quot;Duplicate or double charges — Seeing two payments to Snapnest for the same month...&quot;</code></pre></figure>
+<p>Words in common: <strong>none</strong>. &quot;Deducted&quot; ≠ &quot;charges&quot;. &quot;Two times&quot; ≠ &quot;double&quot;. A keyword search (like <code>Ctrl+F</code>, or SQL <code>LIKE &#39;%deducted%&#39;</code>) finds nothing.</p>
+<p>Now three more:</p>
+<div class="table-wrap"><table><thead><tr><th>Customer writes</th>
+<th>Article says</th>
+</tr></thead><tbody><tr><td>&quot;how do I stop paying for Snapnest&quot;</td>
+<td>&quot;Cancel or downgrade your plan&quot;</td>
+</tr><tr><td>&quot;does it reduce the quality of my pictures&quot;</td>
+<td>&quot;We store your photos in their original quality. We never compress them.&quot;</td>
+</tr><tr><td>&quot;do baar paise kat gaye&quot; (Hinglish: &quot;money was cut twice&quot;)</td>
+<td>&quot;Duplicate or double charges&quot;</td>
+</tr></tbody></table></div>
+<p>This is the <strong>vocabulary problem</strong>: people describe the same thing in many different ways. Customers write in <em>their</em> words; documents are written in <em>ours</em>.</p>
+<p>What we want is a search that matches <strong>meaning</strong>. For that we need a way to turn meaning into something a computer can compare: numbers.</p>
+<aside class="callout callout-key"><div class="callout-label">Key idea</div><div class="callout-body"><p><strong>Keyword search matches spelling. Semantic search matches meaning.</strong> Most of today is about the second one, and section 7 shows why you still want the first.</p>
+</div></aside>
+<aside class="callout callout-next"><div class="callout-label">Next up</div><div class="callout-body"><p>How do you turn the <em>meaning</em> of a sentence into numbers? <strong>Next: embeddings.</strong></p>
+</div></aside>
+<div class="divider" aria-hidden="true"><span></span><span></span><span></span></div>
+<h2 id="how-can-a-computer-measure-meaning-embeddings" class="sec"><a class="anchor" href="#how-can-a-computer-measure-meaning-embeddings" aria-label="Link to section">#</a><span class="sec-num">01</span><span class="sec-title">How can a computer measure meaning? → Embeddings</span><span class="dur">13 min</span></h2>
+<h3 id="the-idea-a-position-on-a-map"><a class="anchor" href="#the-idea-a-position-on-a-map" aria-label="Link to section">#</a>The idea: a position on a map</h3>
+<p>Imagine placing every sentence on a map so that sentences with <strong>similar meaning sit close together</strong>. All the &quot;I was double-charged&quot; sentences in one neighbourhood, all the &quot;the app crashes&quot; sentences in another, &quot;do you have an office in Pune?&quot; far away from both.</p>
+<p>Once you have that map, search becomes geometry: <strong>put the question on the map and find the nearest sentences.</strong></p>
+<p>An <strong>embedding</strong> is a sentence&#39;s position on that map, written as a list of numbers. A real map has 2 numbers (latitude, longitude). An embedding map has hundreds (384 in our model), because &quot;meaning&quot; has many more directions than north/south and east/west: is it about money? about a phone? is it a complaint? is it urgent?</p>
+<aside class="callout callout-analogy"><div class="callout-label">Analogy</div><div class="callout-body"><p>a dating app describes each person with numbers: how much they like travel, cooking, cricket, books... Two people with similar numbers are probably a good match. An embedding does the same for sentences, except with 384 traits that the model learned by itself, and nobody can say exactly what each one means.</p>
+</div></aside>
+<h3 id="where-do-the-numbers-come-from"><a class="anchor" href="#where-do-the-numbers-come-from" aria-label="Link to section">#</a>Where do the numbers come from?</h3>
+<p>From an <strong>embedding model</strong>: a neural network trained on hundreds of millions of sentence pairs that mean the same thing (a question and its answer, a title and its article, two translations). Training pushes the vectors of matching pairs together and pulls random pairs apart. After training, the model places <em>new</em> sentences it has never seen in sensible positions.</p>
+<p>It&#39;s the same family as the Transformer from Week 1 (section 3). The difference: an LLM outputs the <strong>next token</strong>, while an embedding model outputs <strong>one vector for the whole text</strong>.</p>
+<figure class="diagram"><pre><code>                 ┌────────────────────┐
+&quot;I was charged   │  embedding model   │      [-0.049, -0.045, 0.004, 0.016, ... 384 numbers]
+ twice&quot;     ───▶ │  (a Transformer)   │ ───▶  one vector, always the same length
+                 └────────────────────┘</code></pre></figure>
+<h3 id="lets-see-it"><a class="anchor" href="#lets-see-it" aria-label="Link to section">#</a>Let&#39;s see it</h3>
+<p><code>ticketlab/embed.py</code> loads a small open-source model, <strong><code>BAAI/bge-small-en-v1.5</code></strong>, through <strong>fastembed</strong>. fastembed runs models on your CPU with ONNX (a fast format for running neural networks), so no GPU, no API key and no cost.</p>
+<div class="code"><div class="code-bar"><span class="code-lang">python</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-python"><span class="hljs-keyword">from</span> functools <span class="hljs-keyword">import</span> lru_cache
+<span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+
+DENSE_MODEL = <span class="hljs-string">&quot;BAAI/bge-small-en-v1.5&quot;</span>            <span class="hljs-comment"># 384 numbers, English</span>
+
+<span class="hljs-meta">@lru_cache(<span class="hljs-params">maxsize=<span class="hljs-number">4</span></span>)                             </span><span class="hljs-comment"># load each model once (Week 2, §7)</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">dense_model</span>(<span class="hljs-params">name: <span class="hljs-built_in">str</span> = DENSE_MODEL</span>):
+    <span class="hljs-keyword">from</span> fastembed <span class="hljs-keyword">import</span> TextEmbedding           <span class="hljs-comment"># slow import, so do it lazily</span>
+    <span class="hljs-keyword">return</span> TextEmbedding(name, cache_dir=<span class="hljs-string">&quot;.models&quot;</span>)
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">embed_texts</span>(<span class="hljs-params">texts: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">str</span>], model: <span class="hljs-built_in">str</span> = DENSE_MODEL</span>) -&gt; np.ndarray:
+    <span class="hljs-keyword">return</span> np.array(<span class="hljs-built_in">list</span>(dense_model(model).passage_embed(texts)))
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">embed_query</span>(<span class="hljs-params">text: <span class="hljs-built_in">str</span>, model: <span class="hljs-built_in">str</span> = DENSE_MODEL</span>) -&gt; np.ndarray:
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">next</span>(<span class="hljs-built_in">iter</span>(dense_model(model).query_embed(text)))
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">cosine</span>(<span class="hljs-params">a: np.ndarray, b: np.ndarray</span>) -&gt; <span class="hljs-built_in">float</span>:
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">float</span>(a @ b / (np.linalg.norm(a) * np.linalg.norm(b)))</code></pre></div>
+<h4 id="why-two-functions-passageembed-vs-queryembed"><a class="anchor" href="#why-two-functions-passageembed-vs-queryembed" aria-label="Link to section">#</a>Why two functions? <code>passage_embed</code> vs <code>query_embed</code></h4>
+<p>Both turn text into a vector, but they play <strong>two different roles in a search system</strong>:</p>
+<div class="table-wrap"><table><thead><tr><th>Our function</th>
+<th>fastembed method</th>
+<th>Role</th>
+<th>Input</th>
+<th>Output shape</th>
+</tr></thead><tbody><tr><td><code>embed_texts</code></td>
+<td><code>passage_embed()</code></td>
+<td>The content being searched</td>
+<td>A list of documents</td>
+<td><code>(number of texts, 384)</code></td>
+</tr><tr><td><code>embed_query</code></td>
+<td><code>query_embed()</code></td>
+<td>The question used to search it</td>
+<td>One user question</td>
+<td><code>(384,)</code></td>
+</tr></tbody></table></div>
+<p>Imagine a tiny support-ticket search engine. First we embed the documents (the <strong>passages</strong>), once, and store the vectors. Later a user asks something, and we embed the <strong>query</strong> and look for the closest document:</p>
+<div class="code"><div class="code-bar"><span class="code-lang">python</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-python">documents = [
+    <span class="hljs-string">&quot;Customer was charged twice for the subscription.&quot;</span>,
+    <span class="hljs-string">&quot;Laptop screen is flickering after the update.&quot;</span>,
+    <span class="hljs-string">&quot;User cannot reset their account password.&quot;</span>,
+]
+doc_vectors = embed_texts(documents)                              <span class="hljs-comment"># shape (3, 384)</span>
+query_vector = embed_query(<span class="hljs-string">&quot;Why was money deducted two times?&quot;</span>)   <span class="hljs-comment"># shape (384,)</span>
+
+<span class="hljs-keyword">for</span> doc, v <span class="hljs-keyword">in</span> <span class="hljs-built_in">zip</span>(documents, doc_vectors):
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;  <span class="hljs-subst">{cosine(query_vector, v):<span class="hljs-number">.3</span>f}</span>  <span class="hljs-subst">{doc}</span>&quot;</span>)</code></pre></div>
+<figure class="diagram"><pre><code>  0.754  Customer was charged twice for the subscription.     ← best match
+  0.417  Laptop screen is flickering after the update.
+  0.441  User cannot reset their account password.</code></pre></figure>
+<figure class="diagram"><pre><code>When you add documents:   documents ──▶ passage_embed() ──▶ document vectors ──▶ stored in Qdrant (§3)
+                                                                                       │
+When a user asks:         question  ──▶ query_embed()   ──▶ query vector ──▶ find the closest ──▶ best match</code></pre></figure>
+<p><strong>Why not one method for both?</strong> A question and its answer look different: one is short and asks, the other is longer and explains. Some models are built to encode the two sides differently, and with those, using the wrong method gives worse results. Our <code>bge-small</code> doesn&#39;t need it: in fastembed, both methods give exactly the same vector for the same text. We still keep them apart, so the code stays correct if we switch to a model that does care. The BM25 model in section 7 is one.</p>
+<p><strong>Reading the two one-liners, from the inside out:</strong></p>
+<ul>
+<li><code>dense_model(model)</code> loads the model, or returns the cached one.</li>
+<li><code>.passage_embed(texts)</code> and <code>.query_embed(text)</code> return a <strong>generator</strong>: vectors come out one at a time.</li>
+<li><code>np.array(list(...))</code> collects all of them into one NumPy matrix. 100 documents give <code>(100, 384)</code>.</li>
+<li><code>next(iter(...))</code> takes just the first vector, because one question has only one.</li>
+</ul>
+<aside class="callout callout-key"><div class="callout-label">Key idea</div><div class="callout-body"><p><strong>Adding documents → <code>passage_embed()</code>. User asks a question → <code>query_embed()</code>.</strong> Two methods, but always the <strong>same model</strong>: vectors from <code>bge-small</code> and <code>bge-base</code> can&#39;t be compared (section 2 explains why).</p>
+</div></aside>
+<p>Now embed six tickets from Weeks 1 and 2 (<code>labs/w3_s1_meaning_as_numbers.py</code>):</p>
+<div class="code"><div class="code-bar"><span class="code-lang">python</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-python">tickets = [
+    <span class="hljs-string">&quot;I was charged twice this month.&quot;</span>,
+    <span class="hljs-string">&quot;Money got deducted two times for one subscription&quot;</span>,
+    <span class="hljs-string">&quot;My card shows a double payment to Snapnest&quot;</span>,
+    <span class="hljs-string">&quot;App crashes when I upload a photo.&quot;</span>,
+    <span class="hljs-string">&quot;The app closes by itself during backup&quot;</span>,
+    <span class="hljs-string">&quot;Do you have an office in Pune?&quot;</span>,
+]
+vecs = embed_texts(tickets)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;shape:&quot;</span>, vecs.shape)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;first 5 numbers of ticket 0:&quot;</span>, vecs[<span class="hljs-number">0</span>][:<span class="hljs-number">5</span>].<span class="hljs-built_in">round</span>(<span class="hljs-number">3</span>))
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;length of each vector:&quot;</span>, (vecs ** <span class="hljs-number">2</span>).<span class="hljs-built_in">sum</span>(axis=<span class="hljs-number">1</span>).<span class="hljs-built_in">round</span>(<span class="hljs-number">3</span>))
+<span class="hljs-keyword">for</span> t, v <span class="hljs-keyword">in</span> <span class="hljs-built_in">zip</span>(tickets, vecs):
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;  <span class="hljs-subst">{cosine(vecs[<span class="hljs-number">0</span>], v):<span class="hljs-number">.3</span>f}</span>  <span class="hljs-subst">{t}</span>&quot;</span>)</code></pre></div>
+<div class="code"><div class="code-bar"><span class="code-lang">bash</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-bash">uv run --no-sync python -m labs.w3_s1_meaning_as_numbers</code></pre></div>
+<figure class="diagram"><pre><code>shape: (6, 384)
+first 5 numbers of ticket 0: [-0.049 -0.045  0.004  0.016 -0.01 ]
+length of each vector: [1. 1. 1. 1. 1. 1.]
+
+similarity to ticket 0: 'I was charged twice this month.'
+  1.000  I was charged twice this month.
+  0.765  Money got deducted two times for one subscription
+  0.756  My card shows a double payment to Snapnest
+  0.514  App crashes when I upload a photo.
+  0.493  The app closes by itself during backup
+  0.464  Do you have an office in Pune?</code></pre></figure>
+<p>Read the last block slowly. &quot;Money got deducted two times&quot; shares <strong>zero words</strong> with &quot;I was charged twice&quot;, yet it scores 0.765, while the crash and office tickets score around 0.5. The model has never seen Snapnest, but it knows that &quot;deducted two times&quot; and &quot;charged twice&quot; mean the same thing.</p>
+<h3 id="measuring-close-cosine-similarity-and-dot-product"><a class="anchor" href="#measuring-close-cosine-similarity-and-dot-product" aria-label="Link to section">#</a>Measuring &quot;close&quot;: cosine similarity and dot product</h3>
+<p>Two vectors are &quot;close&quot; if they <strong>point in the same direction</strong>. <strong>Cosine similarity</strong> measures exactly that: the angle between two arrows.</p>
+<figure class="diagram"><pre><code>            ▲                               cosine =  1.0   same direction (same meaning)
+   charged  │   deducted                    cosine ≈  0.0   at right angles (unrelated)
+   twice ╲  │  ╱ two times                  cosine = -1.0   opposite directions
+          ╲ │ ╱   small angle → ~0.77
+           ╲│╱
+   ─────────●──────────────▶  office in Pune: big angle → ~0.46</code></pre></figure>
+<div class="table-wrap"><table><thead><tr><th>Measure</th>
+<th>Formula</th>
+<th>What it cares about</th>
+</tr></thead><tbody><tr><td><strong>Dot product</strong></td>
+<td><code>a · b</code> = sum of <code>aᵢ × bᵢ</code></td>
+<td>Direction <strong>and</strong> length</td>
+</tr><tr><td><strong>Cosine similarity</strong></td>
+<td><code>a · b / (‖a‖ ‖b‖)</code></td>
+<td>Direction only</td>
+</tr><tr><td><strong>Euclidean distance</strong></td>
+<td><code>‖a − b‖</code></td>
+<td>Straight-line distance (smaller = closer)</td>
+</tr></tbody></table></div>
+<p>A tiny example with 2-number vectors: <code>x = [1, 2]</code>, <code>y = [2, 4]</code> (same direction, twice as long), <code>z = [2, 1]</code>:</p>
+<figure class="diagram"><pre><code>dot(x, y) = 10.0     dot(x, z) = 4.0
+cos(x, y) = 1.0      cos(x, z) = 0.8</code></pre></figure>
+<p>The dot product rewards <code>y</code> for being long. Cosine says <code>x</code> and <code>y</code> point the same way, and that&#39;s all it cares about.</p>
+<p>Look again at the output above: <code>length of each vector: [1. 1. ...]</code>. Our model <strong>normalises</strong> its vectors to length 1. When every vector has length 1, <strong>cosine similarity and dot product give exactly the same number</strong>, and the dot product is cheaper to compute. That&#39;s why vector databases often use the dot product internally.</p>
+<aside class="callout callout-key"><div class="callout-label">Key idea</div><div class="callout-body"><p><strong>Similar meaning = small angle = high cosine similarity.</strong> For normalised vectors (most embedding models), cosine and dot product are the same thing.</p>
+</div></aside>
+<aside class="callout callout-warn"><div class="callout-label">Heads up</div><div class="callout-body"><p>⚠️ <strong>Scores are relative, not absolute.</strong> With this model, <em>unrelated</em> text still scores about 0.45–0.5, not 0. A score of 0.6 means nothing on its own: you can only compare scores <strong>from the same model</strong>. Switch models and every threshold you chose has to be checked again (we&#39;ll pick one in section 9).</p>
+</div></aside>
+<aside class="callout callout-next"><div class="callout-label">Next up</div><div class="callout-body"><p>We used one free model. Is it the right one? <strong>Next: choosing an embedding model.</strong></p>
+</div></aside>
+<div class="divider" aria-hidden="true"><span></span><span></span><span></span></div>
+<h2 id="which-embedding-model-openai-cohere-open-source" class="sec"><a class="anchor" href="#which-embedding-model-openai-cohere-open-source" aria-label="Link to section">#</a><span class="sec-num">02</span><span class="sec-title">Which embedding model? → OpenAI, Cohere, open-source</span><span class="dur">10 min</span></h2>
+<h3 id="the-three-families"><a class="anchor" href="#the-three-families" aria-label="Link to section">#</a>The three families</h3>
+<div class="table-wrap"><table><thead><tr><th></th>
+<th><strong>API models</strong> (OpenAI, Cohere, Voyage, Google)</th>
+<th><strong>Open-source</strong> (sentence-transformers, BGE, E5, GTE)</th>
+</tr></thead><tbody><tr><td>Examples</td>
+<td>OpenAI <code>text-embedding-3-small</code>, Cohere <code>embed-v4</code>, Voyage <code>voyage-3.5</code></td>
+<td><code>bge-small-en-v1.5</code>, <code>all-MiniLM-L6-v2</code>, <code>multilingual-e5-large</code></td>
+</tr><tr><td>Runs</td>
+<td>On their servers: you send text over HTTP</td>
+<td>On your machine or server</td>
+</tr><tr><td>Cost</td>
+<td>Pay per token (cheap, but forever)</td>
+<td>Free; you pay for the CPU or GPU</td>
+</tr><tr><td>Privacy</td>
+<td>Your text leaves your network</td>
+<td>Your text never leaves</td>
+</tr><tr><td>Quality</td>
+<td>Usually top of the leaderboards</td>
+<td>Small models are good; big ones match the APIs</td>
+</tr><tr><td>Gotcha</td>
+<td>Rate limits, and the vendor can retire the model</td>
+<td>You run and update it yourself</td>
+</tr></tbody></table></div>
+<p>Anthropic doesn&#39;t make an embedding model; its docs recommend Voyage AI. In code, an API embedding is just an async HTTP call that returns a list of floats, exactly the kind of call our Week 2 <code>LLMClient</code> makes.</p>
+<h3 id="what-to-look-at-when-choosing"><a class="anchor" href="#what-to-look-at-when-choosing" aria-label="Link to section">#</a>What to look at when choosing</h3>
+<div class="table-wrap"><table><thead><tr><th>Property</th>
+<th>Why it matters</th>
+<th>Our model</th>
+</tr></thead><tbody><tr><td><strong>Dimensions</strong></td>
+<td>More numbers = more detail, but more storage and slower search. 1M vectors × 384 floats × 4 bytes ≈ 1.5 GB; at 3,072 dimensions it&#39;s 12 GB</td>
+<td>384</td>
+</tr><tr><td><strong>Max input</strong></td>
+<td>Text past the limit is <strong>silently cut off</strong> and never embedded</td>
+<td>512 tokens</td>
+</tr><tr><td><strong>Languages</strong></td>
+<td>An English model puts Hindi in a random place</td>
+<td>English</td>
+</tr><tr><td><strong>Query/document prefixes</strong></td>
+<td>Some models expect <code>&quot;query: ...&quot;</code> vs <code>&quot;passage: ...&quot;</code>. That&#39;s why fastembed has separate <code>query_embed</code> and <code>passage_embed</code></td>
+<td>Optional for BGE</td>
+</tr><tr><td><strong>Licence</strong></td>
+<td>Can you use it commercially?</td>
+<td>MIT</td>
+</tr></tbody></table></div>
+<aside class="callout callout-key"><div class="callout-label">Key idea</div><div class="callout-body"><p><strong>You must embed the documents and the queries with the same model.</strong> Vectors from different models live on different maps. Comparing them gives nonsense, and no error tells you. If you change the model, you re-embed everything.</p>
+</div></aside>
+<h3 id="dont-trust-the-model-card-measure"><a class="anchor" href="#dont-trust-the-model-card-measure" aria-label="Link to section">#</a>Don&#39;t trust the model card. Measure.</h3>
+<p>Public leaderboards (like MTEB) rank models on generic data. What matters is <strong>your</strong> data. <code>labs/w3_s2_compare_models.py</code> puts our 97 help-centre chunks into Qdrant with three different models and asks 32 questions with known answers (we&#39;ll build that test set in section 8):</p>
+<figure class="diagram"><pre><code>bge-small-en-v1.5                      dim=384  embed 97 chunks:  0.5s   Hit@3 all=0.91  MRR=0.90   Hinglish Hit@3=0.00
+all-MiniLM-L6-v2                       dim=384  embed 97 chunks:  0.1s   Hit@3 all=0.94  MRR=0.91   Hinglish Hit@3=0.00
+paraphrase-multilingual-MiniLM-L12-v2  dim=384  embed 97 chunks:  0.4s   Hit@3 all=0.88  MRR=0.81   Hinglish Hit@3=0.00</code></pre></figure>
+<p>(<code>Hit@3</code> = how often the right article is in the top 3. Section 8 explains it properly.)</p>
+<p>Two surprises:</p>
+<ol>
+<li>The <strong>&quot;multilingual&quot;</strong> model is <em>worse</em> overall, and still scores <strong>zero</strong> on our Hinglish tickets.</li>
+<li>The tiny, fast <code>all-MiniLM</code> slightly beats <code>bge-small</code> on this data.</li>
+</ol>
+<p>Why does a multilingual model fail at Hinglish? Test it directly (<code>labs/w3_s2_hinglish.py</code>):</p>
+<figure class="diagram"><pre><code>                                   similarity to:  &quot;charged twice&quot;   &quot;photos not uploading&quot;
+multilingual   do baar paise kat gaye                   0.14              -0.01
+multilingual   दो बार पैसे कट गए                          0.56              -0.01
+multilingual   photo upload nahi ho raha                0.06               0.50
+multilingual   फ़ोटो अपलोड नहीं हो रही                     0.02               0.62</code></pre></figure>
+<p>It understands <strong>Hindi in Devanagari script</strong> fine (0.56, 0.62). But Indian customers type <strong>Hindi in English letters</strong> (&quot;Hinglish&quot;), and the model was barely trained on that. &quot;Multilingual&quot; on the label didn&#39;t mean <em>our users&#39;</em> language.</p>
+<aside class="callout callout-warn"><div class="callout-label">Heads up</div><div class="callout-body"><p>⚠️ <strong>A model card tells you what a model was trained on, not how it does on your users.</strong> Build a small test set from real tickets and measure. We&#39;ll fix the Hinglish problem twice: with past tickets in customers&#39; own words (section 9) and by having an LLM rewrite the query (Week 4).</p>
+</div></aside>
+<aside class="callout callout-next"><div class="callout-label">Next up</div><div class="callout-body"><p>We can make vectors. Now we need somewhere to keep millions of them and search them fast. <strong>Next: vector databases.</strong></p>
+</div></aside>
+<div class="divider" aria-hidden="true"><span></span><span></span><span></span></div>
+<h2 id="where-do-we-keep-millions-of-vectors-vector-databases-qdrant" class="sec"><a class="anchor" href="#where-do-we-keep-millions-of-vectors-vector-databases-qdrant" aria-label="Link to section">#</a><span class="sec-num">03</span><span class="sec-title">Where do we keep millions of vectors? → Vector databases &amp; Qdrant</span><span class="dur">10 min</span></h2>
+<h3 id="why-not-a-python-list"><a class="anchor" href="#why-not-a-python-list" aria-label="Link to section">#</a>Why not a Python list?</h3>
+<p>With 97 chunks you could keep the vectors in a NumPy array and compare the query with every one. With 10 million chunks, that&#39;s 10 million comparisons per search, the data doesn&#39;t fit in memory, and it&#39;s all gone when the program stops. You also need to update documents, filter by metadata, and let many users search at once.</p>
+<p>A <strong>vector database</strong> stores vectors with their data, builds an <strong>index</strong> so search doesn&#39;t compare everything (section 4), filters on metadata, and keeps it all on disk.</p>
+<div class="table-wrap"><table><thead><tr><th></th>
+<th>Type</th>
+<th>Good for</th>
+</tr></thead><tbody><tr><td><strong>ChromaDB</strong></td>
+<td>Embedded (runs inside your Python process) or server</td>
+<td>Prototypes, notebooks (you used it in the Week 2 assignment)</td>
+</tr><tr><td><strong>Qdrant</strong></td>
+<td>Server (Rust), open-source, also a cloud service</td>
+<td>Production: fast filtering, hybrid search, runs anywhere</td>
+</tr><tr><td><strong>Weaviate</strong></td>
+<td>Server (Go), open-source + cloud</td>
+<td>Built-in modules for embedding and hybrid search</td>
+</tr><tr><td><strong>Pinecone</strong></td>
+<td>Fully managed cloud only</td>
+<td>Teams that don&#39;t want to run any infrastructure</td>
+</tr><tr><td><strong>pgvector</strong></td>
+<td>An extension for PostgreSQL</td>
+<td>You already run Postgres and have under ~10M vectors</td>
+</tr></tbody></table></div>
+<p>We&#39;ll use <strong>Qdrant</strong> for the rest of the course, because it&#39;s what you&#39;ll meet in production and it does hybrid search natively.</p>
+<aside class="callout callout-tip"><div class="callout-label">Tip</div><div class="callout-body"><p>💡 <strong>pgvector deserves a mention.</strong> If your app already uses PostgreSQL, keeping vectors in the same database means one backup, one permission system, and SQL joins with your real tables. We&#39;ll use it in Week 13.</p>
+</div></aside>
+<h4 id="what-pgvector-looks-like-a-normal-table-with-an-embedding-column"><a class="anchor" href="#what-pgvector-looks-like-a-normal-table-with-an-embedding-column" aria-label="Link to section">#</a>What pgvector looks like: a normal table with an <code>embedding</code> column</h4>
+<p>pgvector doesn&#39;t turn Postgres into a different database. It adds one new column type, <code>VECTOR</code>, and a few operators to compare vectors. Everything else is the SQL you already know:</p>
+<div class="code"><div class="code-bar"><span class="code-lang">sql</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-sql"><span class="hljs-keyword">CREATE</span> EXTENSION vector;                          <span class="hljs-comment">-- once per database</span>
+
+<span class="hljs-keyword">CREATE TABLE</span> customers (
+    id    <span class="hljs-type">BIGINT</span> <span class="hljs-keyword">PRIMARY KEY</span>,
+    name  TEXT,
+    plan  TEXT
+);
+
+<span class="hljs-keyword">CREATE TABLE</span> support_tickets (
+    id           BIGSERIAL <span class="hljs-keyword">PRIMARY KEY</span>,
+    customer_id  <span class="hljs-type">BIGINT</span> <span class="hljs-keyword">REFERENCES</span> customers(id),
+    issue        TEXT,
+    embedding    VECTOR(<span class="hljs-number">384</span>)                      <span class="hljs-comment">-- same size as our embedding model</span>
+);</code></pre></div>
+<p>The vector sits in the same row as the rest of the ticket:</p>
+<div class="table-wrap"><table><thead><tr><th>id</th>
+<th>customer_id</th>
+<th>issue</th>
+<th>embedding</th>
+</tr></thead><tbody><tr><td>101</td>
+<td>1 (Asha, pro)</td>
+<td>Money got deducted two times for one subscription</td>
+<td><code>[-0.034, -0.068, ...]</code></td>
+</tr><tr><td>102</td>
+<td>2 (Rahul, free)</td>
+<td>My card shows a double payment to Snapnest</td>
+<td><code>[-0.020, -0.059, ...]</code></td>
+</tr><tr><td>103</td>
+<td>3 (Meera, pro)</td>
+<td>App crashes when I upload a photo.</td>
+<td><code>[-0.066, -0.023, ...]</code></td>
+</tr><tr><td>104</td>
+<td>2 (Rahul, free)</td>
+<td>Do you have an office in Pune?</td>
+<td><code>[0.017, -0.068, ...]</code></td>
+</tr></tbody></table></div>
+<p><strong>Search by meaning, in SQL.</strong> A customer writes &quot;I was charged twice this month.&quot; Python turns that into a vector with <code>embed_query()</code> and passes it to the query. &quot;Find the nearest&quot; is just <code>ORDER BY ... LIMIT</code>:</p>
+<div class="code"><div class="code-bar"><span class="code-lang">sql</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-sql"><span class="hljs-keyword">SELECT</span> id, issue,
+       embedding <span class="hljs-operator">&lt;=&gt;</span> <span class="hljs-string">&#x27;[-0.049, -0.045, 0.004, ...]&#x27;</span> <span class="hljs-keyword">AS</span> distance    <span class="hljs-comment">-- all 384 numbers go here</span>
+<span class="hljs-keyword">FROM</span> support_tickets
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> distance
+LIMIT <span class="hljs-number">3</span>;</code></pre></div>
+<figure class="diagram"><pre><code> id  |                       issue                       | distance
+-----+---------------------------------------------------+----------
+ 101 | Money got deducted two times for one subscription |    0.235
+ 102 | My card shows a double payment to Snapnest        |    0.244
+ 103 | App crashes when I upload a photo.                |    0.486</code></pre></figure>
+<p>(Distances here are rounded to 3 decimals.) <code>&lt;=&gt;</code> is <strong>cosine distance</strong>, which is <code>1 − cosine similarity</code>, so <strong>smaller is better</strong>. Ticket 101 scored 0.765 in section 1, and 1 − 0.765 = 0.235. (pgvector also has <code>&lt;-&gt;</code> for Euclidean distance and <code>&lt;#&gt;</code> for the negative dot product.)</p>
+<p><strong>The real advantage: <code>JOIN</code> and <code>WHERE</code> in the same query.</strong> &quot;Find similar tickets, but only from Pro customers&quot;:</p>
+<div class="code"><div class="code-bar"><span class="code-lang">sql</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-sql"><span class="hljs-keyword">SELECT</span> c.name, c.plan, t.issue,
+       t.embedding <span class="hljs-operator">&lt;=&gt;</span> <span class="hljs-string">&#x27;[-0.049, -0.045, 0.004, ...]&#x27;</span> <span class="hljs-keyword">AS</span> distance
+<span class="hljs-keyword">FROM</span> support_tickets t
+<span class="hljs-keyword">JOIN</span> customers c <span class="hljs-keyword">ON</span> c.id <span class="hljs-operator">=</span> t.customer_id
+<span class="hljs-keyword">WHERE</span> c.plan <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;pro&#x27;</span>
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> distance
+LIMIT <span class="hljs-number">3</span>;</code></pre></div>
+<figure class="diagram"><pre><code> name  | plan |                       issue                       | distance
+-------+------+---------------------------------------------------+----------
+ Asha  | pro  | Money got deducted two times for one subscription |    0.235
+ Meera | pro  | App crashes when I upload a photo.                |    0.486</code></pre></figure>
+<p>Rahul&#39;s double-payment ticket is gone because Rahul is on the free plan. With Postgres and Qdrant side by side, you&#39;d have to copy <code>plan</code> into Qdrant and keep it in sync every time a customer upgrades.</p>
+<p>When the table grows, add an index so Postgres doesn&#39;t compare every row (section 4 explains HNSW):</p>
+<div class="code"><div class="code-bar"><span class="code-lang">sql</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-sql"><span class="hljs-keyword">CREATE</span> INDEX <span class="hljs-keyword">ON</span> support_tickets <span class="hljs-keyword">USING</span> hnsw (embedding vector_cosine_ops);</code></pre></div>
+<aside class="callout callout-key"><div class="callout-label">Key idea</div><div class="callout-body"><p><strong>Already on Postgres, and need your vectors next to your business data? Start with pgvector.</strong> Pick Qdrant when search is a big part of the product and you want built-in hybrid search, fast filtering, and a server you can scale separately.</p>
+</div></aside>
+<h3 id="qdrants-vocabulary"><a class="anchor" href="#qdrants-vocabulary" aria-label="Link to section">#</a>Qdrant&#39;s vocabulary</h3>
+<div class="table-wrap"><table><thead><tr><th>Qdrant word</th>
+<th>Means</th>
+<th>Like in SQL</th>
+</tr></thead><tbody><tr><td><strong>Collection</strong></td>
+<td>A set of points with the same vector settings</td>
+<td>A table</td>
+</tr><tr><td><strong>Point</strong></td>
+<td>One item: an <code>id</code>, one or more <strong>vectors</strong>, and a <strong>payload</strong></td>
+<td>A row</td>
+</tr><tr><td><strong>Vector</strong></td>
+<td>The embedding (we&#39;ll store two kinds per point)</td>
+<td>An indexed column</td>
+</tr><tr><td><strong>Payload</strong></td>
+<td>Any JSON: text, title, category, dates</td>
+<td>The other columns</td>
+</tr><tr><td><strong>Payload index</strong></td>
+<td>Makes filtering on a payload field fast</td>
+<td>An index on a column</td>
+</tr></tbody></table></div>
+<h3 id="run-qdrant-in-docker"><a class="anchor" href="#run-qdrant-in-docker" aria-label="Link to section">#</a>Run Qdrant in Docker</h3>
+<p><code>docker-compose.yml</code> in the project root:</p>
+<div class="code"><div class="code-bar"><span class="code-lang">yaml</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-yaml"><span class="hljs-attr">services:</span>
+  <span class="hljs-attr">qdrant:</span>
+    <span class="hljs-attr">image:</span> <span class="hljs-string">qdrant/qdrant:v1.20.4</span>          <span class="hljs-comment"># pin the version, same idea as uv.lock</span>
+    <span class="hljs-attr">container_name:</span> <span class="hljs-string">qdrant</span>
+    <span class="hljs-attr">ports:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">&quot;6333:6333&quot;</span>                       <span class="hljs-comment"># REST API + web dashboard</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">&quot;6334:6334&quot;</span>                       <span class="hljs-comment"># gRPC (faster, used by the Python client if you ask)</span>
+    <span class="hljs-attr">volumes:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">./qdrant_storage:/qdrant/storage</span>  <span class="hljs-comment"># vectors survive `docker compose down`</span>
+    <span class="hljs-attr">restart:</span> <span class="hljs-string">unless-stopped</span></code></pre></div>
+<div class="code"><div class="code-bar"><span class="code-lang">bash</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-bash">docker compose up -d                       <span class="hljs-comment"># start it in the background</span>
+curl localhost:6333                        <span class="hljs-comment"># is it alive?</span></code></pre></div>
+<figure class="diagram"><pre><code>{&quot;title&quot;:&quot;qdrant - vector search engine&quot;,&quot;version&quot;:&quot;1.20.4&quot;,&quot;commit&quot;:&quot;f3b7a4fb...&quot;}</code></pre></figure>
+<p>Open <strong><a href="http://localhost:6333/dashboard">http://localhost:6333/dashboard</a></strong> in your browser. You&#39;ll see your collections there, and you can click a point to see its vector and payload.</p>
+<aside class="callout callout-warn"><div class="callout-label">Heads up</div><div class="callout-body"><p>⚠️ <strong>The volume line matters.</strong> Without <code>volumes:</code>, the data lives inside the container and disappears when the container is removed. Add <code>qdrant_storage/</code> to <code>.gitignore</code>: it&#39;s data, not code. In production you&#39;d also set an <strong>API key</strong> (<code>QDRANT__SERVICE__API_KEY</code>); the local container accepts anyone.</p>
+</div></aside>
+<div class="table-wrap"><table><thead><tr><th>Command</th>
+<th>What it does</th>
+</tr></thead><tbody><tr><td><code>docker compose up -d</code></td>
+<td>Start Qdrant in the background</td>
+</tr><tr><td><code>docker compose ps</code></td>
+<td>Is it running?</td>
+</tr><tr><td><code>docker compose logs -f qdrant</code></td>
+<td>Watch its log</td>
+</tr><tr><td><code>docker compose down</code></td>
+<td>Stop it (data kept in <code>./qdrant_storage</code>)</td>
+</tr><tr><td><code>docker compose down &amp;&amp; rm -rf qdrant_storage</code></td>
+<td>Stop and delete all data</td>
+</tr></tbody></table></div>
+<aside class="callout callout-next"><div class="callout-label">Next up</div><div class="callout-body"><p>Qdrant is running. But how does it find the nearest vector out of millions without checking them all? <strong>Next: indexes.</strong></p>
+</div></aside>
+<div class="divider" aria-hidden="true"><span></span><span></span><span></span></div>
+<h2 id="how-is-search-fast-indexes-flat-ivf-hnsw" class="sec"><a class="anchor" href="#how-is-search-fast-indexes-flat-ivf-hnsw" aria-label="Link to section">#</a><span class="sec-num">04</span><span class="sec-title">How is search fast? → Indexes: flat, IVF, HNSW</span><span class="dur">10 min</span></h2>
+<h3 id="flat-check-everything"><a class="anchor" href="#flat-check-everything" aria-label="Link to section">#</a>Flat: check everything</h3>
+<p>The simplest index is <strong>no index</strong>: compare the query with every vector and keep the best. It&#39;s called <strong>flat</strong> (or brute-force, or exact) search. It&#39;s <strong>always 100% correct</strong> and fine up to tens of thousands of vectors. At 100 million vectors it&#39;s far too slow.</p>
+<p>So vector databases use <strong>Approximate Nearest Neighbour (ANN)</strong> search: they give up a tiny bit of accuracy for a huge gain in speed.</p>
+<h3 id="ivf-search-only-the-nearby-neighbourhoods"><a class="anchor" href="#ivf-search-only-the-nearby-neighbourhoods" aria-label="Link to section">#</a>IVF: search only the nearby neighbourhoods</h3>
+<p><strong>IVF</strong> (inverted file index) groups the vectors into, say, 1,000 clusters ahead of time. For a query it finds the closest few clusters and only searches inside them.</p>
+<aside class="callout callout-analogy"><div class="callout-label">Analogy</div><div class="callout-body"><p>looking for a book in a library. Flat search reads every shelf. IVF goes straight to the &quot;Finance&quot; section and reads only those shelves. It&#39;s fast, but if a finance book was shelved under &quot;Law&quot;, you miss it.</p>
+</div></aside>
+<h3 id="hnsw-a-road-network-for-vectors"><a class="anchor" href="#hnsw-a-road-network-for-vectors" aria-label="Link to section">#</a>HNSW: a road network for vectors</h3>
+<p><strong>HNSW</strong> (Hierarchical Navigable Small World) is what Qdrant, Weaviate, pgvector and most others use. It connects every vector to its nearest neighbours, in several layers:</p>
+<figure class="diagram"><pre><code>Layer 2 (highways):     A ─────────────────────── B
+                        │                         │
+Layer 1 (main roads):   A ──── C ──────── D ───── B
+                        │      │          │       │
+Layer 0 (every street): A ─ E ─ C ─ F ─ G ─ D ─ H ─ B ─ ...  (all vectors)</code></pre></figure>
+<p>To search, start at the top layer and jump towards the query using the long links, then drop down a layer and repeat with shorter links, until you&#39;re at the bottom layer among the true neighbours. It takes a few hundred comparisons instead of millions.</p>
+<aside class="callout callout-analogy"><div class="callout-label">Analogy</div><div class="callout-body"><p>driving from Bengaluru to a café in Pune. You don&#39;t check every street in India. You take the highway to Pune, then main roads to the right area, then local streets to the café.</p>
+</div></aside>
+<div class="table-wrap"><table><thead><tr><th>Setting</th>
+<th>Meaning</th>
+<th>Qdrant default</th>
+</tr></thead><tbody><tr><td><code>m</code></td>
+<td>Links per vector. More = better recall, more memory</td>
+<td>16</td>
+</tr><tr><td><code>ef_construct</code></td>
+<td>How hard it searches for neighbours while <strong>building</strong></td>
+<td>100</td>
+</tr><tr><td><code>hnsw_ef</code></td>
+<td>How many candidates it keeps while <strong>searching</strong>. Higher = more accurate, slower</td>
+<td>set per query</td>
+</tr></tbody></table></div>
+<h3 id="see-the-trade-off"><a class="anchor" href="#see-the-trade-off" aria-label="Link to section">#</a>See the trade-off</h3>
+<p><code>labs/w3_s4_hnsw_vs_exact.py</code> puts 200,000 vectors (fake embeddings grouped around 500 topics, like real ones) into Qdrant, then runs 50 searches: once exact, and with HNSW at three <code>ef</code> settings. <strong>Recall</strong> here means &quot;how many of the true top 10 did HNSW find?&quot;</p>
+<figure class="diagram"><pre><code>inserted + indexed 200,000 vectors in 20.8s
+exact (flat):    6.5 ms/query   recall 1.000 (it IS the truth)
+HNSW ef=10      2.3 ms/query   recall 0.912
+HNSW ef=32      2.4 ms/query   recall 1.000
+HNSW ef=128     2.9 ms/query   recall 1.000</code></pre></figure>
+<p>(Your numbers will differ a little: the HNSW graph is built in parallel, so it&#39;s slightly different every run. Another run gave 0.886 at <code>ef=10</code> and 0.988 at <code>ef=32</code>.)</p>
+<p>HNSW is nearly 3× faster here and, with a sensible <code>ef</code>, finds almost exactly the same results. Most of the 2.3 ms is the HTTP round trip to Docker, so the real gap is larger, and it <strong>grows</strong> with the number of vectors: flat search gets slower in proportion to the data, while HNSW barely changes.</p>
+<div class="table-wrap"><table><thead><tr><th>Index</th>
+<th>Speed</th>
+<th>Accuracy</th>
+<th>Memory</th>
+<th>Use when</th>
+</tr></thead><tbody><tr><td><strong>Flat</strong></td>
+<td>Slow at scale</td>
+<td>100%</td>
+<td>Low</td>
+<td>&lt; ~20k vectors, or to measure the truth</td>
+</tr><tr><td><strong>IVF</strong></td>
+<td>Fast</td>
+<td>Good (depends on clusters searched)</td>
+<td>Low</td>
+<td>Huge datasets, often with compression</td>
+</tr><tr><td><strong>HNSW</strong></td>
+<td>Very fast</td>
+<td>Very good</td>
+<td>Higher (stores the links)</td>
+<td>The default almost everywhere</td>
+</tr></tbody></table></div>
+<aside class="callout callout-key"><div class="callout-label">Key idea</div><div class="callout-body"><p><strong>ANN search trades a little accuracy for a lot of speed.</strong> HNSW is the default because the trade is excellent. <code>ef</code> is the dial: turn it up for accuracy, down for speed.</p>
+</div></aside>
+<aside class="callout callout-tip"><div class="callout-label">Tip</div><div class="callout-body"><p>💡 Qdrant decides for you on small collections: below a size threshold it just does exact search, because building a graph for 97 points isn&#39;t worth it. You can always force it with <code>search_params=SearchParams(exact=True)</code>.</p>
+</div></aside>
+<aside class="callout callout-next"><div class="callout-label">Next up</div><div class="callout-body"><p>We know how vectors are stored and searched. But what text should each vector represent: a sentence, a paragraph, a whole document? <strong>Next: chunking.</strong></p>
+</div></aside>
+<div class="divider" aria-hidden="true"><span></span><span></span><span></span></div>
+<h2 id="what-exactly-do-we-store-chunking-strategies" class="sec"><a class="anchor" href="#what-exactly-do-we-store-chunking-strategies" aria-label="Link to section">#</a><span class="sec-num">05</span><span class="sec-title">What exactly do we store? → Chunking strategies</span><span class="dur">13 min</span></h2>
+<h3 id="why-chunk-at-all"><a class="anchor" href="#why-chunk-at-all" aria-label="Link to section">#</a>Why chunk at all?</h3>
+<p>A help-centre article, a 40-page PDF or a code file is too much for <strong>one</strong> vector:</p>
+<ol>
+<li><strong>Embedding models have an input limit</strong> (512 tokens for ours). Everything after it is silently ignored. Page 30 of a PDF would never be searchable.</li>
+<li><strong>One vector for many topics is blurry.</strong> Our refund article covers the 7-day guarantee, monthly plans, yearly plans, app-store purchases and timing. Squeezed into one vector, it&#39;s &quot;a bit about everything&quot; and matches no question strongly.</li>
+<li><strong>Next week the LLM reads what we find.</strong> Sending it a 5,000-word document to answer one question is slow, expensive, and buries the answer.</li>
+</ol>
+<p>So we cut documents into <strong>chunks</strong> and embed each one. The art is cutting in the right places.</p>
+<h3 id="our-data"><a class="anchor" href="#our-data" aria-label="Link to section">#</a>Our data</h3>
+<figure class="diagram"><pre><code>data/help_center/B03-refund-policy.md
+---
+id: B03
+title: Refund policy
+area: billing
+platforms: all
+plans: plus, family, pro
+updated: 2026-10-20
+---
+# Refund policy
+...
+## The 7-day guarantee
+If you buy a paid plan for the first time, you can get a full refund if you ask within 7 days...
+## Yearly plans
+After the first 7 days, we refund the full months you haven't used yet...</code></pre></figure>
+<p>Each article has <strong>frontmatter</strong> (metadata between the <code>---</code> lines) and Markdown sections. 26 articles, about 4,300 words. <code>ticketlab/kb.py</code> loads them into <code>Article</code> dataclasses.</p>
+<h3 id="strategy-1-fixed-size"><a class="anchor" href="#strategy-1-fixed-size" aria-label="Link to section">#</a>Strategy 1: fixed size</h3>
+<p>Cut every <em>N</em> characters. Repeat a little at each boundary (the <strong>overlap</strong>) so a sentence cut in half appears whole in one of the two chunks.</p>
+<div class="code"><div class="code-bar"><span class="code-lang">python</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">chunk_fixed</span>(<span class="hljs-params">text: <span class="hljs-built_in">str</span>, size: <span class="hljs-built_in">int</span> = <span class="hljs-number">400</span>, overlap: <span class="hljs-built_in">int</span> = <span class="hljs-number">80</span></span>) -&gt; <span class="hljs-built_in">list</span>[<span class="hljs-built_in">str</span>]:
+    step = size - overlap
+    <span class="hljs-keyword">return</span> [text[i:i + size] <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">0</span>, <span class="hljs-built_in">max</span>(<span class="hljs-built_in">len</span>(text) - overlap, <span class="hljs-number">1</span>), step)]</code></pre></div>
+<p>Simple, predictable, and blind. Here&#39;s where two of its 200-character chunks of the refund article end:</p>
+<figure class="diagram"><pre><code>'Free.\n\n## Yearly plans\n\nAfter the first 7 day'
+'welfth of the yearly price.\n\nFor example, Plu'</code></pre></figure>
+<p>A chunk that ends with the heading &quot;Yearly plans&quot; and half a sentence, and another that starts mid-word (&quot;welfth&quot;). The rule and its example are now in different chunks.</p>
+<h3 id="strategy-2-recursive"><a class="anchor" href="#strategy-2-recursive" aria-label="Link to section">#</a>Strategy 2: recursive</h3>
+<p>Split on the <strong>biggest natural boundary</strong> that works: paragraphs first, then lines, then sentences, then words. Only pieces that are still too long get split further. This is what LangChain&#39;s <code>RecursiveCharacterTextSplitter</code> does (Week 6).</p>
+<div class="code"><div class="code-bar"><span class="code-lang">python</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">chunk_recursive</span>(<span class="hljs-params">text: <span class="hljs-built_in">str</span>, max_chars: <span class="hljs-built_in">int</span> = <span class="hljs-number">600</span>, seps=(<span class="hljs-params"><span class="hljs-string">&quot;\n\n&quot;</span>, <span class="hljs-string">&quot;\n&quot;</span>, <span class="hljs-string">&quot;. &quot;</span>, <span class="hljs-string">&quot; &quot;</span></span>)</span>) -&gt; <span class="hljs-built_in">list</span>[<span class="hljs-built_in">str</span>]:
+    text = text.strip()
+    <span class="hljs-keyword">if</span> <span class="hljs-built_in">len</span>(text) &lt;= max_chars:
+        <span class="hljs-keyword">return</span> [text] <span class="hljs-keyword">if</span> text <span class="hljs-keyword">else</span> []
+    <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> seps:                                   <span class="hljs-comment"># no boundary left: hard cut</span>
+        <span class="hljs-keyword">return</span> chunk_fixed(text, max_chars, <span class="hljs-number">0</span>)
+    sep, *rest = seps
+    chunks, current = [], <span class="hljs-string">&quot;&quot;</span>
+    <span class="hljs-keyword">for</span> piece <span class="hljs-keyword">in</span> text.split(sep):
+        candidate = <span class="hljs-string">f&quot;<span class="hljs-subst">{current}</span><span class="hljs-subst">{sep}</span><span class="hljs-subst">{piece}</span>&quot;</span> <span class="hljs-keyword">if</span> current <span class="hljs-keyword">else</span> piece
+        <span class="hljs-keyword">if</span> <span class="hljs-built_in">len</span>(candidate) &lt;= max_chars:            <span class="hljs-comment"># still fits: keep growing this chunk</span>
+            current = candidate
+            <span class="hljs-keyword">continue</span>
+        <span class="hljs-keyword">if</span> current:
+            chunks.append(current)
+        <span class="hljs-keyword">if</span> <span class="hljs-built_in">len</span>(piece) &gt; max_chars:                 <span class="hljs-comment"># one piece alone is too big: try a smaller separator</span>
+            chunks.extend(chunk_recursive(piece, max_chars, <span class="hljs-built_in">tuple</span>(rest)))
+            current = <span class="hljs-string">&quot;&quot;</span>
+        <span class="hljs-keyword">else</span>:
+            current = piece
+    <span class="hljs-keyword">if</span> current:
+        chunks.append(current)
+    <span class="hljs-keyword">return</span> [c.strip() <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> chunks <span class="hljs-keyword">if</span> c.strip()]</code></pre></div>
+<h3 id="strategy-3-semantic"><a class="anchor" href="#strategy-3-semantic" aria-label="Link to section">#</a>Strategy 3: semantic</h3>
+<p>Embed <strong>every sentence</strong>, and start a new chunk wherever the meaning jumps (two neighbouring sentences have low similarity):</p>
+<div class="code"><div class="code-bar"><span class="code-lang">python</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">chunk_semantic</span>(<span class="hljs-params">text: <span class="hljs-built_in">str</span>, threshold: <span class="hljs-built_in">float</span> = <span class="hljs-number">0.5</span>, max_chars: <span class="hljs-built_in">int</span> = <span class="hljs-number">700</span></span>) -&gt; <span class="hljs-built_in">list</span>[<span class="hljs-built_in">str</span>]:
+    sentences = [s.strip() <span class="hljs-keyword">for</span> s <span class="hljs-keyword">in</span> re.split(<span class="hljs-string">r&quot;(?&lt;=[.!?])\s+|\n+&quot;</span>, text) <span class="hljs-keyword">if</span> s.strip()]
+    vecs = embed_texts(sentences)                      <span class="hljs-comment"># unit length, so dot product = cosine</span>
+    chunks, current = [], sentences[<span class="hljs-number">0</span>]
+    <span class="hljs-keyword">for</span> prev, nxt, sentence <span class="hljs-keyword">in</span> <span class="hljs-built_in">zip</span>(vecs, vecs[<span class="hljs-number">1</span>:], sentences[<span class="hljs-number">1</span>:]):
+        <span class="hljs-keyword">if</span> <span class="hljs-built_in">float</span>(prev @ nxt) &lt; threshold <span class="hljs-keyword">or</span> <span class="hljs-built_in">len</span>(current) + <span class="hljs-built_in">len</span>(sentence) &gt; max_chars:
+            chunks.append(current)                     <span class="hljs-comment"># meaning jumped: start a new chunk</span>
+            current = sentence
+        <span class="hljs-keyword">else</span>:
+            current += <span class="hljs-string">&quot; &quot;</span> + sentence
+    chunks.append(current)
+    <span class="hljs-keyword">return</span> chunks</code></pre></div>
+<p>It sounds clever. It costs one embedding per sentence, and <code>threshold</code> is a fiddly dial: at 0.6 our refund article became 13 tiny chunks, at 0.5 it became 4.</p>
+<h3 id="strategy-4-use-the-structure-you-already-have"><a class="anchor" href="#strategy-4-use-the-structure-you-already-have" aria-label="Link to section">#</a>Strategy 4: use the structure you already have</h3>
+<p>Our articles have <code>##</code> sections, and each section is about one thing. So: <strong>one chunk per section</strong> (split further with the recursive splitter if a section is long), and <strong>start every chunk with the article title and section name</strong>:</p>
+<div class="code"><div class="code-bar"><span class="code-lang">python</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">chunk_article</span>(<span class="hljs-params">a: Article, max_chars: <span class="hljs-built_in">int</span> = <span class="hljs-number">700</span></span>) -&gt; <span class="hljs-built_in">list</span>[Chunk]:
+    chunks = []
+    <span class="hljs-keyword">for</span> sec <span class="hljs-keyword">in</span> re.split(<span class="hljs-string">r&quot;\n(?=## )&quot;</span>, a.body):              <span class="hljs-comment"># split before every &quot;## heading&quot;</span>
+        lines = sec.splitlines()
+        <span class="hljs-keyword">if</span> lines[<span class="hljs-number">0</span>].startswith(<span class="hljs-string">&quot;## &quot;</span>):
+            section, body = lines[<span class="hljs-number">0</span>][<span class="hljs-number">3</span>:].strip(), <span class="hljs-string">&quot;\n&quot;</span>.join(lines[<span class="hljs-number">1</span>:])
+        <span class="hljs-keyword">else</span>:                                               <span class="hljs-comment"># text before the first &quot;##&quot;</span>
+            section, body = <span class="hljs-string">&quot;Overview&quot;</span>, <span class="hljs-string">&quot;\n&quot;</span>.join(l <span class="hljs-keyword">for</span> l <span class="hljs-keyword">in</span> lines <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> l.startswith(<span class="hljs-string">&quot;# &quot;</span>))
+        <span class="hljs-keyword">for</span> piece <span class="hljs-keyword">in</span> chunk_recursive(body, max_chars):
+            chunks.append(Chunk(
+                <span class="hljs-built_in">id</span>=<span class="hljs-string">f&quot;<span class="hljs-subst">{a.<span class="hljs-built_in">id</span>}</span>#<span class="hljs-subst">{<span class="hljs-built_in">len</span>(chunks)}</span>&quot;</span>, article_id=a.<span class="hljs-built_in">id</span>, title=a.title, section=section,
+                text=<span class="hljs-string">f&quot;<span class="hljs-subst">{a.title}</span> &gt; <span class="hljs-subst">{section}</span>\n<span class="hljs-subst">{piece}</span>&quot;</span>,        <span class="hljs-comment"># ← context in every chunk</span>
+                meta={<span class="hljs-string">&quot;area&quot;</span>: a.area, <span class="hljs-string">&quot;platforms&quot;</span>: a.platforms, <span class="hljs-string">&quot;plans&quot;</span>: a.plans, <span class="hljs-string">&quot;updated&quot;</span>: a.updated},
+            ))
+    <span class="hljs-keyword">return</span> chunks</code></pre></div>
+<p>One resulting chunk, <code>B03#3</code>:</p>
+<figure class="diagram"><pre><code>Refund policy &gt; Yearly plans
+After the first 7 days, we refund the full months you haven't used yet. A month you've started
+counts as used. Each month is worth one twelfth of the yearly price.
+
+For example, Plus yearly costs ₹1,490. If you paid on 1 March and cancel on 20 June, you've used
+March, April, May and June, so 8 months are left. Your refund is 8 × ₹1,490 ÷ 12 = ₹993.33.</code></pre></figure>
+<p>Without the first line, this chunk says &quot;After the first 7 days, we refund...&quot; and never mentions refunds <em>policy</em> or the word &quot;yearly&quot; in its topic. With it, the chunk makes sense on its own, to the embedding model and next week to the LLM.</p>
+<aside class="callout callout-key"><div class="callout-label">Key idea</div><div class="callout-body"><p><strong>A good chunk makes sense on its own.</strong> Cut along the document&#39;s natural structure, and put the context (title, section, product) inside the chunk&#39;s text.</p>
+</div></aside>
+<h3 id="which-strategy-wins-measure-it"><a class="anchor" href="#which-strategy-wins-measure-it" aria-label="Link to section">#</a>Which strategy wins? Measure it.</h3>
+<p><code>labs/w3_s5_chunking.py</code> builds six Qdrant collections, one per strategy, asks the same 32 questions, and checks the question that matters for next week&#39;s RAG: <strong>do the top 3 chunks contain the sentence that answers the question?</strong> It also counts how much text we&#39;d send to the LLM.</p>
+<figure class="diagram"><pre><code>strategy        chunks avg chars  answer in top 3  chars sent
+one_big_doc          4      5396         31/32       16651
+whole_article       26       828         30/32        2926
+fixed_200          141       185         22/32         571
+recursive_600       54       398         25/32        1171
+semantic            97       219         22/32         762
+sections+title      97       241         26/32         749</code></pre></figure>
+<p>This table is the most important result today, so read it carefully:</p>
+<ul>
+<li><strong><code>one_big_doc</code> (4 huge chunks, like 4 long PDFs) &quot;wins&quot; 31/32 by cheating.</strong> Its top 3 is basically the whole help centre: 16,651 characters per question. Next week that&#39;s ~4,000 tokens of mostly irrelevant text in every prompt, and anything past 512 tokens was never actually embedded.</li>
+<li><strong><code>whole_article</code> does well because our articles are short</strong> (828 characters, under the model&#39;s limit). With 40-page PDFs this collapses.</li>
+<li><strong><code>fixed_200</code> is cheapest and worst</strong>: answers get cut in half.</li>
+<li><strong><code>semantic</code> costs the most to build and does no better than fixed.</strong> On well-structured documents the headings already mark the meaning changes.</li>
+<li><strong><code>sections+title</code> gets 26/32 while sending a quarter of what <code>whole_article</code> sends.</strong> That&#39;s the best balance, and it&#39;s what we use.</li>
+</ul>
+<aside class="callout callout-key"><div class="callout-label">Key idea</div><div class="callout-body"><p><strong>Judge chunking by &quot;is the answer in what I retrieved, and how much did I send?&quot;</strong> Never by one number alone. And always try the boring option that uses your documents&#39; structure before the clever one.</p>
+</div></aside>
+<div class="table-wrap"><table><thead><tr><th>Strategy</th>
+<th>Best for</th>
+<th>Watch out for</th>
+</tr></thead><tbody><tr><td>Fixed size + overlap</td>
+<td>Plain text with no structure (transcripts, logs)</td>
+<td>Cuts sentences and tables in half</td>
+</tr><tr><td>Recursive</td>
+<td>Most prose; a great default</td>
+<td>Ignores headings unless you add them as separators</td>
+</tr><tr><td>Semantic</td>
+<td>Long unstructured text that changes topic</td>
+<td>Slow to build; the threshold needs tuning per model</td>
+</tr><tr><td>Structure-aware (headings, functions, slides)</td>
+<td>Docs, Markdown, HTML, code</td>
+<td>You need to parse the structure</td>
+</tr></tbody></table></div>
+<p>Typical sizes: 200–1,000 tokens with 10–20% overlap. Smaller chunks are more precise but lose context; bigger chunks keep context but blur the meaning.</p>
+<aside class="callout callout-next"><div class="callout-label">Next up</div><div class="callout-body"><p>We&#39;ve chosen how to chunk. Time to fill Qdrant. <strong>Break first.</strong></p>
+</div></aside>
+<div class="divider" aria-hidden="true"><span></span><span></span><span></span></div>
+<p><em>☕ Break — 10 minutes</em></p>
+<div class="divider" aria-hidden="true"><span></span><span></span><span></span></div>
+<h2 id="lets-build-it-hands-on-the-help-centre-index" class="sec"><a class="anchor" href="#lets-build-it-hands-on-the-help-centre-index" aria-label="Link to section">#</a><span class="sec-num">06</span><span class="sec-title">Let&#39;s build it → Hands-on: the help-centre index</span><span class="dur">12 min</span></h2>
+<h3 id="the-plan"><a class="anchor" href="#the-plan" aria-label="Link to section">#</a>The plan</h3>
+<figure class="diagram"><pre><code>26 articles ──▶ chunk_article() ──▶ 97 chunks ──┬──▶ dense model (bge-small)  ─▶ 384 numbers  ─┐
+                                                └──▶ sparse model (BM25)      ─▶ word weights ─┤
+                                                                                                ▼
+                                          Qdrant collection &quot;help_center&quot;: 97 points, each with
+                                          2 vectors + payload {chunk_id, article_id, title, text, area, ...}</code></pre></figure>
+<p>Each point gets <strong>two</strong> vectors: the dense one (meaning) and a sparse one (keywords). Section 7 explains the second; we store it now so we don&#39;t have to rebuild later.</p>
+<h3 id="create-the-collection"><a class="anchor" href="#create-the-collection" aria-label="Link to section">#</a>Create the collection</h3>
+<p><code>ticketlab/store.py</code>:</p>
+<div class="code"><div class="code-bar"><span class="code-lang">python</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-python"><span class="hljs-keyword">from</span> qdrant_client <span class="hljs-keyword">import</span> QdrantClient, models
+
+COLLECTION = <span class="hljs-string">&quot;help_center&quot;</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">get_client</span>(<span class="hljs-params">url: <span class="hljs-built_in">str</span> = <span class="hljs-string">&quot;http://localhost:6333&quot;</span></span>) -&gt; QdrantClient:
+    <span class="hljs-keyword">return</span> QdrantClient(url=url, timeout=<span class="hljs-number">30</span>)
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">create_collection</span>(<span class="hljs-params">client: QdrantClient, name: <span class="hljs-built_in">str</span> = COLLECTION, *, recreate: <span class="hljs-built_in">bool</span> = <span class="hljs-literal">False</span></span>) -&gt; <span class="hljs-literal">None</span>:
+    <span class="hljs-keyword">if</span> client.collection_exists(name):
+        <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> recreate:
+            <span class="hljs-keyword">return</span>
+        client.delete_collection(name)
+    client.create_collection(
+        collection_name=name,
+        vectors_config={
+            <span class="hljs-string">&quot;dense&quot;</span>: models.VectorParams(size=<span class="hljs-number">384</span>, distance=models.Distance.COSINE),   <span class="hljs-comment"># must match the model</span>
+        },
+        sparse_vectors_config={
+            <span class="hljs-string">&quot;bm25&quot;</span>: models.SparseVectorParams(modifier=models.Modifier.IDF),           <span class="hljs-comment"># section 7</span>
+        },
+        hnsw_config=models.HnswConfigDiff(m=<span class="hljs-number">16</span>, ef_construct=<span class="hljs-number">100</span>),                     <span class="hljs-comment"># section 4&#x27;s defaults</span>
+    )
+    <span class="hljs-comment"># Payload indexes make filters fast, like an index on a SQL column (section 7)</span>
+    <span class="hljs-keyword">for</span> field, schema <span class="hljs-keyword">in</span> [(<span class="hljs-string">&quot;area&quot;</span>, models.PayloadSchemaType.KEYWORD),
+                          (<span class="hljs-string">&quot;article_id&quot;</span>, models.PayloadSchemaType.KEYWORD),
+                          (<span class="hljs-string">&quot;platforms&quot;</span>, models.PayloadSchemaType.KEYWORD),
+                          (<span class="hljs-string">&quot;plans&quot;</span>, models.PayloadSchemaType.KEYWORD),
+                          (<span class="hljs-string">&quot;updated&quot;</span>, models.PayloadSchemaType.DATETIME)]:
+        client.create_payload_index(name, field_name=field, field_schema=schema)</code></pre></div>
+<aside class="callout callout-warn"><div class="callout-label">Heads up</div><div class="callout-body"><p>⚠️ <strong><code>size=384</code> must match your embedding model exactly.</strong> Change the model to one with 768 dimensions and every insert fails. It&#39;s another reason to keep the model name in one place (<code>embed.py</code>).</p>
+</div></aside>
+<h3 id="turn-chunks-into-points-and-upsert"><a class="anchor" href="#turn-chunks-into-points-and-upsert" aria-label="Link to section">#</a>Turn chunks into points, and upsert</h3>
+<div class="code"><div class="code-bar"><span class="code-lang">python</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> uuid
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">point_id</span>(<span class="hljs-params">chunk_id: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-built_in">str</span>:
+    <span class="hljs-comment"># Qdrant ids must be integers or UUIDs. uuid5 turns &quot;B03#2&quot; into the SAME uuid every</span>
+    <span class="hljs-comment"># time, so re-running ingest overwrites points instead of creating duplicates.</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">str</span>(uuid.uuid5(uuid.NAMESPACE_URL, <span class="hljs-string">f&quot;snapnest/<span class="hljs-subst">{chunk_id}</span>&quot;</span>))
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">to_points</span>(<span class="hljs-params">chunks: <span class="hljs-built_in">list</span>[Chunk]</span>) -&gt; <span class="hljs-built_in">list</span>[models.PointStruct]:
+    texts = [c.text <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> chunks]
+    dense = <span class="hljs-built_in">list</span>(dense_model().passage_embed(texts))
+    sparse = <span class="hljs-built_in">list</span>(sparse_model().passage_embed(texts))
+    <span class="hljs-keyword">return</span> [
+        models.PointStruct(
+            <span class="hljs-built_in">id</span>=point_id(c.<span class="hljs-built_in">id</span>),
+            vector={<span class="hljs-string">&quot;dense&quot;</span>: d.tolist(),
+                    <span class="hljs-string">&quot;bm25&quot;</span>: models.SparseVector(indices=s.indices.tolist(), values=s.values.tolist())},
+            payload={<span class="hljs-string">&quot;chunk_id&quot;</span>: c.<span class="hljs-built_in">id</span>, <span class="hljs-string">&quot;article_id&quot;</span>: c.article_id, <span class="hljs-string">&quot;title&quot;</span>: c.title,
+                     <span class="hljs-string">&quot;section&quot;</span>: c.section, <span class="hljs-string">&quot;text&quot;</span>: c.text, **c.meta},
+        )
+        <span class="hljs-keyword">for</span> c, d, s <span class="hljs-keyword">in</span> <span class="hljs-built_in">zip</span>(chunks, dense, sparse)
+    ]
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">ingest</span>(<span class="hljs-params">client: QdrantClient, chunks: <span class="hljs-built_in">list</span>[Chunk], name: <span class="hljs-built_in">str</span> = COLLECTION, batch: <span class="hljs-built_in">int</span> = <span class="hljs-number">64</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">0</span>, <span class="hljs-built_in">len</span>(chunks), batch):                  <span class="hljs-comment"># send in batches, not one giant request</span>
+        client.upsert(name, points=to_points(chunks[i:i + batch]), wait=<span class="hljs-literal">True</span>)
+    <span class="hljs-keyword">return</span> client.count(name, exact=<span class="hljs-literal">True</span>).count</code></pre></div>
+<p><strong>Upsert</strong> = &quot;update or insert&quot;: if a point with that id exists, replace it; otherwise add it. Combined with <strong>deterministic ids</strong> (<code>uuid5</code>), this makes ingest <strong>idempotent</strong>: run it once or ten times, you get the same 97 points. When an article changes, just run ingest again.</p>
+<aside class="callout callout-key"><div class="callout-label">Key idea</div><div class="callout-body"><p><strong>Store the text in the payload.</strong> The vector is only for finding things. When you get a hit, you need the actual words (to show the customer, or next week to give the LLM). Store anything you&#39;ll want to filter on in the payload too.</p>
+</div></aside>
+<h3 id="run-it"><a class="anchor" href="#run-it" aria-label="Link to section">#</a>Run it</h3>
+<div class="code"><div class="code-bar"><span class="code-lang">bash</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-bash">uv run python -m labs.w3_s6_ingest</code></pre></div>
+<figure class="diagram"><pre><code>INFO  ticketlab.store: created collection help_center
+INFO  ticketlab.store: collection help_center now has 97 points
+97 chunks from the help centre
+ingested 97 points in 1.3s
+status: green | vectors: ['dense'] | sparse: ['bm25']
+payload indexes: ['area', 'article_id', 'plans', 'platforms', 'updated']</code></pre></figure>
+<p>Here&#39;s one of those points, straight from Qdrant&#39;s REST API:</p>
+<figure class="diagram"><pre><code>{
+ &quot;id&quot;: &quot;00291790-a9e2-56ef-83b4-4fec8d3af88e&quot;,
+ &quot;payload&quot;: {
+  &quot;chunk_id&quot;: &quot;B02#1&quot;,
+  &quot;article_id&quot;: &quot;B02&quot;,
+  &quot;title&quot;: &quot;Duplicate or double charges&quot;,
+  &quot;section&quot;: &quot;1. A UPI payment that timed out&quot;,
+  &quot;text&quot;: &quot;Duplicate or double charges &gt; 1. A UPI payment that timed out\nIf your UPI app showed ...&quot;,
+  &quot;area&quot;: &quot;billing&quot;,
+  &quot;platforms&quot;: [&quot;all&quot;],
+  &quot;plans&quot;: [&quot;plus&quot;, &quot;family&quot;, &quot;pro&quot;],
+  &quot;updated&quot;: &quot;2026-11-02&quot;
+ },
+ &quot;vector&quot;: {&quot;dense&quot;: [-0.10790783, -0.017071985, 0.02709775, 0.036720872, &quot;...&quot;]}
+}</code></pre></figure>
+<h3 id="your-first-semantic-search"><a class="anchor" href="#your-first-semantic-search" aria-label="Link to section">#</a>Your first semantic search</h3>
+<p><code>ticketlab/search.py</code>&#39;s <code>search()</code> has a <code>mode</code> argument (<code>&quot;dense&quot;</code>, <code>&quot;keyword&quot;</code> or <code>&quot;hybrid&quot;</code>, section 7) and a <code>collection</code> argument. Its dense branch is the whole idea:</p>
+<div class="code"><div class="code-bar"><span class="code-lang">python</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">search</span>(<span class="hljs-params">client, query: <span class="hljs-built_in">str</span>, *, mode=<span class="hljs-string">&quot;hybrid&quot;</span>, limit: <span class="hljs-built_in">int</span> = <span class="hljs-number">5</span>, query_filter=<span class="hljs-literal">None</span>,
+           collection: <span class="hljs-built_in">str</span> = <span class="hljs-string">&quot;help_center&quot;</span></span>) -&gt; <span class="hljs-built_in">list</span>[Hit]:
+    <span class="hljs-keyword">if</span> mode == <span class="hljs-string">&quot;dense&quot;</span>:
+        res = client.query_points(collection, query=embed_query(query).tolist(), using=<span class="hljs-string">&quot;dense&quot;</span>,
+                                  query_filter=query_filter, limit=limit)
+    ...
+    <span class="hljs-keyword">return</span> [Hit(chunk_id=p.payload[<span class="hljs-string">&quot;chunk_id&quot;</span>], article_id=p.payload[<span class="hljs-string">&quot;article_id&quot;</span>], title=p.payload[<span class="hljs-string">&quot;title&quot;</span>],
+                section=p.payload[<span class="hljs-string">&quot;section&quot;</span>], text=p.payload[<span class="hljs-string">&quot;text&quot;</span>], score=p.score) <span class="hljs-keyword">for</span> p <span class="hljs-keyword">in</span> res.points]</code></pre></div>
+<p><code>query_points</code> is Qdrant&#39;s one search method. <code>using=&quot;dense&quot;</code> says which of the point&#39;s vectors to compare against.</p>
+<figure class="diagram"><pre><code>&quot;money deducted two times for one subscription&quot;   (dense)
+  0.777 B02 Duplicate or double charges &gt; 2. Two subscriptions at once
+  0.747 B02 Duplicate or double charges &gt; Overview
+  0.697 B02 Duplicate or double charges &gt; 1. A UPI payment that timed out</code></pre></figure>
+<p>The ticket from section 0 that keyword search couldn&#39;t touch: all three hits are from the right article.</p>
+<aside class="callout callout-next"><div class="callout-label">Next up</div><div class="callout-body"><p>Semantic search works. But it has blind spots of its own, and it doesn&#39;t know rules like &quot;only billing articles&quot;. <strong>Next: hybrid search and filters.</strong></p>
+</div></aside>
+<div class="divider" aria-hidden="true"><span></span><span></span><span></span></div>
+<h2 id="meaning-isnt-enough-hybrid-search-metadata-filters" class="sec"><a class="anchor" href="#meaning-isnt-enough-hybrid-search-metadata-filters" aria-label="Link to section">#</a><span class="sec-num">07</span><span class="sec-title">Meaning isn&#39;t enough → Hybrid search &amp; metadata filters</span><span class="dur">13 min</span></h2>
+<h3 id="where-dense-search-fails"><a class="anchor" href="#where-dense-search-fails" aria-label="Link to section">#</a>Where dense search fails</h3>
+<p>Dense vectors capture <em>meaning</em>, so they&#39;re weak exactly where meaning doesn&#39;t help:</p>
+<ul>
+<li><strong>Codes and IDs</strong>: <code>SN-2210</code>, <code>CR3</code>, <code>P-9311</code>. To the model, &quot;SN-2210&quot; and &quot;SN-2211&quot; look almost the same. To the customer, one is a failed UPI Autopay and the other is a declined card.</li>
+<li><strong>Rare names and jargon</strong>: &quot;GSTIN&quot;, &quot;HEIC&quot;, a product name the model never saw.</li>
+</ul>
+<p>Keyword search is good at exactly these. So use both.</p>
+<h3 id="keyword-search-properly-bm25"><a class="anchor" href="#keyword-search-properly-bm25" aria-label="Link to section">#</a>Keyword search, properly: BM25</h3>
+<p><strong>BM25</strong> is the classic search-engine scoring formula (it&#39;s what Elasticsearch uses). For each word in the query it asks:</p>
+<ol>
+<li>Is the word in this chunk, and how often? (more = better, with diminishing returns)</li>
+<li>How <strong>rare</strong> is the word across all chunks? Rare words count more. &quot;SN-2210&quot; appears in 2 chunks out of 97, so it&#39;s a strong signal. &quot;the&quot; is in all of them, so it&#39;s worth almost nothing. This is <strong>IDF</strong>, inverse document frequency.</li>
+<li>Is the chunk long? A match in a short chunk counts more.</li>
+</ol>
+<p>As a vector, BM25 is <strong>sparse</strong>: one slot for every word in the vocabulary (hundreds of thousands), almost all zero. Qdrant stores only the non-zero slots. We stored it as the <code>&quot;bm25&quot;</code> vector, and <code>modifier=IDF</code> tells Qdrant to compute the IDF part from the collection for us.</p>
+<div class="table-wrap"><table><thead><tr><th></th>
+<th><strong>Dense vectors</strong></th>
+<th><strong>Sparse vectors (BM25)</strong></th>
+</tr></thead><tbody><tr><td>Looks like</td>
+<td>384 numbers, all non-zero</td>
+<td>~10 non-zero entries out of a huge vocabulary</td>
+</tr><tr><td>Matches</td>
+<td>Meaning, synonyms, paraphrases</td>
+<td>Exact words, codes, names</td>
+</tr><tr><td>&quot;deducted twice&quot; ≈ &quot;charged two times&quot;</td>
+<td>✅</td>
+<td>❌</td>
+</tr><tr><td>&quot;SN-2210&quot; ≠ &quot;SN-2211&quot;</td>
+<td>❌ often confused</td>
+<td>✅</td>
+</tr><tr><td>Needs a trained model</td>
+<td>Yes</td>
+<td>No (just counting)</td>
+</tr></tbody></table></div>
+<h3 id="hybrid-search-run-both-merge-the-lists"><a class="anchor" href="#hybrid-search-run-both-merge-the-lists" aria-label="Link to section">#</a>Hybrid search: run both, merge the lists</h3>
+<p>How do you merge a list scored 0.0–1.0 (cosine) with a list scored 0–20 (BM25)? You can&#39;t add the scores: they&#39;re on different scales. <strong>Reciprocal Rank Fusion (RRF)</strong> ignores scores and uses <strong>positions</strong>:</p>
+<figure class="diagram"><pre><code>RRF score(chunk) = Σ over each list:  1 / (k + rank in that list)        ranks start at 0</code></pre></figure>
+<p>A chunk that&#39;s near the top of <strong>both</strong> lists beats a chunk that&#39;s first in only one. Qdrant does the whole thing in one request: two <strong>prefetch</strong> searches, then a fusion step.</p>
+<div class="code"><div class="code-bar"><span class="code-lang">python</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-python">res = client.query_points(
+    <span class="hljs-string">&quot;help_center&quot;</span>,
+    prefetch=[
+        models.Prefetch(query=embed_query(q).tolist(), using=<span class="hljs-string">&quot;dense&quot;</span>, <span class="hljs-built_in">filter</span>=query_filter, limit=<span class="hljs-number">20</span>),
+        models.Prefetch(query=_sparse_query(q), using=<span class="hljs-string">&quot;bm25&quot;</span>, <span class="hljs-built_in">filter</span>=query_filter, limit=<span class="hljs-number">20</span>),
+    ],
+    query=models.FusionQuery(fusion=models.Fusion.RRF),       <span class="hljs-comment"># merge by rank</span>
+    limit=limit,
+)</code></pre></div>
+<p>A worked example for &quot;download invoice&quot;:</p>
+<figure class="diagram"><pre><code>dense   : B06#0 (0.78)  B06#3 (0.70)  B06#1 (0.66)  B06#2 (0.66)  B04#3
+bm25    : B06#0 (11.2)  B06#2 (6.33)  B06#3 (6.03)  A04#0 (5.74)  B06#1
+hybrid  : B06#0 (1.00)  B06#3 (0.583) B06#2 (0.533) B06#1 (0.417) ...</code></pre></figure>
+<p><code>B06#3</code> is 2nd in dense (rank 1) and 3rd in BM25 (rank 2). With Qdrant&#39;s default <code>k = 2</code>: 1/(2+1) + 1/(2+2) = 0.333 + 0.25 = <strong>0.583</strong>. <code>B06#0</code> is first in both: 1/2 + 1/2 = <strong>1.0</strong>.</p>
+<aside class="callout callout-warn"><div class="callout-label">Heads up</div><div class="callout-body"><p>⚠️ <strong>RRF scores only describe order.</strong> 0.583 doesn&#39;t mean &quot;58% similar&quot;. Never put a similarity threshold on a fused score; threshold the dense score instead (section 9).</p>
+</div></aside>
+<h3 id="does-it-help-a-preview-of-section-8"><a class="anchor" href="#does-it-help-a-preview-of-section-8" aria-label="Link to section">#</a>Does it help? (A preview of section 8)</h3>
+<figure class="diagram"><pre><code>keyword    P@3=0.34  R@3=0.89  Hit@3=0.91  MRR=0.87
+dense      P@3=0.35  R@3=0.91  Hit@3=0.91  MRR=0.90
+hybrid     P@3=0.36  R@3=0.94  Hit@3=0.94  MRR=0.91</code></pre></figure>
+<p>And the misses tell the story:</p>
+<figure class="diagram"><pre><code>keyword missed:  'how do I stop paying for Snapnest'      ← article says &quot;cancel&quot;, not &quot;stop paying&quot;
+dense missed:    'can I back up RAW files from my Canon'  ← &quot;RAW&quot; is a keyword; the answer says &quot;on Pro only&quot;
+hybrid missed:   only the two Hinglish questions</code></pre></figure>
+<p>Each method fixes the other&#39;s misses. Hybrid misses nothing either one finds.</p>
+<aside class="callout callout-key"><div class="callout-label">Key idea</div><div class="callout-body"><p><strong>Dense search finds meaning; keyword search finds exact words. Hybrid gets both,</strong> and RRF merges them by rank so the different score scales don&#39;t matter. It&#39;s the default for production search.</p>
+</div></aside>
+<h3 id="metadata-filters-meaning-and-rules"><a class="anchor" href="#metadata-filters-meaning-and-rules" aria-label="Link to section">#</a>Metadata filters: meaning AND rules</h3>
+<p>Often you know things the embedding doesn&#39;t: the Week 2 classifier said this is <code>billing</code>; the customer is on Android; only show articles updated this quarter. A <strong>filter</strong> restricts the search to points whose payload matches:</p>
+<div class="code"><div class="code-bar"><span class="code-lang">python</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">make_filter</span>(<span class="hljs-params">area=<span class="hljs-literal">None</span>, platform=<span class="hljs-literal">None</span>, plan=<span class="hljs-literal">None</span>, updated_after=<span class="hljs-literal">None</span></span>) -&gt; models.Filter | <span class="hljs-literal">None</span>:
+    must = []
+    <span class="hljs-keyword">if</span> area:
+        must.append(models.FieldCondition(key=<span class="hljs-string">&quot;area&quot;</span>, <span class="hljs-keyword">match</span>=models.MatchValue(value=area)))
+    <span class="hljs-keyword">if</span> platform:      <span class="hljs-comment"># article is for this platform, or for every platform</span>
+        must.append(models.FieldCondition(key=<span class="hljs-string">&quot;platforms&quot;</span>, <span class="hljs-keyword">match</span>=models.MatchAny(<span class="hljs-built_in">any</span>=[platform, <span class="hljs-string">&quot;all&quot;</span>])))
+    <span class="hljs-keyword">if</span> plan:
+        must.append(models.FieldCondition(key=<span class="hljs-string">&quot;plans&quot;</span>, <span class="hljs-keyword">match</span>=models.MatchAny(<span class="hljs-built_in">any</span>=[plan, <span class="hljs-string">&quot;all&quot;</span>])))
+    <span class="hljs-keyword">if</span> updated_after:
+        must.append(models.FieldCondition(key=<span class="hljs-string">&quot;updated&quot;</span>, <span class="hljs-built_in">range</span>=models.DatetimeRange(gte=updated_after)))
+    <span class="hljs-keyword">return</span> models.Filter(must=must) <span class="hljs-keyword">if</span> must <span class="hljs-keyword">else</span> <span class="hljs-literal">None</span></code></pre></div>
+<p><code>must</code> = AND. Qdrant also has <code>should</code> (OR) and <code>must_not</code> (NOT). Results from <code>labs/w3_s7_filters.py</code>:</p>
+<figure class="diagram"><pre><code>'how do I cancel'  (no filter)
+   0.833  A04 Delete your account &gt; How to delete              ← wrong: &quot;cancel&quot; ≈ &quot;delete&quot;
+   0.750  B05 Cancel or downgrade your plan &gt; Bought on iPhone through the App Store
+
+'how do I cancel'  area=billing
+   0.833  B05 Cancel or downgrade your plan &gt; Bought on iPhone through the App Store
+   0.750  B05 Cancel or downgrade your plan &gt; Bought on snapnest.in
+   0.533  B05 Cancel or downgrade your plan &gt; Overview         ← fixed
+
+'download invoice'  (no filter)
+   1.000  B06 Invoices and GST &gt; Overview
+
+'download invoice'  platform=ios
+   0.500  A04 Delete your account &gt; Overview                   ← the answer is gone!
+   0.500  B04 UPI Autopay for subscriptions &gt; How to fix it</code></pre></figure>
+<p>The first filter fixed a bad result. The second <strong>deleted the only right answer</strong>: the invoices article is tagged <code>platforms: web</code> (you download invoices on the website), so filtering for iPhone articles removed it, and search happily returned junk.</p>
+<aside class="callout callout-warn"><div class="callout-label">Heads up</div><div class="callout-body"><p>⚠️ <strong>A filter is a hard rule: anything that doesn&#39;t match can never be found.</strong> Use filters for things that must be true (this customer&#39;s own data, this language, this product, access rights). For things that are only <em>probably</em> true (a guessed category), prefer no filter, or try with the filter and fall back without it.</p>
+</div></aside>
+<aside class="callout callout-tip"><div class="callout-label">Tip</div><div class="callout-body"><p>💡 <strong>Qdrant filters during the search, not after.</strong> Some systems find the top 10 and <em>then</em> drop the ones that don&#39;t match, which can leave you with 2 results. Qdrant checks the filter while it walks the HNSW graph, and the payload indexes we created make that fast.</p>
+</div></aside>
+<aside class="callout callout-next"><div class="callout-label">Next up</div><div class="callout-body"><p>We keep saying &quot;hybrid is better&quot; and &quot;this chunking wins&quot;. How do we actually know? <strong>Next: measuring retrieval.</strong></p>
+</div></aside>
+<div class="divider" aria-hidden="true"><span></span><span></span><span></span></div>
+<h2 id="is-it-any-good-evaluation-precision-recall-mrr" class="sec"><a class="anchor" href="#is-it-any-good-evaluation-precision-recall-mrr" aria-label="Link to section">#</a><span class="sec-num">08</span><span class="sec-title">Is it any good? → Evaluation: precision, recall, MRR</span><span class="dur">10 min</span></h2>
+<p>Week 1&#39;s golden rule was <em>never judge a prompt by one example</em>. The same goes for search. We need a <strong>test set</strong>: questions where we already know the right answer.</p>
+<h3 id="the-test-set"><a class="anchor" href="#the-test-set" aria-label="Link to section">#</a>The test set</h3>
+<p><code>data/eval_questions.jsonl</code>, 32 lines like these:</p>
+<figure class="diagram"><pre><code>{&quot;q&quot;: &quot;money deducted two times for one subscription&quot;, &quot;relevant&quot;: [&quot;B02&quot;], &quot;kind&quot;: &quot;paraphrase&quot;, &quot;answer&quot;: &quot;cancel the one you don't want&quot;}
+{&quot;q&quot;: &quot;SN-2210&quot;, &quot;relevant&quot;: [&quot;B04&quot;, &quot;T04&quot;], &quot;kind&quot;: &quot;exact_code&quot;, &quot;answer&quot;: &quot;Autopay payment didn't go through&quot;}
+{&quot;q&quot;: &quot;do baar paise kat gaye&quot;, &quot;relevant&quot;: [&quot;B02&quot;], &quot;kind&quot;: &quot;hinglish&quot;, &quot;answer&quot;: &quot;always refunded in full&quot;}</code></pre></figure>
+<p><code>relevant</code> lists the articles that answer the question (sometimes two). <code>kind</code> lets us check each type of question separately. <code>answer</code> is a phrase from the article that actually answers it (section 5 used it).</p>
+<aside class="callout callout-tip"><div class="callout-label">Tip</div><div class="callout-body"><p>💡 <strong>Where real test sets come from:</strong> past tickets that a human agent answered with an article link. Snapnest has thousands. Take 50–200 varied ones, include the hard cases (codes, Hinglish, vague ones), and you have an evaluation set that matches reality.</p>
+</div></aside>
+<h3 id="the-metrics"><a class="anchor" href="#the-metrics" aria-label="Link to section">#</a>The metrics</h3>
+<p>Say we ask &quot;SN-2210&quot;, the relevant articles are {B04, T04}, and search returns <code>[B04, B02, T04, ...]</code>.</p>
+<div class="table-wrap"><table><thead><tr><th>Metric</th>
+<th>Question it answers</th>
+<th>Here (k = 3)</th>
+</tr></thead><tbody><tr><td><strong>Precision@k</strong></td>
+<td>Of the top k results, what fraction is relevant?</td>
+<td>2 of 3 are relevant → <strong>0.67</strong></td>
+</tr><tr><td><strong>Recall@k</strong></td>
+<td>Of all the relevant articles, what fraction is in the top k?</td>
+<td>both B04 and T04 are there → <strong>1.0</strong></td>
+</tr><tr><td><strong>Hit rate@k</strong></td>
+<td>Is <em>at least one</em> relevant result in the top k?</td>
+<td>yes → <strong>1</strong></td>
+</tr><tr><td><strong>MRR</strong></td>
+<td>How high is the <em>first</em> relevant result? 1st → 1, 2nd → ½, 3rd → ⅓</td>
+<td>B04 is 1st → <strong>1.0</strong></td>
+</tr></tbody></table></div>
+<p><strong>MRR</strong> (Mean Reciprocal Rank) is the average of that 1/position over all questions. It rewards putting the right answer <strong>first</strong>, which matters when a person (or next week, an LLM) mostly reads the top result.</p>
+<div class="code"><div class="code-bar"><span class="code-lang">python</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">precision_at_k</span>(<span class="hljs-params">ranked: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">str</span>], relevant: <span class="hljs-built_in">set</span>[<span class="hljs-built_in">str</span>], k: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">float</span>:
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">sum</span>(<span class="hljs-number">1</span> <span class="hljs-keyword">for</span> r <span class="hljs-keyword">in</span> ranked[:k] <span class="hljs-keyword">if</span> r <span class="hljs-keyword">in</span> relevant) / k
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">recall_at_k</span>(<span class="hljs-params">ranked: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">str</span>], relevant: <span class="hljs-built_in">set</span>[<span class="hljs-built_in">str</span>], k: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">float</span>:
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">sum</span>(<span class="hljs-number">1</span> <span class="hljs-keyword">for</span> r <span class="hljs-keyword">in</span> relevant <span class="hljs-keyword">if</span> r <span class="hljs-keyword">in</span> ranked[:k]) / <span class="hljs-built_in">len</span>(relevant)
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">reciprocal_rank</span>(<span class="hljs-params">ranked: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">str</span>], relevant: <span class="hljs-built_in">set</span>[<span class="hljs-built_in">str</span>]</span>) -&gt; <span class="hljs-built_in">float</span>:
+    <span class="hljs-keyword">for</span> i, r <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(ranked, start=<span class="hljs-number">1</span>):
+        <span class="hljs-keyword">if</span> r <span class="hljs-keyword">in</span> relevant:
+            <span class="hljs-keyword">return</span> <span class="hljs-number">1</span> / i
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0.0</span></code></pre></div>
+<p><code>ticketlab/evaluate.py</code> wraps these in <code>evaluate(name, retrieve_fn, questions, k=3)</code>, which averages them and lists every miss.</p>
+<aside class="callout callout-warn"><div class="callout-label">Heads up</div><div class="callout-body"><p>⚠️ <strong>Why is precision so low (0.34–0.36)?</strong> Most questions have exactly <strong>one</strong> relevant article, so even a perfect search scores 1/3 = 0.33 at k = 3. Precision@k only means something when questions have several relevant answers. For &quot;find the one right article&quot;, look at <strong>hit rate</strong> and <strong>MRR</strong>.</p>
+</div></aside>
+<h3 id="run-it-1"><a class="anchor" href="#run-it-1" aria-label="Link to section">#</a>Run it</h3>
+<div class="code"><div class="code-bar"><span class="code-lang">bash</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-bash">uv run python -m labs.w3_s8_evaluate</code></pre></div>
+<figure class="diagram"><pre><code>32 questions with known answers
+
+keyword    P@3=0.34  R@3=0.89  Hit@3=0.91  MRR=0.87
+dense      P@3=0.35  R@3=0.91  Hit@3=0.91  MRR=0.90
+hybrid     P@3=0.36  R@3=0.94  Hit@3=0.94  MRR=0.91
+
+keyword missed 3:
+   'do baar paise kat gaye' → got [], wanted ['B02']
+   'how do I stop paying for Snapnest' → got ['T01', 'T07', 'B07'], wanted ['B05']
+   'photo upload nahi ho raha' → got ['T02', 'O02', 'T07'], wanted ['T01']
+
+dense missed 3:
+   'do baar paise kat gaye' → got ['T09', 'O01', 'B05'], wanted ['B02']
+   'photo upload nahi ho raha' → got ['T02', 'T09', 'O03'], wanted ['T01']
+   'can I back up RAW files from my Canon' → got ['T04', 'T06', 'T07'], wanted ['T05']
+
+hybrid missed 2:
+   'do baar paise kat gaye' → got ['T09', 'O01', 'B05'], wanted ['B02']
+   'photo upload nahi ho raha' → got ['T02', 'T09', 'O02'], wanted ['T01']</code></pre></figure>
+<p>Notice <code>got []</code> for keyword search on &quot;do baar paise kat gaye&quot;: none of those words exist anywhere in the help centre, so BM25 returns nothing at all.</p>
+<aside class="callout callout-key"><div class="callout-label">Key idea</div><div class="callout-body"><p><strong>Read the misses, not just the averages.</strong> The averages say &quot;hybrid is a bit better&quot;. The misses say <em>exactly</em> what&#39;s broken: every remaining failure is Hinglish. That tells us what to fix next.</p>
+</div></aside>
+<aside class="callout callout-next"><div class="callout-label">Next up</div><div class="callout-body"><p>Every failure left is a Hinglish ticket, and our help centre has no Hinglish in it. But our <strong>past tickets</strong> do. <strong>Final step: search both.</strong></p>
+</div></aside>
+<div class="divider" aria-hidden="true"><span></span><span></span><span></span></div>
+<h2 id="put-it-together-lab-findhelp-over-articles-and-past-tickets" class="sec"><a class="anchor" href="#put-it-together-lab-findhelp-over-articles-and-past-tickets" aria-label="Link to section">#</a><span class="sec-num">09</span><span class="sec-title">Put it together → Lab: <code>find_help()</code> over articles and past tickets</span><span class="dur">8 min</span></h2>
+<h3 id="the-idea"><a class="anchor" href="#the-idea" aria-label="Link to section">#</a>The idea</h3>
+<p>Snapnest&#39;s support team has answered thousands of tickets. Each resolved ticket is written in the <strong>customer&#39;s own words</strong> (including Hinglish) and its resolution note names the article that solved it:</p>
+<figure class="diagram"><pre><code>{&quot;id&quot;: 1002, &quot;text&quot;: &quot;bhai mere account se do baar paise kat gaye, plus plan ke liye&quot;,
+ &quot;resolution&quot;: &quot;Two subscriptions: Play Store + website. Cancelled Play Store one, refunded web charge (B02).&quot;}</code></pre></figure>
+<p>Even our English-only model matches Hinglish to <em>Hinglish</em> very well:</p>
+<figure class="diagram"><pre><code>&quot;do baar paise kat gaye&quot;
+   0.827 #1002 ['B02'] bhai mere account se do baar paise kat gaye, plus ...
+&quot;photo upload nahi ho raha&quot;
+   0.895 #1010 ['T01'] photos upload nahi ho rahe, kab se waiting dikha r...</code></pre></figure>
+<p>So we put the past tickets in a <strong>second collection</strong>, <code>past_tickets</code> (a different shape of data, so a different collection), and search both.</p>
+<h3 id="always-set-a-threshold"><a class="anchor" href="#always-set-a-threshold" aria-label="Link to section">#</a>Always set a threshold</h3>
+<p>What does the ticket collection return for a question that has nothing to do with Snapnest?</p>
+<figure class="diagram"><pre><code>&quot;what's the weather&quot;
+   0.579 #1010 ['T01'] photos upload nahi ho rahe, kab se waiting dikha r...
+   0.516 #1019 ['O01'] Someone called me from Snapnest asking for OTP</code></pre></figure>
+<aside class="callout callout-key"><div class="callout-label">Key idea</div><div class="callout-body"><p><strong>A vector search always returns the k nearest results, even when nothing is relevant.</strong> &quot;Nearest&quot; isn&#39;t &quot;near&quot;. Use a <strong>score threshold</strong> to drop weak matches.</p>
+</div></aside>
+<p>Looking at real matches (0.83, 0.84, 0.85, 0.90) against junk (≤ 0.58), we chose <strong>0.75</strong> for this model. Qdrant applies it for us:</p>
+<div class="code"><div class="code-bar"><span class="code-lang">python</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">similar_tickets</span>(<span class="hljs-params">client, text: <span class="hljs-built_in">str</span>, *, limit: <span class="hljs-built_in">int</span> = <span class="hljs-number">3</span>, min_score: <span class="hljs-built_in">float</span> = <span class="hljs-number">0.75</span></span>) -&gt; <span class="hljs-built_in">list</span>[SimilarTicket]:
+    res = client.query_points(<span class="hljs-string">&quot;past_tickets&quot;</span>, query=embed_query(text).tolist(), using=<span class="hljs-string">&quot;dense&quot;</span>,
+                              limit=limit, score_threshold=min_score)      <span class="hljs-comment"># drop weak matches</span>
+    <span class="hljs-keyword">return</span> [SimilarTicket(p.payload[<span class="hljs-string">&quot;id&quot;</span>], p.payload[<span class="hljs-string">&quot;text&quot;</span>], p.payload[<span class="hljs-string">&quot;resolution&quot;</span>], p.score)
+            <span class="hljs-keyword">for</span> p <span class="hljs-keyword">in</span> res.points]</code></pre></div>
+<h3 id="findhelp"><a class="anchor" href="#findhelp" aria-label="Link to section">#</a><code>find_help()</code></h3>
+<div class="code"><div class="code-bar"><span class="code-lang">python</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">find_help</span>(<span class="hljs-params">client, ticket: <span class="hljs-built_in">str</span>, *, k: <span class="hljs-built_in">int</span> = <span class="hljs-number">3</span>, query_filter=<span class="hljs-literal">None</span></span>) -&gt; HelpResult:
+    <span class="hljs-string">&quot;&quot;&quot;Hybrid search over articles + similar resolved tickets. Articles that a close past
+    ticket points to go to the top (customers&#x27; own words beat ours).&quot;&quot;&quot;</span>
+    similar = similar_tickets(client, ticket)
+    ranked = search_articles(client, ticket, mode=<span class="hljs-string">&quot;hybrid&quot;</span>, k=k + <span class="hljs-number">2</span>, query_filter=query_filter)
+    boosted = [a <span class="hljs-keyword">for</span> t <span class="hljs-keyword">in</span> similar <span class="hljs-keyword">for</span> a <span class="hljs-keyword">in</span> t.articles]               <span class="hljs-comment"># e.g. [&quot;B02&quot;] from &quot;(B02)&quot;</span>
+    articles = <span class="hljs-built_in">list</span>(<span class="hljs-built_in">dict</span>.fromkeys(boosted + ranked))[:k]             <span class="hljs-comment"># dedupe, keep order</span>
+
+    <span class="hljs-comment"># Best chunk of EACH chosen article. A filter on article_id keeps the search inside it,</span>
+    <span class="hljs-comment"># so a Hinglish ticket still gets the right English paragraph.</span>
+    chunks = []
+    <span class="hljs-keyword">for</span> article_id <span class="hljs-keyword">in</span> articles:
+        only_this = models.Filter(must=[models.FieldCondition(key=<span class="hljs-string">&quot;article_id&quot;</span>, <span class="hljs-keyword">match</span>=models.MatchValue(value=article_id))])
+        chunks += search(client, ticket, mode=<span class="hljs-string">&quot;hybrid&quot;</span>, limit=<span class="hljs-number">1</span>, query_filter=only_this)
+    <span class="hljs-keyword">return</span> HelpResult(articles, chunks, similar)</code></pre></div>
+<p>Notice the filter on <code>article_id</code>: we&#39;ve decided <em>which</em> article from the past ticket; now we use search only to pick the best <em>paragraph</em> inside it.</p>
+<div class="code"><div class="code-bar"><span class="code-lang">bash</span><button class="copy" type="button" aria-label="Copy code">Copy</button></div><pre><code class="hljs language-bash">uv run python -m labs.w3_s9_find_help</code></pre></div>
+<figure class="diagram"><pre><code>hybrid     P@3=0.36  R@3=0.94  Hit@3=0.94  MRR=0.91
+find_help  P@3=0.39  R@3=1.00  Hit@3=1.00  MRR=0.97
+still missed: none
+
+🎫 do baar paise kat gaye
+   seen before (0.83): #1002 → Two subscriptions: Play Store + website. Cancelled Play Store one, refunded web charge (B02).
+   📄 B02 Duplicate or double charges &gt; 2. Two subscriptions at once
+   📄 T09 People and face grouping &gt; Overview
+   📄 O01 About Snapnest and how to contact us &gt; Support hours
+🎫 my CR3 photos are skipped
+   📄 T05 Supported file types and size limits &gt; Photos
+   📄 T04 Error codes and what they mean &gt; SN-1203 in detail
+   📄 T02 App crashes when uploading photos &gt; One photo keeps crashing the app
+🎫 SN-2210 again!!
+   seen before (0.78): #1003 → Mandate had been paused in PhonePe. Customer re-approved new mandate (B04).
+   📄 B04 UPI Autopay for subscriptions &gt; When an Autopay payment fails (error SN-2210)
+   📄 T04 Error codes and what they mean &gt; Overview
+   📄 A02 Reset your password &gt; I reset my password but still can't sign in</code></pre></figure>
+<p><strong>Hit rate 1.00 and MRR 0.97.</strong> Every one of the 32 questions now gets a right article, usually first. Look at the Hinglish ticket: the right English paragraph (B02, &quot;Two subscriptions at once&quot;) comes first, and the &quot;seen before&quot; line even tells the agent how it was solved last time.</p>
+<aside class="callout callout-tip"><div class="callout-label">Tip</div><div class="callout-body"><p>💡 <strong>Make it a test.</strong> <code>tests/test_retrieval.py</code> fails if <code>find_help</code>&#39;s hit rate drops below 0.95 or its MRR below 0.90, or if hybrid recall falls below dense. Then a &quot;small&quot; change (new chunk size, new model) can&#39;t quietly make search worse. It needs Qdrant running with both collections loaded (run <code>w3_s6_ingest</code> and <code>w3_s9_find_help</code> first).</p>
+</div></aside>
+<p>The 2nd and 3rd results for that ticket (T09, O01) are still junk, because the English article search has nothing to go on. Week 4 fixes that by having the LLM rewrite the question in English before we search.</p>
+<h3 id="exercises"><a class="anchor" href="#exercises" aria-label="Link to section">#</a>Exercises</h3>
+<div class="table-wrap"><table><thead><tr><th>#</th>
+<th>Do this</th>
+<th>What you&#39;ll learn</th>
+</tr></thead><tbody><tr><td>1</td>
+<td>Add 3 Hinglish questions of your own to the test set and re-run section 8</td>
+<td>How fragile results on a small test set are</td>
+</tr><tr><td>2</td>
+<td>Change <code>chunk_article</code>&#39;s <code>max_chars</code> to 300, then 1,500. Re-ingest and re-run <code>w3_s5_chunking</code></td>
+<td>The precision vs context trade-off, in numbers</td>
+</tr><tr><td>3</td>
+<td>Remove the <code>f&quot;{a.title} &gt; {section}\n&quot;</code> prefix from chunk text. Measure again</td>
+<td>How much context inside a chunk is worth</td>
+</tr><tr><td>4</td>
+<td>Swap <code>DENSE_MODEL</code> to <code>all-MiniLM-L6-v2</code> (it scored best in section 2) and re-ingest</td>
+<td>Why the collection <code>size</code> and both embed calls must change together</td>
+</tr><tr><td>5</td>
+<td>Add <code>&quot;article_id&quot;: &quot;B04&quot;</code> to a past ticket that says &quot;Play Store charged me&quot; and see what <code>find_help</code> does</td>
+<td>Bad data in the second collection poisons the first</td>
+</tr><tr><td>6</td>
+<td>Try <code>Fusion.DBSF</code> instead of <code>Fusion.RRF</code> in the hybrid search</td>
+<td>Another way to fuse scores</td>
+</tr><tr><td>7</td>
+<td><strong>Stretch:</strong> &quot;Semantic search over a codebase&quot;. Chunk <code>ticketlab/*.py</code> by function with Python&#39;s <code>ast</code> module, put each function in a new collection with <code>file</code> and <code>name</code> in the payload, and search &quot;where do we retry failed requests?&quot;</td>
+<td>Structure-aware chunking for code (the course lab for this week)</td>
+</tr></tbody></table></div>
+<div class="divider" aria-hidden="true"><span></span><span></span><span></span></div>
+<h2 id="the-whole-story-in-one-picture"><a class="anchor" href="#the-whole-story-in-one-picture" aria-label="Link to section">#</a>The whole story in one picture</h2>
+<figure class="diagram"><pre><code>                          ┌─────────────────────── ingest (once, and on every change) ───────────────────────┐
+ 26 help articles ──▶ chunk by section, title in every chunk (§5) ──▶ embed: dense bge-small (§1-2)        │
+ 20 past tickets  ──────────────────────────────────────────────────▶        + sparse BM25 (§7)           │
+                          │                                                         │                       │
+                          │                       upsert (idempotent ids) (§6)      ▼                       │
+                          │          ┌──────────────── Qdrant in Docker (§3) ────────────────┐              │
+                          │          │ help_center: 97 points · HNSW index (§4) · payload idx │              │
+                          │          │ past_tickets: 20 points                                 │              │
+                          └──────────┴─────────────────────────────────────────────────────────┴──────────────┘
+                                                            ▲
+ ticket ──▶ find_help() (§9) ──┬─ similar past tickets (dense, score ≥ 0.75) ──▶ articles they point to
+                               └─ hybrid search: dense + BM25, fused by RRF (§7), optional filters
+                                                            │
+                                                            ▼
+                           top articles + best paragraph of each ──▶ next week: the LLM writes the reply
+
+ Measured on 32 known questions (§8): keyword 0.91 → dense 0.91 → hybrid 0.94 → find_help 1.00 hit rate</code></pre></figure>
+<p><strong>Five habits to take away:</strong></p>
+<ol>
+<li><strong>Embeddings turn meaning into geometry.</strong> Similar meaning = small angle = high cosine. Same model for documents and queries, always.</li>
+<li><strong>Chunk along the structure, and put context inside each chunk.</strong> Judge it by &quot;is the answer in what I retrieved?&quot; and &quot;how much did I send?&quot;</li>
+<li><strong>Use hybrid search.</strong> Dense for meaning, BM25 for codes and names, RRF to merge.</li>
+<li><strong>Filters are hard rules, thresholds stop junk.</strong> A vector search always returns <em>something</em>.</li>
+<li><strong>Measure with a test set built from real questions, and read the misses.</strong> The model card, the leaderboard and your intuition are not your users.</li>
+</ol>
+<aside class="callout callout-next"><div class="callout-label">Next up</div><div class="callout-body"><p><strong>Where this goes:</strong> <code>find_help()</code> returns the right paragraphs. Next week we hand them to the LLM inside a structured prompt, make it reason in steps, validate what it writes, and give it <strong>tools</strong>, so <code>search_help_center</code> becomes something the model decides to call by itself.</p>
+</div></aside>
+<div class="divider" aria-hidden="true"><span></span><span></span><span></span></div>
+<h2 id="glossary"><a class="anchor" href="#glossary" aria-label="Link to section">#</a>Glossary</h2>
+<div class="table-wrap"><table><thead><tr><th>Term</th>
+<th>Meaning</th>
+<th>Section</th>
+</tr></thead><tbody><tr><td><strong>ANN (approximate nearest neighbour)</strong></td>
+<td>Search that finds almost-certainly-the-nearest vectors, much faster than checking all of them</td>
+<td>4</td>
+</tr><tr><td><strong>BM25</strong></td>
+<td>The classic keyword-search scoring formula: word frequency × word rarity, adjusted for length</td>
+<td>7</td>
+</tr><tr><td><strong>Chunk</strong></td>
+<td>A piece of a document that gets its own vector</td>
+<td>5</td>
+</tr><tr><td><strong>Chunk overlap</strong></td>
+<td>Text repeated at the end of one chunk and the start of the next, so nothing is cut in half</td>
+<td>5</td>
+</tr><tr><td><strong>Collection</strong></td>
+<td>A Qdrant &quot;table&quot;: a set of points that share vector settings</td>
+<td>3</td>
+</tr><tr><td><strong>Cosine similarity</strong></td>
+<td>How closely two vectors point in the same direction, from −1 to 1</td>
+<td>1</td>
+</tr><tr><td><strong>Dense vector</strong></td>
+<td>An embedding where every number is used (e.g. 384 non-zero numbers)</td>
+<td>7</td>
+</tr><tr><td><strong>Dimensions</strong></td>
+<td>How many numbers are in each embedding</td>
+<td>2</td>
+</tr><tr><td><strong>Dot product</strong></td>
+<td>Sum of <code>aᵢ × bᵢ</code>. Equals cosine similarity when vectors have length 1</td>
+<td>1</td>
+</tr><tr><td><strong><code>ef</code> (<code>hnsw_ef</code>)</strong></td>
+<td>How many candidates HNSW keeps while searching. Higher = more accurate, slower</td>
+<td>4</td>
+</tr><tr><td><strong>Embedding</strong></td>
+<td>A list of numbers that represents the meaning of a text</td>
+<td>1</td>
+</tr><tr><td><strong>Embedding model</strong></td>
+<td>A neural network that turns text into an embedding</td>
+<td>1</td>
+</tr><tr><td><strong>fastembed</strong></td>
+<td>A library that runs embedding models locally on the CPU with ONNX</td>
+<td>1</td>
+</tr><tr><td><strong>Filter (payload filter)</strong></td>
+<td>A rule that limits search to points whose payload matches</td>
+<td>7</td>
+</tr><tr><td><strong>Flat index</strong></td>
+<td>No index: compare the query with every vector. Exact but slow at scale</td>
+<td>4</td>
+</tr><tr><td><strong>Hit rate@k</strong></td>
+<td>Fraction of questions with at least one relevant result in the top k</td>
+<td>8</td>
+</tr><tr><td><strong>HNSW</strong></td>
+<td>A layered graph of nearest neighbours used for fast approximate search</td>
+<td>4</td>
+</tr><tr><td><strong>Hybrid search</strong></td>
+<td>Combining dense (meaning) and sparse (keyword) search</td>
+<td>7</td>
+</tr><tr><td><strong>Idempotent</strong></td>
+<td>Running it again gives the same result (our ingest, thanks to fixed ids)</td>
+<td>6</td>
+</tr><tr><td><strong>IDF (inverse document frequency)</strong></td>
+<td>Rare words count more than common ones</td>
+<td>7</td>
+</tr><tr><td><strong>IVF</strong></td>
+<td>An index that groups vectors into clusters and searches only the nearest clusters</td>
+<td>4</td>
+</tr><tr><td><strong>Metadata</strong></td>
+<td>Extra facts about a document (area, plans, date) stored next to its vector</td>
+<td>5, 7</td>
+</tr><tr><td><strong>MRR (mean reciprocal rank)</strong></td>
+<td>Average of 1 / position of the first relevant result</td>
+<td>8</td>
+</tr><tr><td><strong>Normalised vector</strong></td>
+<td>A vector scaled to length 1</td>
+<td>1</td>
+</tr><tr><td><strong>Payload</strong></td>
+<td>The JSON data stored with a point in Qdrant</td>
+<td>3</td>
+</tr><tr><td><strong>Payload index</strong></td>
+<td>An index on a payload field that makes filtering fast</td>
+<td>6</td>
+</tr><tr><td><strong>pgvector</strong></td>
+<td>A PostgreSQL extension that adds a <code>VECTOR</code> column type and similarity search in SQL</td>
+<td>3</td>
+</tr><tr><td><strong>Point</strong></td>
+<td>One item in Qdrant: id + vectors + payload</td>
+<td>3</td>
+</tr><tr><td><strong>Precision@k</strong></td>
+<td>Of the top k results, the fraction that is relevant</td>
+<td>8</td>
+</tr><tr><td><strong>Prefetch</strong></td>
+<td>A sub-search inside a Qdrant query whose results feed a later step, such as fusion</td>
+<td>7</td>
+</tr><tr><td><strong>Qdrant</strong></td>
+<td>An open-source vector database written in Rust</td>
+<td>3</td>
+</tr><tr><td><strong>Recall@k</strong></td>
+<td>Of all relevant items, the fraction found in the top k</td>
+<td>8</td>
+</tr><tr><td><strong>RRF (reciprocal rank fusion)</strong></td>
+<td>Merging ranked lists by summing 1 / (k + rank)</td>
+<td>7</td>
+</tr><tr><td><strong>Score threshold</strong></td>
+<td>The minimum similarity a result needs to be returned</td>
+<td>9</td>
+</tr><tr><td><strong>Semantic chunking</strong></td>
+<td>Starting a new chunk where the meaning of neighbouring sentences changes</td>
+<td>5</td>
+</tr><tr><td><strong>Semantic search</strong></td>
+<td>Search by meaning, using embeddings</td>
+<td>0</td>
+</tr><tr><td><strong>Sparse vector</strong></td>
+<td>A vector with a slot per word, almost all zero (e.g. BM25)</td>
+<td>7</td>
+</tr><tr><td><strong>Test set (eval set)</strong></td>
+<td>Questions with known right answers, used to measure search</td>
+<td>8</td>
+</tr><tr><td><strong>Upsert</strong></td>
+<td>Insert a point, or replace it if the id already exists</td>
+<td>6</td>
+</tr><tr><td><strong>Vector database</strong></td>
+<td>A database that stores vectors and finds the nearest ones fast</td>
+<td>3</td>
+</tr><tr><td><strong>Vocabulary problem</strong></td>
+<td>People use different words for the same thing, so keyword search misses</td>
+<td>0</td>
+</tr></tbody></table></div>
+
+      <section class="reactions" data-page="/agentic-ai/embeddings-and-search/" aria-labelledby="rx-title" hidden>
+        <h2 id="rx-title">Was this note useful?</h2>
+        <p class="muted">React to let me know what landed. No sign-in needed.</p>
+        <div class="rx-row" role="group" aria-label="Reactions"></div>
+      </section>
+    </div>
+  </div>
+  <nav class="pager">
+    <a class="pager-prev" href="../../agentic-ai/python-essentials/"><span class="muted"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Previous · Week 02</span><strong>Python Essentials</strong></a>
+    <a class="pager-next" href="../../agentic-ai/prompting-and-tools/"><span class="muted">Next · Week 04 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><strong>Advanced Prompting &amp; Function Calling</strong></a>
+  </nav>
+</article>
+</main>
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand"><img class="avatar avatar-sm" src="../../assets/avatar.jpg" alt="" width="40" height="40"><div><strong>Sankalp's Notes</strong><br><span>Written by Sankalp Saxena · <a href="https://www.linkedin.com/in/sankalpsaxena/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/sankalp7654" target="_blank" rel="noopener">GitHub</a></span></div></div>
+    <div class="footer-meta"><a href="../../agentic-ai/">Agentic AI</a> · <a href="../../glossary/">Glossary</a></div>
+  </div>
+</footer>
+<div class="search" hidden>
+  <div class="search-backdrop" data-close></div>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-field"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Search tokens, attention, RAG…" autocomplete="off" spellcheck="false"><kbd data-close>esc</kbd></div>
+    <ul class="search-results"></ul>
+  </div>
+</div>
+<script src="../../assets/app.js" defer></script>
+<script src="../../assets/ink.js" defer></script>
+</body>
+</html>
